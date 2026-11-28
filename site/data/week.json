@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27",
+ "generated": "2026-11-28",
  "weeks": [
   {
    "label": "this",
@@ -44,15 +44,15 @@
        "name": "Huracán Gr.4",
        "tier": "C",
        "source": "live",
-       "laps": 97,
-       "share": 97,
+       "laps": 98,
+       "share": 98,
        "why": {
         "strengths": [],
         "saves_tyres": false
        }
       }
      ],
-     "balance": 1.1
+     "balance": 1.0
     },
     {
      "race": "C",
@@ -78,8 +78,8 @@
        "name": "M Hybrid V8 '25",
        "tier": "A",
        "source": "live",
-       "laps": 49,
-       "share": 49,
+       "laps": 54,
+       "share": 54,
        "why": {
         "strengths": [],
         "saves_tyres": false
@@ -102,15 +102,15 @@
        "name": "9X8 '25",
        "tier": "C",
        "source": "live",
-       "laps": 11,
-       "share": 11,
+       "laps": 7,
+       "share": 7,
        "why": {
         "strengths": [],
         "saves_tyres": false
        }
       }
      ],
-     "balance": 2.6
+     "balance": 2.3
     }
    ]
   },

@@ -1,0 +1,51 @@
+{
+"date": "2026-11-23",
+"board": "p_rt_1015412_001",
+"race": "B",
+"track": "Kyoto Driving Park - Yamagiwa",
+"course_id": "376",
+"group": "gr4",
+"tyres": [
+"RM"
+],
+"fuel": "x1",
+"tyre_wear": "x1",
+"cars": [
+{
+"code": 3253,
+"name": "Lamborghini Huracán Gr.4",
+"laps": 437,
+"best_ms": 101722,
+"pace_ms": 101984,
+"gap_pct": 0.0,
+"top100": 99
+},
+{
+"code": 3537,
+"name": "MAZDA3 Gr.4",
+"laps": 5,
+"best_ms": 102638,
+"pace_ms": 102853,
+"gap_pct": 0.853,
+"top100": 0
+},
+{
+"code": 3298,
+"name": "Audi TT Cup '16",
+"laps": 35,
+"best_ms": 102502,
+"pace_ms": 102885,
+"gap_pct": 0.884,
+"top100": 1
+},
+{
+"code": 3590,
+"name": "Hyundai ELANTRA N TC '24",
+"laps": 13,
+"best_ms": 102556,
+"pace_ms": 102972,
+"gap_pct": 0.969,
+"top100": 0
+}
+]
+}

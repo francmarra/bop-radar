@@ -1,0 +1,52 @@
+{
+"date": "2026-11-23",
+"board": "p_rt_1015413_001",
+"race": "C",
+"track": "24 Heures du Mans Racing Circuit",
+"course_id": "454",
+"group": "gr1",
+"tyres": [
+"RM",
+"IM"
+],
+"fuel": "x2",
+"tyre_wear": "x4",
+"cars": [
+{
+"code": 3604,
+"name": "BMW M Hybrid V8 '25",
+"laps": 243,
+"best_ms": 207189,
+"pace_ms": 208380,
+"gap_pct": 0.216,
+"top100": 57
+},
+{
+"code": 3607,
+"name": "Porsche 963 '24",
+"laps": 168,
+"best_ms": 207602,
+"pace_ms": 208811,
+"gap_pct": 0.423,
+"top100": 34
+},
+{
+"code": 3606,
+"name": "Peugeot 9X8 '25",
+"laps": 61,
+"best_ms": 207685,
+"pace_ms": 209968,
+"gap_pct": 0.98,
+"top100": 5
+},
+{
+"code": 3605,
+"name": "Ferrari 499P '23",
+"laps": 26,
+"best_ms": 207566,
+"pace_ms": 210872,
+"gap_pct": 1.414,
+"top100": 4
+}
+]
+}

@@ -1,141 +1,69 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-04",
  "weeks": [
   {
    "label": "this",
+   "races": []
+  },
+  {
+   "label": "next",
    "races": [
     {
      "race": "A",
-     "start": "2026-11-30",
-     "track": "Sardegna - Road Track - A",
-     "course_id": "921",
-     "category": "Specified Car",
-     "kind": "one-make",
-     "car": "Toyota 2000GT '67",
+     "start": "2026-12-07",
+     "track": "Daytona Road Course",
+     "course_id": "1163",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
      "tyres": [
-      "CM"
+      "SH"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": null,
+     "track_set": "h",
+     "track_id": "daytona-road-course",
+     "cars": []
+    },
+    {
+     "race": "B",
+     "start": "2026-12-07",
+     "track": "Autodrome Lago Maggiore - Full Course Reverse",
+     "course_id": "602",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "RM"
      ],
      "fuel": "x1",
      "tyre_wear": "x1",
      "group": null,
      "track_set": "m",
-     "track_id": "sardegna-road-track-a",
+     "track_id": "autodrome-lago-maggiore-full-course-reverse",
      "cars": []
     },
     {
-     "race": "B",
-     "start": "2026-11-30",
-     "track": "SUGO International Racing Course",
-     "course_id": "1340",
-     "category": "Gr.3",
-     "kind": "bop",
-     "car": null,
-     "tyres": [
-      "RS"
-     ],
-     "fuel": "x1",
-     "tyre_wear": "x1",
-     "group": "gr3",
-     "track_set": "m",
-     "track_id": "sugo-international-racing-course",
-     "cars": [
-      {
-       "id": "brz-gt300-21",
-       "name": "BRZ GT300 '21",
-       "tier": "S",
-       "source": "live",
-       "laps": 67,
-       "share": 67,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "m6-gt3-endurance-model-16",
-       "name": "M6 GT3 Endurance Model '16",
-       "tier": "S",
-       "source": "live",
-       "laps": 5,
-       "share": 5,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "m6-gt3-sprint-model-16",
-       "name": "M6 GT3 Sprint Model '16",
-       "tier": "S",
-       "source": "live",
-       "laps": 17,
-       "share": 17,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      }
-     ],
-     "balance": 2.1
-    },
-    {
      "race": "C",
-     "start": "2026-11-30",
-     "track": "Autodrome Lago Maggiore - Full Course",
-     "course_id": "365",
-     "category": "Gr.4",
-     "kind": "bop",
+     "start": "2026-12-07",
+     "track": "Yas Marina Circuit",
+     "course_id": "1333",
+     "category": "",
+     "kind": "tbd",
      "car": null,
      "tyres": [
+      "RM",
       "RS"
      ],
-     "fuel": "x2",
+     "fuel": "x3",
      "tyre_wear": "x4",
-     "group": "gr4",
+     "group": null,
      "track_set": "m",
-     "track_id": "autodrome-lago-maggiore-full-course",
-     "cars": [
-      {
-       "id": "tt-cup-16",
-       "name": "TT Cup '16",
-       "tier": "S",
-       "source": "live",
-       "laps": 52,
-       "share": 52,
-       "why": {
-        "strengths": [
-         "acceleration",
-         "high-speed cornering"
-        ],
-        "saves_tyres": true
-       }
-      },
-      {
-       "id": "hurac-n-gr-4",
-       "name": "Huracán Gr.4",
-       "tier": "C",
-       "source": "live",
-       "laps": 46,
-       "share": 46,
-       "why": {
-        "strengths": [],
-        "saves_tyres": true
-       }
-      }
-     ],
-     "balance": 2.1
+     "track_id": "yas-marina-circuit",
+     "cars": []
     }
    ]
-  },
-  {
-   "label": "next",
-   "races": []
   }
  ]
 }

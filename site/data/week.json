@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-10",
  "weeks": [
   {
    "label": "this",
@@ -10,9 +10,9 @@
    "races": [
     {
      "race": "A",
-     "start": "2026-12-07",
-     "track": "Daytona Road Course",
-     "course_id": "1163",
+     "start": "2026-12-14",
+     "track": "Autumn Ring",
+     "course_id": "1341",
      "category": "",
      "kind": "tbd",
      "car": null,
@@ -22,33 +22,33 @@
      "fuel": "x1",
      "tyre_wear": "x1",
      "group": null,
-     "track_set": "h",
-     "track_id": "daytona-road-course",
+     "track_set": "m",
+     "track_id": null,
      "cars": []
     },
     {
      "race": "B",
-     "start": "2026-12-07",
-     "track": "Autodrome Lago Maggiore - Full Course Reverse",
-     "course_id": "602",
+     "start": "2026-12-14",
+     "track": "Brands Hatch Grand Prix Circuit",
+     "course_id": "119",
      "category": "",
      "kind": "tbd",
      "car": null,
      "tyres": [
-      "RM"
+      "RH"
      ],
      "fuel": "x1",
      "tyre_wear": "x1",
      "group": null,
      "track_set": "m",
-     "track_id": "autodrome-lago-maggiore-full-course-reverse",
+     "track_id": "brands-hatch-grand-prix-circuit",
      "cars": []
     },
     {
      "race": "C",
-     "start": "2026-12-07",
-     "track": "Yas Marina Circuit",
-     "course_id": "1333",
+     "start": "2026-12-14",
+     "track": "Circuit de Barcelona-Catalunya GP Layout No Chicane",
+     "course_id": "1249",
      "category": "",
      "kind": "tbd",
      "car": null,
@@ -56,11 +56,11 @@
       "RM",
       "RS"
      ],
-     "fuel": "x3",
+     "fuel": "x2",
      "tyre_wear": "x4",
      "group": null,
      "track_set": "m",
-     "track_id": "yas-marina-circuit",
+     "track_id": "circuit-de-barcelona-catalunya-gp-layout-no-chicane",
      "cars": []
     }
    ]

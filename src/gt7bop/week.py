@@ -23,7 +23,8 @@ from gt7bop.leaderboards import (
 )
 from gt7bop.tracks import CarMatcher, track_id, track_set
 
-CARD_RE = re.compile(r"<article class=\"daily-race-card([^\"]*)\">(.*?)</article>", re.DOTALL)
+# gtsh-rank adds attributes after class (data-daily-rotation-event since Dec 2026): allow any
+CARD_RE = re.compile(r"<article class=\"daily-race-card([^\"]*)\"[^>]*>(.*?)</article>", re.DOTALL)
 SET_STRENGTHS = {"h": ["straight-line speed", "high-speed cornering"], "m": ["high-speed cornering", "acceleration"],
                  "l": ["low-speed cornering", "acceleration"]}
 TOP_N = 5
@@ -141,6 +142,8 @@ def update_week(out: Path, fetch=_get, log=print, ranking=fetch_ranking, class_o
         schedule = parse_schedule(page, class_of)
         if not schedule:
             raise ValueError("no race cards found (page layout changed?)")
+        if not any(r["week"] == "this" for r in schedule):  # an empty guide once went live for 10 days unnoticed
+            raise ValueError("no running race cards found (page layout changed?)")
         for r in schedule:  # a partial markup change must not publish wrong guidance
             if not r["race"] or not r["track"] or (r["week"] == "this" and not r["category"]):
                 raise ValueError(f"incomplete race card {r['race'] or '?'} (page layout changed?)")

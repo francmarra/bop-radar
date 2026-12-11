@@ -30,6 +30,12 @@ def test_parse_schedule_skips_expired_week():
     assert [r["week"] for r in races] == ["next"] * 3
 
 
+def test_parse_schedule_tolerates_extra_card_attributes():
+    # Dec 2026: running cards gained data-daily-rotation-event and the guide went empty
+    page = FIXTURE.replace('<article class="daily-race-card ">', '<article class="daily-race-card is-running" data-daily-rotation-event="15489">')
+    assert [r["week"] for r in parse_schedule(page)].count("this") == 3
+
+
 def test_player_names_never_parsed():
     for race in parse_schedule(FIXTURE):
         assert "Player" not in repr(race)
@@ -124,6 +130,9 @@ def test_update_week_rejects_partial_markup_change(tmp_path):
     old.write_text('{"old": true}', encoding="utf-8")
     broken = re.sub(r'class="daily-category[^"]*">[^<]+<', "<", FIXTURE)  # class labels vanish
     assert update_week(tmp_path, fetch=lambda url: broken, log=lambda *a: None, ranking=NO_LIVE, class_of=lambda b: "") is False
+    assert old.read_text(encoding="utf-8") == '{"old": true}'
+    only_next = FIXTURE.replace('<article class="daily-race-card ">', '<article class="daily-race-card is-expired">')
+    assert update_week(tmp_path, fetch=lambda url: only_next, log=lambda *a: None, ranking=NO_LIVE) is False
     assert old.read_text(encoding="utf-8") == '{"old": true}'
     no_tracks = re.sub(r'<h2 title="[^"]+"', "<h2", FIXTURE)
     assert update_week(tmp_path, fetch=lambda url: no_tracks, log=lambda *a: None, ranking=NO_LIVE) is False

@@ -1,9 +1,198 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "weeks": [
   {
    "label": "this",
-   "races": []
+   "races": [
+    {
+     "race": "A",
+     "start": "2026-12-07",
+     "track": "Daytona Road Course",
+     "course_id": "1163",
+     "category": "Specified Car",
+     "kind": "one-make",
+     "car": "MAZDA SPIRIT RACING ROADSTER 12R '25",
+     "tyres": [
+      "SH"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": null,
+     "track_set": "h",
+     "track_id": "daytona-road-course",
+     "cars": []
+    },
+    {
+     "race": "B",
+     "start": "2026-12-07",
+     "track": "Autodrome Lago Maggiore - Full Course Reverse",
+     "course_id": "602",
+     "category": "Gr.4",
+     "kind": "bop",
+     "car": null,
+     "tyres": [
+      "RM"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": "gr4",
+     "track_set": "m",
+     "track_id": "autodrome-lago-maggiore-full-course-reverse",
+     "cars": [
+      {
+       "id": "elantra-n-tc-24",
+       "name": "ELANTRA N TC '24",
+       "tier": "S",
+       "source": "real",
+       "laps": 988,
+       "why": {
+        "strengths": [
+         "acceleration",
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "4c-gr-4",
+       "name": "4C Gr.4",
+       "tier": "S",
+       "source": "real",
+       "laps": 170,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "swift-sport-gr-4",
+       "name": "Swift Sport Gr.4",
+       "tier": "S",
+       "source": "estimate",
+       "laps": null,
+       "why": {
+        "strengths": [
+         "acceleration",
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "gt-by-citro-n-gr-4",
+       "name": "GT by Citroën Gr.4",
+       "tier": "A",
+       "source": "real",
+       "laps": 687,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "mazda3-gr-4",
+       "name": "MAZDA3 Gr.4",
+       "tier": "A",
+       "source": "estimate",
+       "laps": null,
+       "why": {
+        "strengths": [
+         "acceleration",
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      }
+     ]
+    },
+    {
+     "race": "C",
+     "start": "2026-12-07",
+     "track": "Yas Marina Circuit",
+     "course_id": "1333",
+     "category": "Gr.3",
+     "kind": "bop",
+     "car": null,
+     "tyres": [
+      "RM",
+      "RS"
+     ],
+     "fuel": "x3",
+     "tyre_wear": "x4",
+     "group": "gr3",
+     "track_set": "m",
+     "track_id": "yas-marina-circuit",
+     "cars": [
+      {
+       "id": "911-gt3-r-992-22",
+       "name": "911 GT3 R (992) '22",
+       "tier": "S",
+       "source": "real",
+       "laps": 1647,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
+       "tier": "S",
+       "source": "real",
+       "laps": 7,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "genesis-gr-3",
+       "name": "Genesis Gr.3",
+       "tier": "S",
+       "source": "real",
+       "laps": 943,
+       "why": {
+        "strengths": [],
+        "saves_tyres": true
+       }
+      },
+      {
+       "id": "911-rsr-991-17",
+       "name": "911 RSR (991) '17",
+       "tier": "S",
+       "source": "real",
+       "laps": 6,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "lancer-evolution-final-edition-gr-3",
+       "name": "Lancer Evolution Final Edition Gr.3",
+       "tier": "S",
+       "source": "real",
+       "laps": 6,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      }
+     ]
+    }
+   ]
   },
   {
    "label": "next",

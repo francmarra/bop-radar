@@ -43,7 +43,7 @@ export const I18N = {
     
     
     home_title: "How did BoP change your car?", find_label: "Find your car", find_ph: "e.g. Ferrari 296", find_empty: "No car found for «{q}». Try just the maker, e.g. «Ferrari».",
-    leader: (g) => `No. 1 in ${g} now`, see_ranking: "See the full ranking", 
+    leader: (g) => `No. 1 in ${g} now`, see_ranking: "See the full ranking", leaders_title: "Fastest in each class", n_faster: " cars faster", n_slower: " cars slower", 
     ranking_title: "Cars by class", date_fmt: "Released",
     est_mark: "Estimate: little race data", est_legend: "* estimate, little race data",
     show_all: (n) => `Show all ${n} cars`,
@@ -71,7 +71,7 @@ export const I18N = {
     tyre_RH: "Racing Hard", tyre_RM: "Racing Medium", tyre_RS: "Racing Soft", tyre_IM: "Intermediate", tyre_W: "Heavy Wet",
     tyre_CH: "Comfort Hard", tyre_CM: "Comfort Medium", tyre_CS: "Comfort Soft", tyre_SH: "Sports Hard", tyre_SM: "Sports Medium", tyre_SS: "Sports Soft",
     img_credit: "Car images © Polyphony Digital Inc. / Sony Interactive Entertainment",
-    footer_est: "tyre wear & fuel are estimates", unofficial: "not affiliated with Polyphony Digital",
+    footer_est: "Tyre wear & fuel are estimates", unofficial: "Not affiliated with Polyphony Digital",
     tr: { "straight-line speed": "straight-line speed", acceleration: "acceleration", "low-speed cornering": "low-speed cornering", "high-speed cornering": "high-speed cornering" },
     summary(b) {
       const p = [];
@@ -131,7 +131,7 @@ export const I18N = {
     
     
     home_title: "Como é que o BoP mudou o teu carro?", find_label: "Procura o teu carro", find_ph: "por ex. Ferrari 296", find_empty: "Nenhum carro encontrado para «{q}». Experimenta só a marca, por ex. «Ferrari».",
-    leader: (g) => `N.º 1 em ${g} agora`, see_ranking: "Ver o ranking completo", 
+    leader: (g) => `N.º 1 em ${g} agora`, see_ranking: "Ver o ranking completo", leaders_title: "Os mais rápidos de cada classe", n_faster: " carros mais rápidos", n_slower: " carros mais lentos", 
     ranking_title: "Carros por classe", date_fmt: "Publicada",
     est_mark: "Estimativa: poucos dados de corrida", est_legend: "* estimativa, poucos dados de corrida",
     show_all: (n) => `Ver os ${n} carros`,
@@ -159,7 +159,7 @@ export const I18N = {
     tyre_RH: "Corrida Duros", tyre_RM: "Corrida Médios", tyre_RS: "Corrida Macios", tyre_IM: "Intermédios", tyre_W: "Chuva",
     tyre_CH: "Conforto Duros", tyre_CM: "Conforto Médios", tyre_CS: "Conforto Macios", tyre_SH: "Desportivos Duros", tyre_SM: "Desportivos Médios", tyre_SS: "Desportivos Macios",
     img_credit: "Imagens dos carros © Polyphony Digital Inc. / Sony Interactive Entertainment",
-    footer_est: "desgaste de pneus e consumo são estimativas", unofficial: "sem ligação à Polyphony Digital",
+    footer_est: "Desgaste de pneus e consumo são estimativas", unofficial: "Sem ligação à Polyphony Digital",
     tr: { "straight-line speed": "velocidade em reta", acceleration: "aceleração", "low-speed cornering": "curvas lentas", "high-speed cornering": "curvas rápidas" },
     summary(b) {
       const p = [];

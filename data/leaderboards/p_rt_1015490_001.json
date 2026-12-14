@@ -1,0 +1,60 @@
+{
+"date": "2026-12-07",
+"board": "p_rt_1015490_001",
+"race": "B",
+"track": "Autodrome Lago Maggiore - Full Course Reverse",
+"course_id": "",
+"group": "gr4",
+"tyres": [
+"RM"
+],
+"fuel": "x1",
+"tyre_wear": "x1",
+"cars": [
+{
+"code": 3253,
+"name": "Lamborghini Huracán Gr.4",
+"laps": 157,
+"best_ms": 126129,
+"pace_ms": 126486,
+"gap_pct": 0.04,
+"top100": 48
+},
+{
+"code": 3298,
+"name": "Audi TT Cup '16",
+"laps": 255,
+"best_ms": 126392,
+"pace_ms": 126732,
+"gap_pct": 0.233,
+"top100": 33
+},
+{
+"code": 3537,
+"name": "MAZDA3 Gr.4",
+"laps": 55,
+"best_ms": 126309,
+"pace_ms": 126800,
+"gap_pct": 0.287,
+"top100": 15
+},
+{
+"code": 3231,
+"name": "Volkswagen Scirocco Gr.4",
+"laps": 5,
+"best_ms": 126881,
+"pace_ms": 127316,
+"gap_pct": 0.696,
+"top100": 1
+},
+{
+"code": 3590,
+"name": "Hyundai ELANTRA N TC '24",
+"laps": 24,
+"best_ms": 126761,
+"pace_ms": 127371,
+"gap_pct": 0.739,
+"top100": 2
+}
+]
+}

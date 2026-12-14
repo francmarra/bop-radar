@@ -1,0 +1,97 @@
+{
+"date": "2026-12-07",
+"board": "p_rt_1015491_001",
+"race": "C",
+"track": "Yas Marina Circuit",
+"course_id": "",
+"group": "gr3",
+"tyres": [
+"RM",
+"RS"
+],
+"fuel": "x3",
+"tyre_wear": "x4",
+"cars": [
+{
+"code": 2160,
+"name": "Hyundai Genesis Gr.3",
+"laps": 146,
+"best_ms": 110395,
+"pace_ms": 110627,
+"gap_pct": 0.0,
+"top100": 50
+},
+{
+"code": 3657,
+"name": "HRC Prelude Gr.3",
+"laps": 138,
+"best_ms": 110652,
+"pace_ms": 110840,
+"gap_pct": 0.192,
+"top100": 26
+},
+{
+"code": 3502,
+"name": "Genesis X GR3",
+"laps": 53,
+"best_ms": 110709,
+"pace_ms": 111159,
+"gap_pct": 0.481,
+"top100": 11
+},
+{
+"code": 3340,
+"name": "Lexus RC F GT3 '17",
+"laps": 6,
+"best_ms": 110931,
+"pace_ms": 111435,
+"gap_pct": 0.73,
+"top100": 2
+},
+{
+"code": 2184,
+"name": "Jaguar F-type Gr.3",
+"laps": 63,
+"best_ms": 110825,
+"pace_ms": 111447,
+"gap_pct": 0.741,
+"top100": 3
+},
+{
+"code": 1904,
+"name": "BMW M3 GT '11",
+"laps": 19,
+"best_ms": 110865,
+"pace_ms": 111528,
+"gap_pct": 0.814,
+"top100": 2
+},
+{
+"code": 3609,
+"name": "MAZDA RX-VISION GT3 EVO '26",
+"laps": 15,
+"best_ms": 111175,
+"pace_ms": 111664,
+"gap_pct": 0.937,
+"top100": 1
+},
+{
+"code": 3305,
+"name": "Volkswagen Beetle Gr.3",
+"laps": 20,
+"best_ms": 110961,
+"pace_ms": 111727,
+"gap_pct": 0.994,
+"top100": 1
+},
+{
+"code": 3237,
+"name": "Mazda Atenza Gr.3",
+"laps": 5,
+"best_ms": 110763,
+"pace_ms": 111751,
+"gap_pct": 1.016,
+"top100": 1
+}
+]
+}

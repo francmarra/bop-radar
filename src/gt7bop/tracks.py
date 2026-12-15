@@ -51,6 +51,24 @@ def track_id(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", _norm(name)).strip("-")
 
 
+# location anchors of https://gt-engine.com/gt7/tracks/track-maps.html (#lo_<slug>), Dec 2026
+GTE_MAP_LOCATIONS = (
+    "24-heures-du-mans", "alsace", "autopolis", "barcelona-catalunya", "blue-moon", "brands-hatch", "broad-bean",
+    "colorado-springs", "daytona", "deep-forest", "dragon-trail", "eiger-nordwand", "fishermans-ranch", "fuji",
+    "gilles-villeneuve", "goodwood", "grand-valley", "high-speed-ring", "interlagos", "kyoto", "lago-maggiore",
+    "laguna-seca", "lake-louise", "monza", "mount-panorama", "northern-isle", "nurburgring", "red-bull-ring",
+    "road-atlanta", "sainte-croix", "sardegna-road", "sardegna-windmills", "spa-francorchamps", "special-stage",
+    "suzuka", "tokyo", "trial-mountain", "tsukuba", "watkins-glen", "willow-springs", "yas-marina",
+)
+
+
+def gte_map_anchor(tid: str) -> str | None:
+    """GT ENG!NE track-map anchor for one of our track ids: the longest location whose words are all in the id."""
+    words = set(tid.split("-"))
+    found = [loc for loc in GTE_MAP_LOCATIONS if set(loc.split("-")) <= words]
+    return "lo_" + max(found, key=len) if found else None
+
+
 def load_events(folder: Path) -> list[dict]:
     if not folder.exists():
         return []

@@ -83,3 +83,11 @@ test("changeCell names the track types when a BoP changes them differently", asy
   assert.ok(!same.includes(t("set_m")), same);
   assert.equal(String(changeCell(undefined, { delta: undefined })), "");
 });
+
+test("straightSheet shows the three times and the class position", async () => {
+  const { straightSheet } = await import("../../site/js/pages/car.js");
+  const s = String(straightSheet({ acc_400: 12.7, acc_1000: 22.37, acc_100_150: 3.22, straight_rank: 4 }, 52, t));
+  for (const x of ["12.70", "22.37", "3.22", "P4", "52"]) assert.ok(s.includes(x), x);
+  const none = String(straightSheet({}, 52, t));
+  assert.ok(none.includes("—") && !/undefined|NaN|P\d/.test(none));
+});

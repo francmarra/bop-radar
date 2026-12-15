@@ -53,6 +53,7 @@ export async function carPage(id) {
       </div>` : html`<p id="changes">${t("no_changes", hist[0].v)}</p>`}
     </details>
     <details class="panel sec" id="perf"><summary><h2>${t("sec_perf")}</h2></summary><p class="muted small" id="ctx-title"></p><div class="grid" id="perf-body"></div></details>
+    <details class="panel sec"><summary><h2>${t("sec_straight")}</h2></summary><div id="straight-body"></div></details>
     <details class="panel sec"><summary><h2>${t("sec_tech")}</h2></summary><div id="tech-body"></div></details>
     <details class="panel sec"><summary><h2>${t("sec_tyres")}</h2></summary><div class="grid" id="tyres-body"></div></details>`;
 
@@ -78,6 +79,7 @@ export async function carPage(id) {
       <div class="bar"><i style="width:${Math.round(c.fit[s] * 100)}%;background:var(--${s})"></i></div></div>`);
     app.querySelector("#spec").innerHTML = specSheet(m, t);
     app.querySelector("#tech-body").innerHTML = techSheet(m, c.handling, t);
+    app.querySelector("#straight-body").innerHTML = straightSheet(m, e.of, t);
     app.querySelector("#perf-body").innerHTML = html`
       <div class="card"><h3>${t("track_fit")} ${info("track_types", t)}</h3>${fit}<div class="note">${c.tracks.join(", ")}</div></div>
       <div class="card"><h3>${t("strengths")}</h3><div class="chips">${c.strengths.length ? c.strengths.map((s) => html`<span>${I18N[lang].tr[s]}</span>`) : html`<span class="soft">${t("none")}</span>`}</div>
@@ -104,6 +106,15 @@ export function specSheet(m, t) {
   return html`<dl class="spec" aria-label="${t("specs")}">
     <div><dt>${t("power")}</dt><dd>${val(m.power_ps, 0, "PS")}</dd></div><div><dt>${t("weight")}</dt><dd>${val(m.weight_kg, 0, "kg")}</dd></div>
     <div><dt>PS/t ${info("ps_t", t)}</dt><dd>${val(m.ps_per_t, 1)}</dd></div><div><dt>PP</dt><dd>${val(m.pp, 2)}</dd></div></dl>`;
+}
+
+// GT ENG!NE acceleration times with the BoP (mid-speed set); position = 0-1000 m time within the class
+export function straightSheet(m, of, t) {
+  const sec = (v) => (typeof v === "number" ? html`${num(v, 2)}<small>s</small>` : "—");
+  return html`<dl class="spec">
+    <div><dt>0–400 m</dt><dd>${sec(m.acc_400)}</dd></div><div><dt>0–1000 m</dt><dd>${sec(m.acc_1000)}</dd></div>
+    <div><dt>100–150 km/h</dt><dd>${sec(m.acc_100_150)}</dd></div><div><dt>${t("straight_pos")}</dt><dd>${m.straight_rank ? html`P${m.straight_rank}<small>/ ${of}</small>` : "—"}</dd></div></dl>
+    <p class="muted small">${t("straight_note")}</p>`;
 }
 
 // the rest of the old spec sheet, in the "Technical details" section

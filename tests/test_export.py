@@ -82,3 +82,15 @@ def test_export_without_measured_is_unchanged(tmp_path):
     empty, _, _ = _export(tmp_path, {}, "empty")
     for s in (a, b):
         assert (none / f"{s}.json").read_bytes() == (empty / f"{s}.json").read_bytes()
+
+
+def test_add_maps_links_gt_engine_and_our_maps(tmp_path):
+    from gt7bop.export import add_maps
+    (tmp_path / "maps").mkdir()
+    (tmp_path / "maps" / "circuit-de-spa-francorchamps.json").write_text('{"car_id": 3531, "points": []}', encoding="utf-8")
+    (tmp_path / "car_images.toml").write_text('"mercedes-amg-gt3-20" = 3531\n', encoding="utf-8")
+    combos = [{"id": "circuit-de-spa-francorchamps"}, {"id": "sardegna-road-track-a-reverse"}, {"id": "sugo-international-racing-course"}]
+    add_maps(combos, tmp_path / "maps", tmp_path / "car_images.toml")
+    assert combos[0] == {"id": "circuit-de-spa-francorchamps", "gte_map": "lo_spa-francorchamps", "map": {"car": "mercedes-amg-gt3-20"}}
+    assert combos[1] == {"id": "sardegna-road-track-a-reverse", "gte_map": "lo_sardegna-road"}
+    assert combos[2] == {"id": "sugo-international-racing-course"}  # not on GT ENG!NE: no link

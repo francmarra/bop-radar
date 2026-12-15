@@ -40,20 +40,6 @@
      "track_id": "brands-hatch-grand-prix-circuit",
      "cars": [
       {
-       "id": "beetle-gr-3",
-       "name": "Beetle Gr.3",
-       "tier": "A",
-       "source": "live",
-       "laps": 7,
-       "share": 7,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
        "id": "m6-gt3-sprint-model-16",
        "name": "M6 GT3 Sprint Model '16",
        "tier": "S",
@@ -80,9 +66,23 @@
         ],
         "saves_tyres": false
        }
+      },
+      {
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
+       "tier": "A",
+       "source": "live",
+       "laps": 8,
+       "share": 8,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
       }
      ],
-     "balance": 3.7
+     "balance": 3.8
     },
     {
      "race": "C",

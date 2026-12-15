@@ -24,7 +24,7 @@ DEPTH = 500  # laps read per event (top of the leaderboard = representative pace
 BOARD_RE = re.compile(r"p_rt_\d+_\d+")
 URL_RE = re.compile(r"/daily/leaderboard/\?event=[A-Za-z0-9_\-=]+")
 DATE_RE = re.compile(r"\d{4}-\d\d-\d\d")
-ARTICLE_RE = re.compile(r"<article class=\"daily-race-card[^\"]*\">(.*?)</article>", re.DOTALL)
+ARTICLE_RE = re.compile(r"<article class=\"daily-race-card[^\"]*\"[^>]*>(.*?)</article>", re.DOTALL)  # Dec 2026: running cards gained data-* attributes
 
 
 def _get(url: str) -> str:

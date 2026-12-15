@@ -372,3 +372,11 @@ details.sec:first-of-type { border-top: 0; padding-top: 0; }
 }
 @media print { .top, nav.tabs { display: none; } }
 .crow .dl { display: block; }
+/* own track map (trackmap.js): speed bands from --nerf (slow) to --buff (fast) */
+.tmap { display: block; width: 100%; max-height: 440px; margin: 8px 0; }
+.tmap polyline { fill: none; stroke-width: 5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.tmap .b0 { stroke: var(--nerf); } .tmap .b1 { stroke: color-mix(in oklab, var(--nerf) 75%, var(--buff)); }
+.tmap .b2 { stroke: color-mix(in oklab, var(--nerf) 50%, var(--buff)); } .tmap .b3 { stroke: color-mix(in oklab, var(--nerf) 25%, var(--buff)); }
+.tmap .b4 { stroke: var(--buff); } .tmap .start { fill: var(--text); }
+.map-legend { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); color: var(--muted); margin: 0 0 8px; }
+.map-legend .ramp { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--nerf), var(--buff)); }

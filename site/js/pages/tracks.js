@@ -6,6 +6,7 @@ import { app, setBadge } from "../ui.js";
 const groupLabel = (id) => gl(store.index, id);
 import { carById as cb } from "../data.js";
 import { carRow } from "../row.js";
+import { mapSvg, lapTime } from "../trackmap.js";
 const carById = (id) => cb(store.index, id);
 
 export async function tracksPage() {
@@ -37,6 +38,7 @@ export async function trackPage(id, group) {
   group = tr.groups[group] ? group : Object.keys(tr.groups)[0];
   state.group = group;
   const g = tr.groups[group];
+  const map = tr.map ? await load(`maps/${encodeURIComponent(tr.id)}.json`).catch(() => null) : null; // optional: the page works without it
   const events = g.events.map((e) => html`<div class="ev"><b class="mono">${e.date}</b> <span class="muted">Race ${e.race}</span>
     <span>${e.tyres.map((x) => html`<span class="tyre ${x.toLowerCase()}">${x}</span>`)}</span>
     <span class="muted small">${t("fuel")} ${e.fuel} · ${t("tyre_wear")} ${e.tyre_wear} · BoP ${e.bop || "?"}</span></div>`);
@@ -51,7 +53,11 @@ export async function trackPage(id, group) {
       <div class="toolbar between"><div><h3>${setBadge(tr.set)}</h3><h1>${tr.name}</h1></div>
       <div class="seg">${Object.keys(tr.groups).map((x) => html`<a class="${x === group ? "on" : ""}" href="${BASE}track/${encodeURIComponent(tr.id)}/${encodeURIComponent(x)}/">${groupLabel(x)}</a>`)}</div></div>
       <h3>${t("race_events")}</h3>${events.length ? events : html`<p class="muted">${t("no_events")}</p>`}
+      ${!map && tr.gte_map ? html`<p class="mt"><a class="link-more" href="https://gt-engine.com/gt7/tracks/track-maps.html#${tr.gte_map}">${t("gte_map")}</a></p>` : ""}
     </section>
+    ${map ? html`<section class="panel"><h2>${t("map_title")}</h2>${mapSvg(map.points, `${t("map_title")}: ${tr.name}`)}
+      <p class="map-legend" aria-hidden="true"><span>${Math.min(...map.points.map((p) => p[2]))} km/h</span><i class="ramp"></i><span>${Math.max(...map.points.map((p) => p[2]))} km/h</span></p>
+      <p class="note">${t("map_caption", lapTime(map.lap_s), carById(tr.map.car)?.name ?? "—")}</p></section>` : ""}
     <section class="panel"><h2>${t("track_cars")} · ${groupLabel(group)}</h2>
       <div class="rows">${rows}</div>
       <p class="note">${t("gap_note")}</p></section>`;

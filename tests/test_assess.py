@@ -53,3 +53,13 @@ def test_verdict_without_ps_per_t():
     cs = [Comparison("1.70", "2026-06-11", "1.71", "2026-08-20", sets={"m": {"Car A": CarRow("A", "FR", old, new)}}),
           Comparison("1.69", "2026-04-23", "1.70", "2026-06-11", sets={"m": {"Car A": CarRow("A", "FR", old, old)}})]
     assert assess_group(build_group("gr3", cs))["Car A"][-1]["verdict"] == "buff"
+
+
+def test_straight_rank_orders_by_0_1000_m_time():
+    fast, slow = {**m(680, 450, 1300), "acc_1000": 21.9}, {**m(690, 440, 1250), "acc_1000": 22.4}
+    cs = [Comparison("1.70", "2026-06-11", "1.71", "2026-08-20", sets={"m": {
+        "Car A": CarRow("A", "FR", fast, fast), "Car B": CarRow("B", "4WD", slow, slow), "Car C": CarRow("C", "FR", m(1, 1, 1), m(1, 1, 1))}})]
+    out = assess_group(build_group("gr3", cs))
+    assert out["Car A"][-1]["sets"]["m"]["straight_rank"] == 1 and out["Car A"][-1]["sets"]["m"]["acc_1000"] == 21.9
+    assert out["Car B"][-1]["sets"]["m"]["straight_rank"] == 2
+    assert "straight_rank" not in out["Car C"][-1]["sets"]["m"]  # no time, no rank

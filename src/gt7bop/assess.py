@@ -57,6 +57,7 @@ def assess_group(hist: GroupHistory) -> dict[str, list[dict]]:
         if not present:
             continue
         ranks = {s: _ranks(present, version, s) for s in SETS}
+        straight = {s: _straight_ranks(present, version, s) for s in SETS}
         wear, fuel = _wear_fuel_scores(present, version)
         for name, car in present.items():
             state = car.states[version]
@@ -66,6 +67,7 @@ def assess_group(hist: GroupHistory) -> dict[str, list[dict]]:
                 "date": date,
                 "changed": version in car.changed,
                 "sets": {s: {"rank": ranks[s][name], "tier": tier(ranks[s][name], len(present)),
+                             **({"straight_rank": straight[s][name]} if name in straight[s] else {}),
                              **_compact(state[s])} for s in SETS},
                 "of": len(present),
             }
@@ -83,6 +85,13 @@ def assess_group(hist: GroupHistory) -> dict[str, list[dict]]:
 
 def _ranks(present: dict[str, Car], version: str, s: str) -> dict[str, int]:
     order = sorted(present, key=lambda n: -(present[n].states[version][s].get("pp") or 0))
+    return {n: i + 1 for i, n in enumerate(order)}
+
+
+def _straight_ranks(present: dict[str, Car], version: str, s: str) -> dict[str, int]:
+    """Straight-line position in the class: 0-1000 m time, fastest first; cars without the time get no rank."""
+    times = {n: c.states[version][s].get("acc_1000") for n, c in present.items()}
+    order = sorted((n for n, v in times.items() if v), key=lambda n: times[n])
     return {n: i + 1 for i, n in enumerate(order)}
 
 
@@ -141,7 +150,7 @@ def _context(car, version, present, ranks, wear, fuel) -> dict:
     }
 
 
-KEEP = ("pp", "power_ps", "torque_kgfm", "weight_kg", "ps_per_t", "balance", "acc_100_150",
+KEEP = ("pp", "power_ps", "torque_kgfm", "weight_kg", "ps_per_t", "balance", "acc_400", "acc_1000", "acc_100_150",
         "rotg_60", "rotg_120", "rotg_240", "stab_low", "stab_high", "stab_low_flag", "stab_high_flag")
 
 

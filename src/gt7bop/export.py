@@ -10,7 +10,10 @@ from pathlib import Path
 from gt7bop.build import GroupHistory, version_key
 from gt7bop.leaderboards import effective_cars
 from gt7bop.ranking import rank_by_pace
-from gt7bop.tracks import rate_combos, version_at
+from gt7bop.tracks import gte_map_anchor, rate_combos, version_at
+
+STRAIGHT = ("straight_rank", "acc_1000")  # straight-line position and its 0-1000 m time, for the ranking's straight-line order
+
 
 GROUP_LABELS = {"gr1": "Gr.1", "gr2": "Gr.2", "gr3": "Gr.3", "gr4": "Gr.4"}
 
@@ -57,12 +60,24 @@ def apply_ranking(groups: list[dict], car_files: dict[str, dict], ranking: dict)
             now = by_car.get(c["id"])
             if not now:
                 continue
-            c["sets"] = {s: {**now[s], "pp": c["sets"][s].get("pp"), "pp_rank": c["sets"][s]["rank"]} for s in now}
+            c["sets"] = {s: {**now[s], "pp": c["sets"][s].get("pp"), "pp_rank": c["sets"][s]["rank"],
+                             **{k: c["sets"][s][k] for k in STRAIGHT if c["sets"][s].get(k) is not None}} for s in now}
             best = min(now, key=lambda s: (now[s]["rank"], s != "m"))
             c["best_set"] = best
             c["brief"] = {**c["brief"], "rank": now[best]["rank"], "tier": now[best]["tier"], "best_set": best}
             car_files[c["id"]]["now"] = c["sets"]
         g["cars"].sort(key=lambda c: c["sets"]["m"]["rank"])
+
+
+def add_maps(combos: list[dict], maps_dir: Path, car_images: Path) -> None:
+    """Per track: our own map (maps/<id>.json, from gt7-telemetry, with the car of that lap) and the GT ENG!NE map anchor."""
+    by_gt7 = {v: k for k, v in tomllib.loads(car_images.read_text(encoding="utf-8")).items()} if car_images.exists() else {}
+    for t in combos:
+        if anchor := gte_map_anchor(t["id"]):
+            t["gte_map"] = anchor
+        f = maps_dir / f"{t['id']}.json"
+        if f.exists():
+            t["map"] = {"car": by_gt7.get(json.loads(f.read_text(encoding="utf-8")).get("car_id"))}
 
 
 def export(histories: list[GroupHistory], assessments: dict[str, dict], out: Path, notes_dir: Path,
@@ -91,7 +106,8 @@ def export(histories: list[GroupHistory], assessments: dict[str, dict], out: Pat
             if last["v"] == latest:  # still in the current BoP list
                 cars_meta.append({
                     "id": s, "name": name, "maker": car.maker, "drivetrain": car.drivetrain,
-                    "sets": {k: {"rank": v["rank"], "tier": v["tier"], "pp": v.get("pp")}
+                    "sets": {k: {"rank": v["rank"], "tier": v["tier"], "pp": v.get("pp"),
+                                 **{x: v[x] for x in STRAIGHT if v.get(x) is not None}}
                              for k, v in last["sets"].items()},
                     "best_set": last["context"]["best_set"], "summary": last["summary"], "brief": _brief(last),
                     "last_change": next(({"v": e["v"], "verdict": e["verdict"]} for e in reversed(entries)
@@ -108,6 +124,7 @@ def export(histories: list[GroupHistory], assessments: dict[str, dict], out: Pat
         index["groups"].append({"id": hist.group, "label": GROUP_LABELS[hist.group],
                                 "latest": latest, "cars": cars_meta})
     combos = rate_combos(events or [], combo_input)
+    add_maps(combos, out / "maps", notes_dir.parent / "car_images.toml")
     _dump(out / "tracks.json", combos)
     apply_ranking(index["groups"], car_files, rank_by_pace(combos, combo_input))
     for t in combos:

@@ -72,3 +72,14 @@ test("measuredTracks counts tracks, not compounds", () => {
   assert.equal(measuredTracks([SPA, { ...SPA, compound: "RM" }, { ...SPA, track: "suzuka" }]), 2);
   assert.equal(measuredTracks(undefined), 0);
 });
+
+test("changeCell names the track types when a BoP changes them differently", async () => {
+  const { changeCell } = await import("../../site/js/pages/car.js");
+  const st = (p, w) => ({ power_ps: p, weight_kg: w });
+  const prev = { sets: { h: st(446, 1325), m: st(441, 1325), l: st(441, 1325) } };
+  const split = String(changeCell(prev, { sets: { h: st(441, 1325), m: st(446, 1325), l: st(441, 1325) } }));
+  assert.ok(split.includes(t("set_m")) && split.includes(t("set_h")) && !split.includes(t("set_l")), split);
+  const same = String(changeCell(prev, { sets: { h: st(451, 1335), m: st(446, 1335), l: st(446, 1335) } }));
+  assert.ok(!same.includes(t("set_m")), same);
+  assert.equal(String(changeCell(undefined, { delta: undefined })), "");
+});

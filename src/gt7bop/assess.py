@@ -162,13 +162,21 @@ def _delta(old: dict, new: dict) -> dict:
     return d
 
 
+def _ps_per_t(s: dict) -> float | None:
+    # old versions lack ps_per_t: derive it from power and weight
+    if s.get("ps_per_t"):
+        return s["ps_per_t"]
+    p, w = s.get("power_ps"), s.get("weight_kg")
+    return p / w * 1000 if p and w else None
+
+
 def _verdict(prev: dict, entry: dict) -> str:
     if not entry["changed"]:
         return "unchanged"
     # average power-to-weight change over the BoP sets that actually changed
     pcts = []
     for s in SETS:
-        old, new = prev["sets"][s].get("ps_per_t"), entry["sets"][s].get("ps_per_t")
+        old, new = _ps_per_t(prev["sets"][s]), _ps_per_t(entry["sets"][s])
         if old and new and old != new:
             pcts.append((new - old) / old * 100)
     if not pcts:

@@ -45,3 +45,11 @@ def test_verdict_and_summary():
     assert last["sets"]["m"]["rank"] == 1
     assert last["summary"].startswith("Buff (+5 PS)")
     assert out["Car A"][-2]["verdict"] == "unchanged"
+
+
+def test_verdict_without_ps_per_t():
+    old = {k: v for k, v in m(680, 450, 1300).items() if k != "ps_per_t"}
+    new = {k: v for k, v in m(684, 474, 1340).items() if k != "ps_per_t"}  # +24 PS +40 kg = more PS/t
+    cs = [Comparison("1.70", "2026-06-11", "1.71", "2026-08-20", sets={"m": {"Car A": CarRow("A", "FR", old, new)}}),
+          Comparison("1.69", "2026-04-23", "1.70", "2026-06-11", sets={"m": {"Car A": CarRow("A", "FR", old, old)}})]
+    assert assess_group(build_group("gr3", cs))["Car A"][-1]["verdict"] == "buff"

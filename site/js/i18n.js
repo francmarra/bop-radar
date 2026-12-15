@@ -8,7 +8,7 @@ export const I18N = {
     set_h_long: "High-speed tracks", set_m_long: "Mid-speed tracks", set_l_long: "Low-speed tracks",
     col_pp: "Performance level (PP)", col_traits: "Strengths", 
     level_S: "S: among the best", level_A: "A: strong", level_B: "B: average", level_C: "C: weaker",
-    rank_note: "Position = real lap pace in Daily Races on tracks of this type, when the car appears in the leaderboards (top 1000 laps) of at least 2 of them with its current BoP. Otherwise it is our estimate from BoP data (marked \"Estimate\"). Levels: S = top 10 %, A = top 35 %, B = top 70 %, C = the rest.", src_pace: (n) => `Real pace · ${n} ${n === 1 ? "track" : "tracks"}`, col_pp_rank: "PP rank",
+    rank_note: "Position = real lap pace in Daily Races on tracks of this type, when the car appears in the leaderboards (top 1000 laps) of at least 2 of them with its current BoP. Otherwise it is our estimate from BoP data (marked \"Estimate\"). Levels: S = top 10 %, A = top 35 %, B = top 70 %, C = the rest.", src_pace: (n) => `Real pace · ${n} ${n === 1 ? "track" : "tracks"}`, col_pp_rank: "Rank by PP",
     no_match: "No cars match.", find_car: "Which car for which track?", find_car_sub: "Pick a track and a class to see the best cars, from real leaderboard times.",
     pick_track: "Choose a track", go: "Show cars", tyres: "Tyres", fuel: "Fuel", tyre_wear: "Tyre wear", fuel_use: "Fuel use",
     buff: "Faster", nerf: "Slower", mixed: "Mixed", unchanged: "Unchanged", first_seen: "First appearance",
@@ -43,7 +43,7 @@ export const I18N = {
     
     
     home_title: "How did BoP change your car?", find_label: "Find your car", find_ph: "e.g. Ferrari 296", find_empty: "No car found for «{q}». Try just the maker, e.g. «Ferrari».",
-    leader: (g) => `No. 1 in ${g} now`, see_ranking: "See the full ranking", leaders_title: "Fastest in each class", n_faster: " cars faster", n_slower: " cars slower", 
+    leader: (g) => `No. 1 in ${g} now`, see_ranking: "See the full ranking", leaders_title: "Fastest in each class", n_faster: " cars faster", n_slower: " cars slower", n_mixed: " mixed", 
     ranking_title: "Cars by class", date_fmt: "Released",
     est_mark: "Estimate: little race data", est_legend: "* estimate, little race data",
     show_all: (n) => `Show all ${n} cars`,
@@ -131,7 +131,7 @@ export const I18N = {
     
     
     home_title: "Como é que o BoP mudou o teu carro?", find_label: "Procura o teu carro", find_ph: "por ex. Ferrari 296", find_empty: "Nenhum carro encontrado para «{q}». Experimenta só a marca, por ex. «Ferrari».",
-    leader: (g) => `N.º 1 em ${g} agora`, see_ranking: "Ver o ranking completo", leaders_title: "Os mais rápidos de cada classe", n_faster: " carros mais rápidos", n_slower: " carros mais lentos", 
+    leader: (g) => `N.º 1 em ${g} agora`, see_ranking: "Ver o ranking completo", leaders_title: "Os mais rápidos de cada classe", n_faster: " carros mais rápidos", n_slower: " carros mais lentos", n_mixed: " mistos", 
     ranking_title: "Carros por classe", date_fmt: "Publicada",
     est_mark: "Estimativa: poucos dados de corrida", est_legend: "* estimativa, poucos dados de corrida",
     show_all: (n) => `Ver os ${n} carros`,

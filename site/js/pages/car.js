@@ -6,6 +6,21 @@ import { app, verdict, tierBadge, setBadge, deltaText, level } from "../ui.js";
 import { carImg } from "../carimg.js";
 const groupLabel = (id) => gl(store.index, id);
 
+// a BoP can change each track type differently (e.g. +5 PS on medium, -5 PS on fast): show each distinct change with its track types
+export function changeCell(prev, e) {
+  const groups = new Map();
+  for (const s of prev ? ["m", "h", "l"] : []) {
+    const d = { power_ps: e.sets[s].power_ps - prev.sets[s].power_ps || undefined, weight_kg: e.sets[s].weight_kg - prev.sets[s].weight_kg || undefined };
+    if (!d.power_ps && !d.weight_kg) continue;
+    const k = `${d.power_ps}|${d.weight_kg}`;
+    groups.set(k, { d, sets: [...(groups.get(k)?.sets ?? []), s] });
+  }
+  const g = [...groups.values()];
+  if (!g.length) return e.delta ? deltaText(e.delta) : "";
+  if (g.length === 1 && g[0].sets.length === 3) return deltaText(g[0].d);
+  return g.map((x) => html`<span class="dl">${deltaText(x.d)} <span class="muted">(${x.sets.map((s) => t("set_" + s)).join(", ")})</span></span>`);
+}
+
 export async function carPage(id) {
   const car = await load(`cars/${id}.json`);
   const hist = car.history;
@@ -14,7 +29,7 @@ export async function carPage(id) {
   const first = hist[0].sets.m.pp, last = hist[hist.length - 1].sets.m.pp;
   const changeRows = changes.slice().reverse().map((e) => html`
         <button type="button" class="row crow" data-i="${hist.indexOf(e)}"><span class="mono">${e.v}</span><span class="muted mono">${e.date}</span>
-        <span>${e.verdict ? verdict(e.verdict) : html`<span class="muted">${t("first_seen")}</span>`}</span><span class="mono">${e.delta ? deltaText(e.delta) : ""}</span>
+        <span>${e.verdict ? verdict(e.verdict) : html`<span class="muted">${t("first_seen")}</span>`}</span><span class="mono">${changeCell(hist[hist.indexOf(e) - 1], e)}</span>
         <span class="mono">${num(e.sets.m.pp, 2)}</span><span class="mono">${e.sets.m.rank}/${e.of} ${tierBadge(e.sets.m.tier)}</span></button>`);
 
   app.innerHTML = html`
@@ -47,9 +62,10 @@ export async function carPage(id) {
   const nowBest = now ? Object.keys(now).reduce((a, b) => (now[b].rank < now[a].rank ? b : a), "m") : null;
   const trackNames = Object.fromEntries((car.tracks ?? []).map((r) => [r.id, r.name]));
   const brief = (e, i) => {
-    const b = { verdict: e.verdict, changed: e.changed, delta: e.delta, of: e.of, rank: e.sets[e.context.best_set].rank, tier: e.sets[e.context.best_set].tier, ...e.context };
+    // rank/tier = the medium-track one shown in the header, so the page gives one position; best_set only picks the wording
+    const b = { verdict: e.verdict, changed: e.changed, delta: e.delta, of: e.of, rank: e.sets.m.rank, tier: e.sets.m.tier, ...e.context };
     const m = { ...b, measured: measuredTracks(car.measured) };
-    return i === latest && now ? { ...m, best_set: nowBest, rank: now[nowBest].rank, tier: now[nowBest].tier } : m;
+    return i === latest && now ? { ...m, best_set: nowBest, rank: now.m.rank, tier: now.m.tier } : m;
   };
   const renderCtx = () => {
     const e = hist[selected], c = e.context, m = e.sets.m;

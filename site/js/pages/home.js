@@ -1,11 +1,11 @@
 import { t } from "../i18n.js";
 import { BASE } from "../router.js";
-import { html } from "../format.js";
+import { html, sourceBadge } from "../format.js";
 import { store, state } from "../data.js";
 import { app } from "../ui.js";
 import { updateTotals } from "../bop.js";
 import { weekRaces } from "./week.js";
-import { carLink, trackLink, findCar } from "../week.js";
+import { carLink, trackLink, findCar, rulesText } from "../week.js";
 import { carImg } from "../carimg.js";
 import { topCar } from "./ranking.js";
 
@@ -18,6 +18,7 @@ const race = (ix, r) => html`<li class="prog-race">
   <span class="big-letter" aria-hidden="true">${r.race}</span>
   <h2>${trackLink(r)}</h2>
   <p class="cls"><span class="sr">${t("race_letter", r.race)}, </span>${raceClass(r)}</p>
+  ${rulesText(r, t) ? html`<p class="rules muted small">${rulesText(r, t)}</p>` : ""}
   ${r.kind === "bop" && r.cars?.length
     ? html`<ol class="picks">${r.cars.slice(0, 3).map((c) => html`<li>${carImg(findCar(ix, c)?.id ?? c.id, "s")}${carLink(ix, c)}</li>`)}</ol>`
     : r.kind === "one-make" && r.car ? html`<p>${carLink(ix, r.car)}</p>` : ""}
@@ -41,11 +42,11 @@ export async function homePage() {
       : html`<section class="programme"><h1>${t("home_title")}</h1><p class="lead">${t("bop_explain")}</p></section>`}
     <section class="leaders" aria-labelledby="lead-h">
       <div class="sec-head"><h2 id="lead-h">${t("leaders_title")}</h2><a class="link-more" href="${BASE}ranking/">${t("see_ranking")}</a></div>
-      <ul class="lead-strip">${leaders.map(([x, c]) => html`<li><a href="${carHref(c)}">${carImg(c.id, "s")}<span class="lead-grp">${x.label}</span><b>${c.name}</b></a></li>`)}</ul>
+      <ul class="lead-strip">${leaders.map(([x, c]) => html`<li><a href="${carHref(c)}">${carImg(c.id, "s")}<span class="lead-grp">${x.label}</span><b>${c.name}</b>${sourceBadge(c.sets[state.set], t)}</a></li>`)}</ul>
     </section>
     ${u ? html`<section class="bopline" aria-labelledby="bop-h">
       <div class="sec-head"><h2 id="bop-h">${t("latest")}: ${u.version}</h2><a class="link-more" href="${BASE}update/${encodeURIComponent(u.version)}/">${t("see_changes")}</a></div>
       <div class="split" aria-hidden="true"><i class="up" style="width:${pct(tot.buff, all)}%"></i><i style="width:${pct(tot.mixed, all)}%"></i><i class="down" style="width:${pct(tot.nerf, all)}%"></i></div>
-      <p class="bop-nums"><span class="up"><b>${tot.buff}</b>${t("n_faster")}</span><span class="down"><b>${tot.nerf}</b>${t("n_slower")}</span></p>
+      <p class="bop-nums"><span class="up"><b>${tot.buff}</b>${t("n_faster")}</span><span class="down"><b>${tot.nerf}</b>${t("n_slower")}</span>${tot.mixed ? html`<span class="muted"><b>${tot.mixed}</b>${t("n_mixed")}</span>` : ""}</p>
     </section>` : ""}`;
 }

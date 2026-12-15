@@ -250,6 +250,7 @@ svg.chart text { fill: var(--muted); font: 15px var(--font); }
 .lead-strip .car-img-s, .lead-strip .car-sil { width: 100%; max-width: 220px; }
 .lead-grp { color: var(--muted); font-size: var(--fs-sm); }
 .lead-strip b { font-weight: 600; }
+.lead-strip .badge { justify-self: start; }
 .split { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--line); max-width: 640px; margin: 4px 0 10px; }
 .split .up { background: var(--buff); } .split .down { background: var(--nerf); }
 .bop-nums { display: flex; gap: 24px; flex-wrap: wrap; margin: 0; }
@@ -370,3 +371,4 @@ details.sec:first-of-type { border-top: 0; padding-top: 0; }
   .big-letter, .letter { color: CanvasText; -webkit-text-stroke: 0; }
 }
 @media print { .top, nav.tabs { display: none; } }
+.crow .dl { display: block; }

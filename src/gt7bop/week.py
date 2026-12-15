@@ -149,7 +149,11 @@ def update_week(out: Path, fetch=_get, log=print, ranking=fetch_ranking, class_o
                 raise ValueError(f"incomplete race card {r['race'] or '?'} (page layout changed?)")
         tracks = json.loads((out / "tracks.json").read_text(encoding="utf-8"))
         index = json.loads((out / "index.json").read_text(encoding="utf-8"))
-        week = build_week(schedule, tracks, index, date.today().isoformat(), live_rankings(page, ranking, log, class_of))
+        live = live_rankings(page, ranking, log, class_of)
+        if not live and any(r["week"] == "this" and r["kind"] == "bop" for r in schedule):
+            # the guide then falls back to older races without saying so: Dec 2026 it did for two weeks unnoticed
+            log("warning: week: no live leaderboard read for this week's BoP races (page layout changed?)")
+        week = build_week(schedule, tracks, index, date.today().isoformat(), live)
     except Exception as e:  # noqa: BLE001 — network, markup or data problems must not break the weekly job
         log(f"week: kept previous week.json ({e})")
         return False

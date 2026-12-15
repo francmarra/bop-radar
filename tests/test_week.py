@@ -265,3 +265,20 @@ def test_gtstats_class(monkeypatch):
     assert lb.gtstats_class("p_rt_1015390_001") == ""  # unreachable: no guess
     assert lb.gtstats_class("../etc") == ""  # third-party value never reaches a URL unchecked
     lb.gtstats_class.cache_clear()
+
+
+def test_live_rankings_tolerates_extra_card_attributes():
+    # Dec 2026: running cards gained data-daily-rotation-event and the guide silently fell back to old races
+    page = FIXTURE.replace('<article class="daily-race-card ">', '<article class="daily-race-card is-running" data-daily-rotation-event="15489">')
+    assert set(live_rankings(page, lambda url, board, depth: (["rows"], {}), log=print)) == {"B", "C"}
+
+
+def test_update_week_warns_without_live_data(tmp_path):
+    import json
+    (tmp_path / "tracks.json").write_text(json.dumps(TRACKS), encoding="utf-8")
+    (tmp_path / "index.json").write_text(json.dumps(INDEX), encoding="utf-8")
+    def down(url, board, depth):
+        raise OSError("401")
+    logs = []
+    assert update_week(tmp_path, fetch=lambda url: FIXTURE, log=logs.append, ranking=down, class_of=None)
+    assert any(m.startswith("warning: week: no live") for m in logs)

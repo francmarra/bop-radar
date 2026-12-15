@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "weeks": [
   {
    "label": "this",
@@ -40,50 +40,12 @@
      "track_id": "brands-hatch-grand-prix-circuit",
      "cars": [
       {
-       "id": "brz-gt300-21",
-       "name": "BRZ GT300 '21",
-       "tier": "S",
-       "source": "real",
-       "laps": 442,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "lancer-evolution-final-edition-gr-3",
-       "name": "Lancer Evolution Final Edition Gr.3",
-       "tier": "S",
-       "source": "real",
-       "laps": 5,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "911-gt3-r-992-22",
-       "name": "911 GT3 R (992) '22",
-       "tier": "S",
-       "source": "real",
-       "laps": 1375,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "m6-gt3-endurance-model-16",
-       "name": "M6 GT3 Endurance Model '16",
-       "tier": "S",
-       "source": "real",
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
+       "tier": "A",
+       "source": "live",
        "laps": 7,
+       "share": 7,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -95,8 +57,23 @@
        "id": "m6-gt3-sprint-model-16",
        "name": "M6 GT3 Sprint Model '16",
        "tier": "S",
-       "source": "real",
-       "laps": 21,
+       "source": "live",
+       "laps": 7,
+       "share": 7,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "brz-gt300-21",
+       "name": "BRZ GT300 '21",
+       "tier": "S",
+       "source": "live",
+       "laps": 31,
+       "share": 31,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -104,7 +81,8 @@
         "saves_tyres": false
        }
       }
-     ]
+     ],
+     "balance": 3.7
     },
     {
      "race": "C",
@@ -125,52 +103,12 @@
      "track_id": "circuit-de-barcelona-catalunya-gp-layout-no-chicane",
      "cars": [
       {
-       "id": "gt-by-citro-n-gr-4",
-       "name": "GT by Citroën Gr.4",
-       "tier": "S",
-       "source": "real",
-       "laps": 1855,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "elantra-n-tc-24",
-       "name": "ELANTRA N TC '24",
-       "tier": "S",
-       "source": "estimate",
-       "laps": null,
-       "why": {
-        "strengths": [
-         "acceleration",
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "swift-sport-gr-4",
-       "name": "Swift Sport Gr.4",
-       "tier": "S",
-       "source": "estimate",
-       "laps": null,
-       "why": {
-        "strengths": [
-         "acceleration",
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
        "id": "tt-cup-16",
        "name": "TT Cup '16",
        "tier": "A",
-       "source": "estimate",
-       "laps": null,
+       "source": "live",
+       "laps": 77,
+       "share": 77,
        "why": {
         "strengths": [
          "acceleration",
@@ -180,20 +118,19 @@
        }
       },
       {
-       "id": "mazda3-gr-4",
-       "name": "MAZDA3 Gr.4",
-       "tier": "A",
-       "source": "estimate",
-       "laps": null,
+       "id": "hurac-n-gr-4",
+       "name": "Huracán Gr.4",
+       "tier": "B",
+       "source": "live",
+       "laps": 22,
+       "share": 22,
        "why": {
-        "strengths": [
-         "acceleration",
-         "high-speed cornering"
-        ],
+        "strengths": [],
         "saves_tyres": true
        }
       }
-     ]
+     ],
+     "balance": 1.6
     }
    ]
   },

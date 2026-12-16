@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "weeks": [
   {
    "label": "this",
@@ -40,12 +40,26 @@
      "track_id": "brands-hatch-grand-prix-circuit",
      "cars": [
       {
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
+       "tier": "A",
+       "source": "live",
+       "laps": 7,
+       "share": 7,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
        "id": "m6-gt3-sprint-model-16",
        "name": "M6 GT3 Sprint Model '16",
        "tier": "S",
        "source": "live",
-       "laps": 7,
-       "share": 7,
+       "laps": 6,
+       "share": 6,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -58,22 +72,8 @@
        "name": "BRZ GT300 '21",
        "tier": "S",
        "source": "live",
-       "laps": 31,
-       "share": 31,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "beetle-gr-3",
-       "name": "Beetle Gr.3",
-       "tier": "A",
-       "source": "live",
-       "laps": 8,
-       "share": 8,
+       "laps": 29,
+       "share": 29,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -82,7 +82,7 @@
        }
       }
      ],
-     "balance": 3.8
+     "balance": 3.3
     },
     {
      "race": "C",
@@ -107,8 +107,8 @@
        "name": "TT Cup '16",
        "tier": "A",
        "source": "live",
-       "laps": 77,
-       "share": 77,
+       "laps": 80,
+       "share": 80,
        "why": {
         "strengths": [
          "acceleration",
@@ -122,15 +122,15 @@
        "name": "Huracán Gr.4",
        "tier": "B",
        "source": "live",
-       "laps": 22,
-       "share": 22,
+       "laps": 20,
+       "share": 20,
        "why": {
         "strengths": [],
         "saves_tyres": true
        }
       }
      ],
-     "balance": 1.6
+     "balance": 1.5
     }
    ]
   },

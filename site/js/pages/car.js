@@ -26,7 +26,12 @@ export async function carPage(id) {
   const hist = car.history;
   const changes = hist.filter((e, i) => e.changed || i === 0);
   let selected = hist.length - 1;
-  const first = hist[0].sets.m.pp, last = hist[hist.length - 1].sets.m.pp;
+  const metrics = [["pp", "PP", 2], ["ps_per_t", "PS/t", 1], ["power_ps", t("power"), 0], ["weight_kg", t("weight"), 0]];
+  const chartAlt = (k) => { // the chart's text alternative: first and last medium-track value of the chosen metric
+    const [, label, d] = metrics.find((m) => m[0] === k);
+    const vals = hist.map((e) => e.sets.m[k]).filter((v) => typeof v === "number");
+    return vals.length ? t("chart_alt", label, num(vals[0], d), num(vals[vals.length - 1], d), hist.length) : "";
+  };
   const changeRows = changes.slice().reverse().map((e) => html`
         <button type="button" class="row crow" data-i="${hist.indexOf(e)}"><span class="mono">${e.v}</span><span class="muted mono">${e.date}</span>
         <span>${e.verdict ? verdict(e.verdict) : html`<span class="muted">${t("first_seen")}</span>`}</span><span class="mono">${changeCell(hist[hist.indexOf(e) - 1], e)}</span>
@@ -42,10 +47,10 @@ export async function carPage(id) {
     </section>
     ${car.notes?.text ? html`<div class="card" style="margin-bottom:18px"><h3>${t("notes")}</h3><p>${car.notes.text}</p></div>` : ""}
     <details class="panel sec" open><summary><h2>${t("history")}</h2></summary><div class="toolbar between">
-      <div class="seg" id="metric" role="group" aria-label="${t("history")}">${[["pp", "PP"], ["ps_per_t", "PS/t"], ["power_ps", t("power")], ["weight_kg", t("weight")]].map(([k, l], i) => html`<button type="button" class="${i ? "" : "on"}" aria-pressed="${!i}" data-k="${k}">${l}</button>`)}</div></div>
+      <div class="seg" id="metric" role="group" aria-label="${t("history")}">${metrics.map(([k, l], i) => html`<button type="button" class="${i ? "" : "on"}" aria-pressed="${!i}" data-k="${k}">${l}</button>`)}</div></div>
       <div id="chart"></div>
-      <p class="muted small">${t("chart_alt", num(first, 2), num(last, 2), hist.length)}</p>
-      <div class="legend">${["h", "m", "l"].map((s) => html`<span><i style="background:var(--${s})"></i>${t("set_" + s + "_long")}</span>`)}</div>
+      <p class="muted small" id="chart-alt" aria-live="polite">${chartAlt("pp")}</p>
+      <div class="legend">${["h", "m", "l"].map((s) => html`<span><i class="${s}" style="border-color:var(--${s})"></i>${t("set_" + s + "_long")}</span>`)}</div>
       <h2 class="mt">${t("bop_changes")}</h2>
       ${changes.length > 1 ? html`<p class="muted small">${t("ctx_hint")}</p>
       <div class="rows" id="changes"><div class="row crow head"><span>${t("col_version")}</span><span>${t("col_date")}</span><span>${t("col_verdict")}</span><span>${t("col_pw")}</span><span>PP</span><span>${t("col_pp_rank")}</span></div>
@@ -93,6 +98,7 @@ export async function carPage(id) {
     const k = ev.target.dataset.k; if (!k) return;
     app.querySelectorAll("#metric button").forEach((b) => { b.classList.toggle("on", b === ev.target); b.setAttribute("aria-pressed", String(b === ev.target)); });
     box.innerHTML = chart(hist, k, box.clientWidth || undefined);
+    app.querySelector("#chart-alt").textContent = chartAlt(k);
   };
   app.querySelector("#back").onclick = () => { state.group = car.group; }; // the link names this class
   const box = app.querySelector("#chart");
@@ -154,11 +160,11 @@ function chart(hist, key, W = 1000) {
   const lines = ["l", "m", "h"].map((s) => {
     let d = "";
     hist.forEach((e, i) => { const v = e.sets[s][key]; if (typeof v !== "number") return; d += d ? ` H${x(i)} V${y(v)}` : `M${x(i)} ${y(v)}`; });
-    return html`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    return html`<path class="${s}" d="${d}" fill="none" stroke="var(--${s})" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
   });
   const ticks = [0, 0.5, 1].map((f) => { const v = lo + f * (hi - lo); return html`<text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${v.toFixed(key === "pp" ? 1 : 0)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`; });
   const step = Math.ceil(hist.length / Math.max(2, Math.min(8, Math.floor((W - P.l) / 64)))); // ≥64 px per version label
   const last = hist.length - 1; // last label ends at the edge so it isn't clipped; skip a step label that would collide with it
   const xl = hist.map((e, i) => (i === last || (i % step === 0 && last - i >= step / 2) ? html`<text x="${x(i)}" y="${H - 8}" text-anchor="${i === last && i ? "end" : "middle"}">${e.v}</text>` : ""));
-  return html`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${key}">${ticks}${lines}${xl}</svg>`;
+  return html`<svg class="chart" viewBox="0 0 ${W} ${H}" aria-hidden="true">${ticks}${lines}${xl}</svg>`; // #chart-alt is its text alternative
 }

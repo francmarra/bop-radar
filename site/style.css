@@ -82,7 +82,8 @@ footer p { margin: 0; }
 h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; letter-spacing: -.01em; }
 h1 { font-size: var(--fs-h1); font-weight: 800; font-stretch: var(--wide); line-height: 1.1; }
 h2 { font-size: var(--fs-h2); font-weight: 700; }
-h3 { font-size: var(--fs-base); font-weight: 600; color: var(--muted); }
+h3, .h3 { font-size: var(--fs-base); font-weight: 600; color: var(--muted); }
+.kicker { margin: 0 0 8px; }
 h1:focus { outline: none; }
 p { margin: 0 0 12px; }
 .muted { color: var(--muted); } .small { font-size: var(--fs-sm); } .mono { font-variant-numeric: tabular-nums; } .mt { margin-top: 14px; } .pad { padding: 16px; }
@@ -188,7 +189,10 @@ div.row.cr { cursor: default; } div.row.cr:hover { background: none; }
 svg.chart { width: 100%; height: 260px; display: block; }
 svg.chart text { fill: var(--muted); font: 15px var(--font); }
 .legend { display: flex; gap: 4px 16px; flex-wrap: wrap; font-size: var(--fs-sm); color: var(--muted); }
-.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 6px; }
+.legend i { display: inline-block; width: 16px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+/* line styles as well as colours, so the three track types don't rely on colour alone */
+svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray: 2 3; }
+.legend i.m { border-top-style: dashed; } .legend i.l { border-top-style: dotted; }
 .updates a { display: grid; grid-template-columns: 80px 140px 1fr; gap: 12px; padding: 14px 8px; min-height: var(--tap); border-bottom: 1px solid var(--line); align-items: center; }
 .updates a:hover { background: var(--hover); text-decoration: none; }
 

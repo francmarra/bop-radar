@@ -39,7 +39,7 @@ export async function trackPage(id, group) {
   state.group = group;
   const g = tr.groups[group];
   const map = tr.map ? await load(`maps/${encodeURIComponent(tr.id)}.json`).catch(() => null) : null; // optional: the page works without it
-  const events = g.events.map((e) => html`<div class="ev"><b class="mono">${e.date}</b> <span class="muted">Race ${e.race}</span>
+  const events = g.events.map((e) => html`<div class="ev"><b class="mono">${e.date}</b> <span class="muted">${t("race_letter", e.race)}</span>
     <span>${e.tyres.map((x) => html`<span class="tyre ${x.toLowerCase()}">${x}</span>`)}</span>
     <span class="muted small">${t("fuel")} ${e.fuel} · ${t("tyre_wear")} ${e.tyre_wear} · BoP ${e.bop || "?"}</span></div>`);
   const rows = g.cars.map((c, i) => {
@@ -50,9 +50,9 @@ export async function trackPage(id, group) {
   app.innerHTML = html`
     <p><a href="${BASE}tracks/" class="muted">← ${t("tracks_title")}</a></p>
     <section class="panel">
-      <div class="toolbar between"><div><h3>${setBadge(tr.set)}</h3><h1>${tr.name}</h1></div>
+      <div class="toolbar between"><div><p class="kicker">${setBadge(tr.set)}</p><h1>${tr.name}</h1></div>
       <div class="seg">${Object.keys(tr.groups).map((x) => html`<a class="${x === group ? "on" : ""}" href="${BASE}track/${encodeURIComponent(tr.id)}/${encodeURIComponent(x)}/">${groupLabel(x)}</a>`)}</div></div>
-      <h3>${t("race_events")}</h3>${events.length ? events : html`<p class="muted">${t("no_events")}</p>`}
+      <h2 class="h3">${t("race_events")}</h2>${events.length ? events : html`<p class="muted">${t("no_events")}</p>`}
       ${!map && tr.gte_map ? html`<p class="mt"><a class="link-more" href="https://gt-engine.com/gt7/tracks/track-maps.html#${tr.gte_map}">${t("gte_map")}</a></p>` : ""}
     </section>
     ${map ? html`<section class="panel"><h2>${t("map_title")}</h2>${mapSvg(map.points, `${t("map_title")}: ${tr.name}`)}

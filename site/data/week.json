@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "weeks": [
   {
    "label": "this",
@@ -44,8 +44,8 @@
        "name": "Prelude Gr.3",
        "tier": "A",
        "source": "live",
-       "laps": 45,
-       "share": 45,
+       "laps": 42,
+       "share": 42,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -58,8 +58,8 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": "S",
        "source": "live",
-       "laps": 8,
-       "share": 8,
+       "laps": 12,
+       "share": 12,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -72,8 +72,8 @@
        "name": "Beetle Gr.3",
        "tier": "A",
        "source": "live",
-       "laps": 13,
-       "share": 13,
+       "laps": 16,
+       "share": 16,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -86,8 +86,8 @@
        "name": "BRZ GT300 '21",
        "tier": "S",
        "source": "live",
-       "laps": 24,
-       "share": 24,
+       "laps": 21,
+       "share": 21,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -96,7 +96,7 @@
        }
       }
      ],
-     "balance": 3.5
+     "balance": 3.8
     },
     {
      "race": "C",
@@ -121,8 +121,8 @@
        "name": "TT Cup '16",
        "tier": "A",
        "source": "live",
-       "laps": 86,
-       "share": 86,
+       "laps": 91,
+       "share": 91,
        "why": {
         "strengths": [
          "acceleration",
@@ -136,15 +136,15 @@
        "name": "Huracán Gr.4",
        "tier": "B",
        "source": "live",
-       "laps": 14,
-       "share": 14,
+       "laps": 9,
+       "share": 9,
        "why": {
         "strengths": [],
         "saves_tyres": true
        }
       }
      ],
-     "balance": 1.3
+     "balance": 1.2
     }
    ]
   },

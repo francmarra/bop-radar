@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "weeks": [
   {
    "label": "this",
@@ -44,22 +44,8 @@
        "name": "Prelude Gr.3",
        "tier": "A",
        "source": "live",
-       "laps": 42,
-       "share": 42,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "m6-gt3-sprint-model-16",
-       "name": "M6 GT3 Sprint Model '16",
-       "tier": "S",
-       "source": "live",
-       "laps": 12,
-       "share": 12,
+       "laps": 40,
+       "share": 40,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -72,8 +58,22 @@
        "name": "Beetle Gr.3",
        "tier": "A",
        "source": "live",
-       "laps": 16,
-       "share": 16,
+       "laps": 21,
+       "share": 21,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "m6-gt3-sprint-model-16",
+       "name": "M6 GT3 Sprint Model '16",
+       "tier": "S",
+       "source": "live",
+       "laps": 13,
+       "share": 13,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -86,8 +86,8 @@
        "name": "BRZ GT300 '21",
        "tier": "S",
        "source": "live",
-       "laps": 21,
-       "share": 21,
+       "laps": 18,
+       "share": 18,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -96,7 +96,7 @@
        }
       }
      ],
-     "balance": 3.8
+     "balance": 3.9
     },
     {
      "race": "C",
@@ -121,8 +121,8 @@
        "name": "TT Cup '16",
        "tier": "A",
        "source": "live",
-       "laps": 91,
-       "share": 91,
+       "laps": 93,
+       "share": 93,
        "why": {
         "strengths": [
          "acceleration",
@@ -136,21 +136,77 @@
        "name": "Huracán Gr.4",
        "tier": "B",
        "source": "live",
-       "laps": 9,
-       "share": 9,
+       "laps": 7,
+       "share": 7,
        "why": {
         "strengths": [],
         "saves_tyres": true
        }
       }
      ],
-     "balance": 1.2
+     "balance": 1.1
     }
    ]
   },
   {
    "label": "next",
-   "races": []
+   "races": [
+    {
+     "race": "A",
+     "start": "2026-12-21",
+     "track": "SUGO International Racing Course",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "CS"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": null,
+     "track_set": "m",
+     "track_id": "sugo-international-racing-course",
+     "cars": []
+    },
+    {
+     "race": "B",
+     "start": "2026-12-21",
+     "track": "Red Bull Ring",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "RM"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": null,
+     "track_set": "m",
+     "track_id": "red-bull-ring",
+     "cars": []
+    },
+    {
+     "race": "C",
+     "start": "2026-12-21",
+     "track": "Yas Marina Circuit",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "RM",
+      "RS"
+     ],
+     "fuel": "x3",
+     "tyre_wear": "x4",
+     "group": null,
+     "track_set": "m",
+     "track_id": "yas-marina-circuit",
+     "cars": []
+    }
+   ]
   }
  ]
 }

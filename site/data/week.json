@@ -1,164 +1,17 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "weeks": [
   {
    "label": "this",
    "races": [
     {
      "race": "A",
-     "start": "2026-12-14",
-     "track": "Autumn Ring",
-     "course_id": "1341",
-     "category": "Specified Car",
-     "kind": "one-make",
-     "car": "BMW M5 '05",
-     "tyres": [
-      "SH"
-     ],
-     "fuel": "x1",
-     "tyre_wear": "x1",
-     "group": null,
-     "track_set": "m",
-     "track_id": null,
-     "cars": []
-    },
-    {
-     "race": "B",
-     "start": "2026-12-14",
-     "track": "Brands Hatch Grand Prix Circuit",
-     "course_id": "",
-     "category": "Gr.3",
-     "kind": "bop",
-     "car": null,
-     "tyres": [
-      "RH"
-     ],
-     "fuel": "x1",
-     "tyre_wear": "x1",
-     "group": "gr3",
-     "track_set": "m",
-     "track_id": "brands-hatch-grand-prix-circuit",
-     "cars": [
-      {
-       "id": "beetle-gr-3",
-       "name": "Beetle Gr.3",
-       "tier": "A",
-       "source": "live",
-       "laps": 33,
-       "share": 33,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "prelude-gr-3",
-       "name": "Prelude Gr.3",
-       "tier": "A",
-       "source": "live",
-       "laps": 35,
-       "share": 35,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "m6-gt3-sprint-model-16",
-       "name": "M6 GT3 Sprint Model '16",
-       "tier": "S",
-       "source": "live",
-       "laps": 11,
-       "share": 11,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "brz-gt300-21",
-       "name": "BRZ GT300 '21",
-       "tier": "S",
-       "source": "live",
-       "laps": 14,
-       "share": 14,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      }
-     ],
-     "balance": 3.8
-    },
-    {
-     "race": "C",
-     "start": "2026-12-14",
-     "track": "Circuit de Barcelona-Catalunya GP Layout No Chicane",
-     "course_id": "",
-     "category": "Gr.4",
-     "kind": "bop",
-     "car": null,
-     "tyres": [
-      "RM",
-      "RS"
-     ],
-     "fuel": "x2",
-     "tyre_wear": "x4",
-     "group": "gr4",
-     "track_set": "m",
-     "track_id": "circuit-de-barcelona-catalunya-gp-layout-no-chicane",
-     "cars": [
-      {
-       "id": "tt-cup-16",
-       "name": "TT Cup '16",
-       "tier": "A",
-       "source": "live",
-       "laps": 92,
-       "share": 92,
-       "why": {
-        "strengths": [
-         "acceleration",
-         "high-speed cornering"
-        ],
-        "saves_tyres": true
-       }
-      },
-      {
-       "id": "hurac-n-gr-4",
-       "name": "Huracán Gr.4",
-       "tier": "B",
-       "source": "live",
-       "laps": 8,
-       "share": 8,
-       "why": {
-        "strengths": [],
-        "saves_tyres": true
-       }
-      }
-     ],
-     "balance": 1.2
-    }
-   ]
-  },
-  {
-   "label": "next",
-   "races": [
-    {
-     "race": "A",
      "start": "2026-12-21",
      "track": "SUGO International Racing Course",
      "course_id": "",
-     "category": "",
-     "kind": "tbd",
-     "car": null,
+     "category": "Specified Car",
+     "kind": "one-make",
+     "car": "Toyota Prius Z Plug-in Hybrid '23",
      "tyres": [
       "CS"
      ],
@@ -174,38 +27,126 @@
      "start": "2026-12-21",
      "track": "Red Bull Ring",
      "course_id": "",
-     "category": "",
-     "kind": "tbd",
+     "category": "Gr.4",
+     "kind": "bop",
      "car": null,
      "tyres": [
       "RM"
      ],
      "fuel": "x1",
      "tyre_wear": "x1",
-     "group": null,
+     "group": "gr4",
      "track_set": "m",
      "track_id": "red-bull-ring",
-     "cars": []
+     "cars": [
+      {
+       "id": "atenza-gr-4",
+       "name": "Atenza Gr.4",
+       "tier": "A",
+       "source": "live",
+       "laps": 87,
+       "share": 87,
+       "why": {
+        "strengths": [],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "155-2-5-v6-ti-93",
+       "name": "155 2.5 V6 TI '93",
+       "tier": "B",
+       "source": "live",
+       "laps": 5,
+       "share": 5,
+       "why": {
+        "strengths": [
+         "acceleration"
+        ],
+        "saves_tyres": false
+       }
+      }
+     ],
+     "balance": 1.3
     },
     {
      "race": "C",
      "start": "2026-12-21",
      "track": "Autumn Ring - West",
      "course_id": "1362",
-     "category": "",
-     "kind": "tbd",
+     "category": "Gr.3",
+     "kind": "bop",
      "car": null,
      "tyres": [
       "RS"
      ],
      "fuel": "x2",
      "tyre_wear": "x4",
-     "group": null,
+     "group": "gr3",
      "track_set": "m",
      "track_id": null,
-     "cars": []
+     "cars": [
+      {
+       "id": "prelude-gr-3",
+       "name": "Prelude Gr.3",
+       "tier": null,
+       "source": "live",
+       "laps": 58,
+       "share": 58,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "m6-gt3-sprint-model-16",
+       "name": "M6 GT3 Sprint Model '16",
+       "tier": null,
+       "source": "live",
+       "laps": 18,
+       "share": 18,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
+       "tier": null,
+       "source": "live",
+       "laps": 6,
+       "share": 6,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "gt-r-nismo-gt3-18",
+       "name": "GT-R NISMO GT3 '18",
+       "tier": null,
+       "source": "live",
+       "laps": 6,
+       "share": 6,
+       "why": {
+        "strengths": [],
+        "saves_tyres": false
+       }
+      }
+     ],
+     "balance": 2.6
     }
    ]
+  },
+  {
+   "label": "next",
+   "races": []
   }
  ]
 }

@@ -1,0 +1,96 @@
+{
+"date": "2026-12-14",
+"board": "p_rt_1015498_001",
+"race": "B",
+"track": "Brands Hatch Grand Prix Circuit",
+"course_id": "",
+"group": "gr3",
+"tyres": [
+"RH"
+],
+"fuel": "x1",
+"tyre_wear": "x1",
+"cars": [
+{
+"code": 3305,
+"name": "Volkswagen Beetle Gr.3",
+"laps": 142,
+"best_ms": 83831,
+"pace_ms": 84124,
+"gap_pct": 0.039,
+"top100": 37
+},
+{
+"code": 3657,
+"name": "HRC Prelude Gr.3",
+"laps": 200,
+"best_ms": 84063,
+"pace_ms": 84390,
+"gap_pct": 0.355,
+"top100": 35
+},
+{
+"code": 3221,
+"name": "BMW M6 GT3 Sprint Model '16",
+"laps": 58,
+"best_ms": 83990,
+"pace_ms": 84490,
+"gap_pct": 0.474,
+"top100": 13
+},
+{
+"code": 3474,
+"name": "Subaru BRZ GT300 '21",
+"laps": 42,
+"best_ms": 84215,
+"pace_ms": 84591,
+"gap_pct": 0.595,
+"top100": 9
+},
+{
+"code": 3218,
+"name": "BMW M6 GT3 Endurance Model '16",
+"laps": 16,
+"best_ms": 84402,
+"pace_ms": 84756,
+"gap_pct": 0.791,
+"top100": 3
+},
+{
+"code": 3237,
+"name": "Mazda Atenza Gr.3",
+"laps": 6,
+"best_ms": 84655,
+"pace_ms": 84926,
+"gap_pct": 0.994,
+"top100": 0
+},
+{
+"code": 3600,
+"name": "Porsche 911 GT3 R (992) '22",
+"laps": 6,
+"best_ms": 84728,
+"pace_ms": 84948,
+"gap_pct": 1.02,
+"top100": 0
+},
+{
+"code": 2186,
+"name": "Subaru WRX Gr.3",
+"laps": 6,
+"best_ms": 84757,
+"pace_ms": 84982,
+"gap_pct": 1.059,
+"top100": 0
+},
+{
+"code": 2160,
+"name": "Hyundai Genesis Gr.3",
+"laps": 5,
+"best_ms": 84701,
+"pace_ms": 85026,
+"gap_pct": 1.112,
+"top100": 0
+}
+]
+}

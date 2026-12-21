@@ -1,0 +1,34 @@
+{
+"date": "2026-12-14",
+"board": "p_rt_1015499_001",
+"race": "C",
+"track": "Circuit de Barcelona-Catalunya GP Layout No Chicane",
+"course_id": "",
+"group": "gr4",
+"tyres": [
+"RM",
+"RS"
+],
+"fuel": "x2",
+"tyre_wear": "x4",
+"cars": [
+{
+"code": 3298,
+"name": "Audi TT Cup '16",
+"laps": 445,
+"best_ms": 105252,
+"pace_ms": 105445,
+"gap_pct": 0.003,
+"top100": 92
+},
+{
+"code": 3253,
+"name": "Lamborghini Huracán Gr.4",
+"laps": 49,
+"best_ms": 105380,
+"pace_ms": 105915,
+"gap_pct": 0.449,
+"top100": 8
+}
+]
+}

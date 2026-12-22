@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "weeks": [
   {
    "label": "this",
@@ -44,29 +44,15 @@
        "name": "Atenza Gr.4",
        "tier": "A",
        "source": "live",
-       "laps": 87,
-       "share": 87,
+       "laps": 96,
+       "share": 96,
        "why": {
         "strengths": [],
         "saves_tyres": false
        }
-      },
-      {
-       "id": "155-2-5-v6-ti-93",
-       "name": "155 2.5 V6 TI '93",
-       "tier": "B",
-       "source": "live",
-       "laps": 5,
-       "share": 5,
-       "why": {
-        "strengths": [
-         "acceleration"
-        ],
-        "saves_tyres": false
-       }
       }
      ],
-     "balance": 1.3
+     "balance": 1.1
     },
     {
      "race": "C",
@@ -86,12 +72,26 @@
      "track_id": null,
      "cars": [
       {
+       "id": "m6-gt3-endurance-model-16",
+       "name": "M6 GT3 Endurance Model '16",
+       "tier": null,
+       "source": "live",
+       "laps": 6,
+       "share": 6,
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
        "id": "prelude-gr-3",
        "name": "Prelude Gr.3",
        "tier": null,
        "source": "live",
-       "laps": 58,
-       "share": 58,
+       "laps": 61,
+       "share": 61,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -104,8 +104,8 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": null,
        "source": "live",
-       "laps": 18,
-       "share": 18,
+       "laps": 20,
+       "share": 20,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -118,29 +118,17 @@
        "name": "Beetle Gr.3",
        "tier": null,
        "source": "live",
-       "laps": 6,
-       "share": 6,
+       "laps": 5,
+       "share": 5,
        "why": {
         "strengths": [
          "high-speed cornering"
         ],
         "saves_tyres": false
        }
-      },
-      {
-       "id": "gt-r-nismo-gt3-18",
-       "name": "GT-R NISMO GT3 '18",
-       "tier": null,
-       "source": "live",
-       "laps": 6,
-       "share": 6,
-       "why": {
-        "strengths": [],
-        "saves_tyres": false
-       }
       }
      ],
-     "balance": 2.6
+     "balance": 2.4
     }
    ]
   },

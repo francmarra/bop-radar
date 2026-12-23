@@ -3,14 +3,13 @@ import assert from "node:assert/strict";
 
 globalThis.document = { getElementById: () => null };
 const { t, setLang } = await import("../../site/js/i18n.js");
-const { store } = await import("../../site/js/data.js");
-const { specSheet, techSheet, heroPic, measuredLines, measuredTracks } = await import("../../site/js/pages/car.js");
+const { specSheet, techSheet, measuredLines, measuredTracks } = await import("../../site/js/pages/car.js");
 
-test("specSheet shows the four headline values", () => {
-  const s = String(specSheet({ power_ps: 476, weight_kg: 1260, ps_per_t: 377.8, pp: 687.78, balance: "52:48" }, t));
-  for (const x of ["476", "377.8", "687.78"]) assert.ok(s.includes(x), x);
-  assert.ok(s.includes("1260") || s.includes("1,260"));
-  assert.equal(s.match(/<dt/g).length, 4);
+test("specSheet shows the position and the five headline values", () => {
+  const s = String(specSheet({ power_ps: 476, weight_kg: 1260, ps_per_t: 377.8, pp: 687.78, acc_1000: 22.29, straight_rank: 39, balance: "52:48" }, t,
+    { rank: 11, tier: "A", of: 54, source: "Estimate", change: { v: "1.73", p: 0, w: -15 } }));
+  for (const x of ["476", "1260", "377.8", "687.78", "22.29", "P39", "of 54", "Level A, estimate", "−15 kg</span> in 1.73", t("same")]) assert.ok(s.includes(x), x);
+  assert.equal(s.match(/<dt/g).length, 6);
   assert.ok(!s.includes(t("balance")));
 });
 
@@ -25,17 +24,13 @@ test("specSheet renders missing values as a dash", () => {
   assert.ok(!/undefined|NaN/.test(s));
 });
 
-test("heroPic adds a hidden reflection only for real pictures", () => {
-  store.images = {};
-  const sil = String(heroPic("zz"));
-  assert.equal(sil.match(/car-sil/g).length, 1);
-  assert.ok(!sil.includes("reflection"));
-  store.images = { a: [1280, 720] };
-  const pic = String(heroPic("a"));
-  assert.ok(pic.includes('class="reflection" aria-hidden="true"'));
-  assert.equal(pic.match(/<img/g).length, 2);
+test("setChange shows what one BoP did on one track type", async () => {
+  const { setChange } = await import("../../site/js/pages/car.js");
+  const st = (p, w) => ({ power_ps: p, weight_kg: w });
+  const prev = { sets: { h: st(446, 1325), m: st(441, 1325) } }, e = { sets: { h: st(441, 1335), m: st(441, 1325) } };
+  assert.ok(/−5 PS.*\+10 kg/.test(String(setChange(prev, e, "h"))));
+  assert.ok(String(setChange(prev, e, "m")).includes(t("same")));
 });
-
 
 const SPA = { track: "spa", compound: "RS", fuel_pct_per_lap: 2.7, grip_loss_pct_per_lap: 0.4, laps: 8, sessions: 1, date: "2026-11-02" };
 

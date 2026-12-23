@@ -10,7 +10,7 @@ export const num = (v, d = 0) => (typeof v === "number" ? v.toFixed(d) : "—");
 export const signed = (n, unit = "", goodIfNegative = false) => {
   if (typeof n !== "number") return "";
   const good = goodIfNegative ? n < 0 : n > 0;
-  return html`<span class="delta ${good ? "up" : "down"}">${n > 0 ? "+" : ""}${n}${unit}</span>`; // broadcast delta chip: up = faster
+  return html`<span class="delta ${good ? "up" : "down"}">${n > 0 ? "+" : "−"}${Math.abs(n)}${unit}</span>`; // up = faster
 };
 // direction only, no good/bad colour: PP often rises on nerfed cars, so it must not look like a buff
 export const signedNeutral = (n, unit = "") => {
@@ -28,6 +28,4 @@ export const info = (key, t) => {
   return html`<span class="info-wrap"><button type="button" class="info" aria-expanded="false" aria-controls="${id}" aria-label="${t("more_about", t("term_" + key))}">ⓘ</button><span role="tooltip" id="${id}" class="tip" hidden>${t("help_" + key)}</span></span>`;
 };
 // where a class rank comes from: real Daily Race pace or the model
-export const sourceBadge = (set, t) => (!set ? "" : set.source === "real"
-  ? html`<span class="badge lb">${t("src_pace", set.tracks)}</span>`
-  : html`<span class="badge est">${t("src_est")}</span>`);
+export const sourceText = (set, t) => (!set ? "" : set.source === "real" ? t("src_pace", set.tracks) : t("src_est"));

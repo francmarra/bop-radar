@@ -36,6 +36,22 @@ def _brief(e: dict) -> dict:
             "tyre_wear": c["tyre_wear"], "fuel_use": c["fuel_use"]}
 
 
+def _last_change(entries: list[dict]) -> dict | None:
+    """The newest BoP that changed the car; d = [PS, kg] it added per track type, only for the types it changed."""
+    for i in range(len(entries) - 1, -1, -1):
+        e = entries[i]
+        if not (e["changed"] and e.get("verdict")):
+            continue
+        d = {}
+        for s, now in e["sets"].items() if i else ():
+            before = entries[i - 1]["sets"][s]
+            diff = [round(now[k] - before[k]) for k in ("power_ps", "weight_kg")]
+            if any(diff):
+                d[s] = diff
+        return {"v": e["v"], "verdict": e["verdict"], "d": d}
+    return None
+
+
 def build_combo_input(histories: list[GroupHistory], assessments: dict[str, dict]) -> dict:
     """rate_combos/rank_by_pace input: the cars still in each group's current BoP list."""
     combo_input: dict[str, dict] = {}
@@ -110,8 +126,8 @@ def export(histories: list[GroupHistory], assessments: dict[str, dict], out: Pat
                                  **{x: v[x] for x in STRAIGHT if v.get(x) is not None}}
                              for k, v in last["sets"].items()},
                     "best_set": last["context"]["best_set"], "summary": last["summary"], "brief": _brief(last),
-                    "last_change": next(({"v": e["v"], "verdict": e["verdict"]} for e in reversed(entries)
-                                         if e["changed"] and e.get("verdict")), None),
+                    "bop": {k: [v["power_ps"], v["weight_kg"]] for k, v in last["sets"].items()},
+                    "last_change": _last_change(entries),
                 })
             for e in entries:
                 if e["changed"] and e.get("verdict"):

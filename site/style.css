@@ -210,6 +210,31 @@ svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray:
 .tyre.rh { border-color: #ddd; } .tyre.rm { border-color: #f5c518; } .tyre.rs { border-color: #ef4b4b; }
 .tyre.ri { border-color: #2fbf71; } .tyre.rw { border-color: #4da3ff; }
 
+@media (max-width: 919px) { nav.tabs a[data-page="drag"] { display: none; } } /* no room for a sixth entry: home and car pages link here */
+/* drag race: --p = share of the 1000 m; the car's nose (its right edge) is the position */
+.lanes { --car: 88px; list-style: none; margin: 0; padding: 0; }
+.lanes li { padding: 10px 0 0; }
+.lane-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.lane-head select { min-width: 0; }
+.lane-end { margin-left: auto; min-height: 1.55em; }
+.lane-end .pos { margin-right: 4px; }
+.strip { position: relative; height: 58px; border-bottom: 2px solid var(--line);
+  background: linear-gradient(var(--line), var(--line)) calc(var(--car) + .4 * (100% - var(--car))) 0 / 1px 100% no-repeat,
+    repeating-conic-gradient(var(--muted) 0 25%, transparent 0 50%) right / 8px 8px repeat-y; }
+.mover { position: absolute; bottom: 0; left: calc(var(--p, 0) * (100% - var(--car))); width: var(--car); }
+.mover .car-img-s { width: 100%; transform: scaleX(-1); } /* the official pictures face left */
+.scale { --car: 88px; position: relative; height: 1.8em; }
+.scale span { position: absolute; left: calc(var(--car) + var(--p) * (100% - var(--car))); transform: translateX(-50%); white-space: nowrap; }
+.scale span:last-child { transform: translateX(-100%); }
+.clock { font-size: var(--fs-h2); font-weight: 700; font-stretch: var(--wide); }
+#drag-status { min-height: 1.55em; margin-top: 8px; }
+@media (max-width: 767px) { /* name on its own line, then version, remove and result */
+  .lane-head > a { flex-basis: 100%; }
+  .lane-head select { flex: 0 1 170px; width: auto; padding-inline: 8px; }
+  .lane-end { text-align: right; line-height: 1.3; }
+  .lane-end .gap { display: block; font-size: var(--fs-sm); }
+}
+
 /* ⓘ popovers */
 .info-wrap { position: relative; display: inline-block; }
 .info { min-width: var(--tap); min-height: var(--tap); margin: -12px -8px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--muted); font-size: var(--fs-base); font-weight: 700; line-height: 1; vertical-align: middle; }

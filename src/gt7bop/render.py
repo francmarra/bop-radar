@@ -186,6 +186,11 @@ def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | N
     pages.append({"path": "week/", "title": f"This week's GT7 Daily Races — best cars — {NAME}",
                   "description": "This week's Gran Turismo 7 Daily Races: tracks, rules and the best cars for each race under the current BoP.",
                   "body": body, "jsonld": [], "lastmod": (week or {}).get("generated", gen), "image": image("default")})
+    pages.append({"path": "drag/", "title": f"GT7 drag race: compare cars and BoP versions — {NAME}",
+                  "description": "Race Gran Turismo 7 Gr.1–Gr.4 cars over 1000 m with their real acceleration times, or one car against its own older BoP.",
+                  "body": "<h1>Drag race</h1><p>1000 m from a standing start, in real time. Race different cars, or one car against its own "
+                          "older BoP. 0–400 m and 0–1000 m times come from GT ENG!NE car specs; the positions in between are calculated.</p>",
+                  "jsonld": [], "lastmod": gen, "image": image("default")})
     pages.append({"path": "help/", "title": f"Help and glossary — {NAME}",
                   "description": "How to use GT7 BoP Radar, what BoP, PP, PS/t and levels mean, and where the data comes from.",
                   "body": "<h1>Help</h1><p>Find your car with the search box, read what changed in its BoP history and compare it with "

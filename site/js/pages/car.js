@@ -4,6 +4,7 @@ import { html, num, info, sourceBadge, verdictArrow } from "../format.js";
 import { load, store, state, groupLabel as gl } from "../data.js";
 import { app, verdict, tierBadge, setBadge, deltaText, level } from "../ui.js";
 import { carImg } from "../carimg.js";
+import { versions, carsQuery } from "../drag.js";
 const groupLabel = (id) => gl(store.index, id);
 
 // a BoP can change each track type differently (e.g. +5 PS on medium, -5 PS on fast): show each distinct change with its track types
@@ -40,7 +41,8 @@ export async function carPage(id) {
   app.innerHTML = html`
     <p><a href="${BASE}ranking/" class="link-more" id="back">${t("back_rank", groupLabel(car.group))}</a></p>
     <section class="panel car-hero">
-      <div class="hero-txt"><p class="hero-labels">${[groupLabel(car.group), car.maker, car.drivetrain].map((l) => html`<span>${l}</span>`)}</p><h1>${car.name}</h1><div id="now" class="now"></div></div>
+      <div class="hero-txt"><p class="hero-labels">${[groupLabel(car.group), car.maker, car.drivetrain].map((l) => html`<span>${l}</span>`)}</p><h1>${car.name}</h1><div id="now" class="now"></div>
+        <a class="link-more" href="${BASE}drag/${carsQuery(versions(hist).slice(0, 2).map((h, i) => (i ? { id, v: h.v } : { id })))}">${t("drag_car")}</a></div>
       <div class="hero-pic">${heroPic(id)}</div>
       <div id="spec"></div>
       <p id="summary" class="lead"></p>

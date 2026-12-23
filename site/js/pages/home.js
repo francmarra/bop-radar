@@ -43,6 +43,7 @@ export async function homePage() {
     <section class="leaders" aria-labelledby="lead-h">
       <div class="sec-head"><h2 id="lead-h">${t("leaders_title")}</h2><a class="link-more" href="${BASE}ranking/">${t("see_ranking")}</a></div>
       <ul class="lead-strip">${leaders.map(([x, c]) => html`<li><a href="${carHref(c)}">${carImg(c.id, "s")}<span class="lead-grp">${x.label}</span><b>${c.name}</b>${sourceBadge(c.sets[state.set], t)}</a></li>`)}</ul>
+      <p class="mt"><a class="link-more" href="${BASE}drag/">${t("drag_title")}</a> <span class="muted">${t("drag_lead")}</span></p>
     </section>
     ${u ? html`<section class="bopline" aria-labelledby="bop-h">
       <div class="sec-head"><h2 id="bop-h">${t("latest")}: ${u.version}</h2><a class="link-more" href="${BASE}update/${encodeURIComponent(u.version)}/">${t("see_changes")}</a></div>

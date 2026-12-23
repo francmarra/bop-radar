@@ -37,13 +37,22 @@ def _as_of(groups: dict, day: str) -> dict:
     out = {}
     for gid, g in groups.items():
         released = {v for v, d in g["versions"] if d <= day}
-        out[gid] = {**g, "cars": [{**c, "changed_versions": [v for v in c["changed_versions"] if v in released]} for c in g["cars"]]}
+        out[gid] = {**g, "cars": [{**c, "changed_versions": {s: [v for v in vs if v in released] for s, vs in c["changed_versions"].items()}}
+                                   for c in g["cars"]]}
     return out
 
 
+def _top5_share(rows: list[tuple[dict, dict]], rank: dict[str, int]) -> float:
+    """Share of the event's top-100 laps set by the five cars ranked highest beforehand."""
+    best = set(sorted(rank, key=rank.get)[:5])
+    return sum(r["top100"] for c, r in rows if c["id"] in best) / sum(r["top100"] for _, r in rows)
+
+
 def evaluate(events: list[dict], groups: dict, min_cars: int = 8) -> dict:
-    """groups: the rate_combos input, each car also carrying "pp_rank": {set: rank}."""
-    rho_pace, rho_pp = [], []
+    """groups: the rate_combos input, each car also carrying "pp_rank": {set: rank}.
+
+    rho needs min_cars cars to order; the top-5 share uses every event, as it also punishes ranking absent cars high."""
+    rho_pace, rho_pp, top_pace, top_pp = [], [], [], []
     for e in sorted(events, key=lambda e: e["date"]):
         g = groups.get(e["group"])
         if not g or e["group"] not in ("gr3", "gr4"):  # the classes Daily Races actually use
@@ -54,17 +63,23 @@ def evaluate(events: list[dict], groups: dict, min_cars: int = 8) -> dict:
             car = matcher.match(row["name"])
             if car and car["id"] not in seen:
                 seen.add(car["id"])
-                rows.append((car, row["gap_pct"]))
-        if len(rows) < min_cars:
+                rows.append((car, row))
+        if not rows:
             continue
         past = [p for p in events if p["date"] < e["date"]]
         at = _as_of(groups, e["date"])
         ranking = rank_by_pace(rate_combos(past, at, today=date.fromisoformat(e["date"])), at)[e["group"]]
         s = track_set(e["track"])
-        actual = [gap for _, gap in rows]
-        rho_pace.append(spearman([ranking[c["id"]][s]["rank"] for c, _ in rows], actual))
-        rho_pp.append(spearman([c["pp_rank"][s] for c, _ in rows], actual))
+        pace, pp = {cid: r[s]["rank"] for cid, r in ranking.items()}, {c["id"]: c["pp_rank"][s] for c in g["cars"]}
+        if any(row["top100"] for _, row in rows):
+            top_pace.append(_top5_share(rows, pace))
+            top_pp.append(_top5_share(rows, pp))
+        if len(rows) >= min_cars:
+            actual = [row["gap_pct"] for _, row in rows]
+            rho_pace.append(spearman([pace[c["id"]] for c, _ in rows], actual))
+            rho_pp.append(spearman([pp[c["id"]] for c, _ in rows], actual))
     wins = sum(a > b for a, b in zip(rho_pace, rho_pp))
     return {"events": len(rho_pace), "rho_pace": round(mean(rho_pace), 3) if rho_pace else 0.0,
             "rho_pp": round(mean(rho_pp), 3) if rho_pp else 0.0,
-            "pace_wins": round(wins / len(rho_pace), 3) if rho_pace else 0.0}
+            "pace_wins": round(wins / len(rho_pace), 3) if rho_pace else 0.0, "top5_events": len(top_pace),
+            "top5_pace": round(mean(top_pace), 3) if top_pace else 0.0, "top5_pp": round(mean(top_pp), 3) if top_pp else 0.0}

@@ -2,6 +2,11 @@
 
 Notable changes, newest first. Daily `data: BoP update` commits are not listed.
 
+## 2026-12-23 — More real pace in the rankings
+- A BoP change now only ages a car's races on the track type it changed, and tracks raced on an older BoP count as 0.4 of a track instead of nothing. Positions with real pace go from 16 to 41 of 372 with today's data.
+- The source says so: "Real pace, 3 tracks (2 on an older BoP)" (`old_bop` in the data).
+- `gt7bop evaluate` also reports how many of the top-100 laps were set by the 5 cars ranked best.
+
 ## 2026-12-23 — New design
 - Home opens with a map of the newest BoP: every car by power and weight, with a line from where it was. Then the week's Daily Races and the fastest car of each class.
 - Rankings are a full table: power, weight, PS/t, 0–1000 m and what the last BoP changed.

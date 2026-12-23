@@ -92,6 +92,7 @@ def main(argv: list[str] | None = None) -> None:
         res = evaluate(events, build_combo_input(histories, assessments))
         print(f"{res['events']} events · Spearman rho: real-pace ranking {res['rho_pace']:+.3f} · PP ranking {res['rho_pp']:+.3f}"
               f" · real-pace better in {res['pace_wins']:.0%} of events")
+        print(f"{res['top5_events']} events · top-100 laps set by the 5 cars ranked best: real-pace {res['top5_pace']:.0%} · PP {res['top5_pp']:.0%}")
         return
     measured_cars, measured_warnings = measured.load(ROOT / "data" / "measured.json",
                                                      carimages.read_mapping(ROOT / "data" / "car_images.toml"))

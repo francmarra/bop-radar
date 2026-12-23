@@ -34,7 +34,7 @@ def test_history_carries_forward_and_fills_sets():
     assert a.states["1.69"]["l"]["power_ps"] == 450  # first seen: mid table fills missing sets
     assert a.states["1.71"]["l"]["power_ps"] == 450  # set absent from an update keeps its values
     assert a.states["1.71"]["m"]["power_ps"] == 455
-    assert a.changed == {"1.69", "1.71"}
+    assert a.changed == {"1.69": {"h", "m"}, "1.71": {"m"}}  # per set: the slow-track BoP never moved
 
 
 def test_verdict_and_summary():

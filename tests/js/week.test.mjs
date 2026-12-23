@@ -9,13 +9,13 @@ const index = { groups: [{ id: "gr3", cars: [{ id: "f-type", name: "F-type Gr.3"
 
 test("rules in words (EN)", () => {
   setLang("en");
-  assert.equal(rulesText(race, t), "Tyres: Racing Hard and Racing Soft · Fuel ×2 · Tyre wear ×5");
+  assert.equal(rulesText(race, t), "Tyres: Racing Hard and Racing Soft, Fuel ×2, Tyre wear ×5");
   assert.equal(rulesText({ tyres: ["RM"], fuel: "x1", tyre_wear: "x1" }, t), "Tyres: Racing Medium");
   assert.equal(tyreName("ZZ", t), "ZZ");
 });
 test("rules in words (PT)", () => {
   setLang("pt");
-  assert.equal(rulesText(race, t), "Pneus: Corrida Duros e Corrida Macios · Combustível ×2 · Desgaste ×5");
+  assert.equal(rulesText(race, t), "Pneus: Corrida Duros e Corrida Macios, Combustível ×2, Desgaste ×5");
   setLang("en");
 });
 test("why text", () => {

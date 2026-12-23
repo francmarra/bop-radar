@@ -21,7 +21,7 @@ for (const [name, theme] of [["dark", dark], ["light", light]]) {
   const check = (fg, bg, min) => test(`${name}: --${fg} on --${bg} >= ${min}`, () => {
     assert.ok(ratio(theme[fg], theme[bg]) >= min, `${theme[fg]} on ${theme[bg]} = ${ratio(theme[fg], theme[bg]).toFixed(2)}`);
   });
-  for (const fg of ["text", "muted", "buff", "nerf", "mixed", "accent-text"]) {
+  for (const fg of ["text", "muted", "buff", "nerf", "mixed"]) {
     for (const bg of ["bg", "panel", "panel-2"]) check(fg, bg, 4.5);
   }
   // tier/set colours are used as text on panels

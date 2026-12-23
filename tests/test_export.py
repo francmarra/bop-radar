@@ -94,3 +94,23 @@ def test_add_maps_links_gt_engine_and_our_maps(tmp_path):
     assert combos[0] == {"id": "circuit-de-spa-francorchamps", "gte_map": "lo_spa-francorchamps", "map": {"car": "mercedes-amg-gt3-20"}}
     assert combos[1] == {"id": "sardegna-road-track-a-reverse", "gte_map": "lo_sardegna-road"}
     assert combos[2] == {"id": "sugo-international-racing-course"}  # not on GT ENG!NE: no link
+
+
+def test_last_change_gives_the_newest_bop_per_track_type():
+    from gt7bop.export import _last_change
+    e = lambda v, changed, verdict, **sets: {"v": v, "changed": changed, "verdict": verdict,
+                                             "sets": {k: {"power_ps": p, "weight_kg": w} for k, (p, w) in sets.items()}}
+    first = e("1.70", False, None, h=(500, 1300), m=(480, 1300))
+    fast_only = e("1.72", True, "nerf", h=(490, 1330), m=(480, 1300))
+    after = e("1.73", False, "unchanged", h=(490, 1330), m=(480, 1300))
+    assert _last_change([first, fast_only, after]) == {"v": "1.72", "verdict": "nerf", "d": {"h": [-10, 30]}}
+    assert _last_change([first]) is None
+
+
+def test_export_index_has_power_and_weight(tmp_path):
+    import json
+    cars, a, _ = _export(tmp_path, None)
+    index = json.loads((cars.parent / "index.json").read_text(encoding="utf-8"))
+    car = next(c for c in index["groups"][0]["cars"] if c["id"] == a)
+    now = json.loads((cars / f"{a}.json").read_text(encoding="utf-8"))["history"][-1]["sets"]
+    assert car["bop"] == {k: [v["power_ps"], v["weight_kg"]] for k, v in now.items()}

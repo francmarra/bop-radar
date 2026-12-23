@@ -14,7 +14,7 @@ test("signedNeutral shows direction without good/bad colour (PP)", () => {
 test("signed renders delta chips (up = faster)", () => {
   assert.equal(String(signed(10, " PS")), '<span class="delta up">+10 PS</span>');
   assert.equal(String(signed(20, " kg", true)), '<span class="delta down">+20 kg</span>');
-  assert.equal(String(signed(-20, " kg", true)), '<span class="delta up">-20 kg</span>');
+  assert.equal(String(signed(-20, " kg", true)), '<span class="delta up">−20 kg</span>');
   assert.equal(String(signed(null)), "");
 });
 

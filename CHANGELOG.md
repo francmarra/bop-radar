@@ -2,6 +2,13 @@
 
 Notable changes, newest first. Daily `data: BoP update` commits are not listed.
 
+## 2026-12-23 — New design
+- Home opens with a map of the newest BoP: every car by power and weight, with a line from where it was. Then the week's Daily Races and the fastest car of each class.
+- Rankings are a full table: power, weight, PS/t, 0–1000 m and what the last BoP changed.
+- Car pages lead with six key numbers; BoP changes are a table by track type, and picking a version shows the car as it was then. Nothing is hidden behind accordions any more.
+- The BoP list shows slower and faster cars as bars. Purple now only means "fastest".
+- `index.json` has each car's power and weight per track type (`bop`) and its newest change (`last_change`).
+
 ## 2026-12-23 — Drag race
 - New page `drag/`: 2 to 4 cars of one class race over 1000 m in real time, each with the BoP version you choose, so a car can race its own older BoP. The link keeps the race; every car page has one ready.
 

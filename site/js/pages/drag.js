@@ -1,8 +1,8 @@
 import { t } from "../i18n.js";
 import { BASE } from "../router.js";
-import { html, num } from "../format.js";
+import { html } from "../format.js";
 import { load, store, state } from "../data.js";
-import { app } from "../ui.js";
+import { app, dec } from "../ui.js";
 import { carImg } from "../carimg.js";
 import { MAX_CARS, FINISH, runner, versions, results, parseCars, carsQuery } from "../drag.js";
 
@@ -41,14 +41,13 @@ async function render(picks, focus) {
   const query = carsQuery(toPicks(lanes));
   if (focus) history.replaceState(null, "", location.pathname + query);
   app.innerHTML = html`
-    <h1>${t("drag_title")}</h1>
-    <p class="lead">${t("drag_lead")}</p>
+    <div class="page-head"><div><h1>${t("drag_title")}</h1><p class="lead">${t("drag_lead")}</p></div>
+      <div class="seg" id="drag-groups" role="group" aria-label="${t("drag_class")}">${store.index.groups.map((x) => html`<button type="button" class="${x === g ? "on" : ""}" aria-pressed="${x === g}" data-g="${x.id}">${x.label}</button>`)}</div></div>
     <section class="panel">
-      <div class="toolbar"><div class="seg" id="drag-groups" role="group" aria-label="${t("drag_class")}">${store.index.groups.map((x) => html`<button type="button" class="${x === g ? "on" : ""}" aria-pressed="${x === g}" data-g="${x.id}">${x.label}</button>`)}</div></div>
       <div class="toolbar">
         <button type="button" class="btn" id="go">${t("drag_go")}</button>
         <button type="button" class="btn ghost" id="copy">${t("drag_copy")}</button>
-        <span class="clock" id="clock" aria-hidden="true">0.00 s</span>
+        <span class="clock" id="clock" aria-hidden="true">${dec(0, 2)} s</span>
       </div>
       <ol class="lanes">${lanes.map((l, i) => html`<li>
         <div class="lane-head"><a href="${BASE}car/${encodeURIComponent(l.id)}/"><b>${l.name}</b></a>
@@ -95,15 +94,15 @@ function race(lanes, $) {
 
   const paint = (s) => {
     for (const c of cars) c.el.style.setProperty("--p", c.at(s) / FINISH);
-    clock.textContent = `${num(Math.min(s, last), 2)} s`;
-    order.forEach((c, k) => { if (s >= c.t1000 && !c.end.textContent) c.end.innerHTML = html`<b class="pos ${k ? "" : "S"}">P${k + 1}</b> ${num(c.t1000, 2)} s${k ? html` <span class="muted gap">+${num(c.gap, 2)} s · ${c.behind} m</span>` : ""}`; });
+    clock.textContent = `${dec(Math.min(s, last), 2)} s`;
+    order.forEach((c, k) => { if (s >= c.t1000 && !c.end.textContent) c.end.innerHTML = html`<b class="pos ${k ? "" : "S"}">P${k + 1}</b> <span class="num">${dec(c.t1000, 2)} s</span>${k ? html` <span class="muted gap">+${dec(c.gap, 2)} s, ${c.behind} m</span>` : ""}`; });
   };
   const finish = () => {
     start = null;
     paint(last);
     go.textContent = t("drag_again");
     const [a, b] = order, name = (l) => `${l.name} (BoP ${l.v})`;
-    status.textContent = b.gap < 0.005 ? t("drag_tie", name(a), name(b)) : t("drag_win", name(a), num(b.gap, 2), b.behind, name(b));
+    status.textContent = b.gap < 0.005 ? t("drag_tie", name(a), name(b)) : t("drag_win", name(a), dec(b.gap, 2), b.behind, name(b));
   };
   const frame = (now) => {
     if (start === null || !go.isConnected) return; // finished early, or the visitor left the page

@@ -13,7 +13,7 @@ export function rulesText(race, t) {
   if (race.tyres?.length) parts.push(t("rules_tyres", race.tyres.map((c) => tyreName(c, t)).join(` ${t("and")} `)));
   if (mult(race.fuel) !== 1) parts.push(t("rules_fuel", mult(race.fuel)));
   if (mult(race.tyre_wear) !== 1) parts.push(t("rules_wear", mult(race.tyre_wear)));
-  return parts.join(" · ");
+  return parts.join(", ");
 }
 
 export function whyText(why, t) {

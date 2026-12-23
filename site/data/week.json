@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "weeks": [
   {
    "label": "this",
@@ -44,15 +44,15 @@
        "name": "Atenza Gr.4",
        "tier": "A",
        "source": "live",
-       "laps": 96,
-       "share": 96,
+       "laps": 98,
+       "share": 98,
        "why": {
         "strengths": [],
         "saves_tyres": false
        }
       }
      ],
-     "balance": 1.1
+     "balance": 1.0
     },
     {
      "race": "C",
@@ -76,8 +76,8 @@
        "name": "M6 GT3 Endurance Model '16",
        "tier": null,
        "source": "live",
-       "laps": 6,
-       "share": 6,
+       "laps": 9,
+       "share": 9,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -90,8 +90,8 @@
        "name": "Prelude Gr.3",
        "tier": null,
        "source": "live",
-       "laps": 61,
-       "share": 61,
+       "laps": 62,
+       "share": 62,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -104,22 +104,8 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": null,
        "source": "live",
-       "laps": 20,
-       "share": 20,
-       "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "beetle-gr-3",
-       "name": "Beetle Gr.3",
-       "tier": null,
-       "source": "live",
-       "laps": 5,
-       "share": 5,
+       "laps": 21,
+       "share": 21,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -128,7 +114,7 @@
        }
       }
      ],
-     "balance": 2.4
+     "balance": 2.3
     }
    ]
   },

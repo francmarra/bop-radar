@@ -2,6 +2,9 @@
 
 Notable changes, newest first. Daily `data: BoP update` commits are not listed.
 
+## 2026-12-23 — Drag race
+- New page `drag/`: 2 to 4 cars of one class race over 1000 m in real time, each with the BoP version you choose, so a car can race its own older BoP. The link keeps the race; every car page has one ready.
+
 ## 2026-11-16 — Track pages, BoP feed, dark look
 - Track pages in the menu and for search engines: `tracks/` plus one pre-rendered page per track and class with real Daily Race data; the weekly guide links each race to its track.
 - RSS feed of the latest 20 BoP updates (`updates.xml`), advertised in every page's `<head>` and linked from the BoP page.

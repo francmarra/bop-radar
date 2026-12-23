@@ -82,7 +82,7 @@ def make_images(site: Path, out: Path) -> set[str]:
             car = json.loads(path.read_text(encoding="utf-8"))
             best = c.get("best_set", "m")
             now = (car.get("now") or {}).get(best) or c["sets"][best]
-            src = "real Daily Race pace" if now.get("source") == "real" else "estimate"
+            src = "estimate" if now.get("source") != "real" else "real pace incl. older BoP" if now.get("old_bop") else "real Daily Race pace"
             last = next((h for h in reversed(car["history"]) if h.get("changed") and h.get("verdict")), None)
             lines = [(f"{g['label']} · {car['maker']}", MUTED),
                      (f"#{now['rank']} of {len(g['cars'])} on {SET_NAMES[best]} tracks · {src}", TEXT)]

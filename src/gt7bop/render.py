@@ -151,7 +151,8 @@ def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | N
             standing = ""
             if best in now:
                 b = now[best]
-                src = f"real Daily Race pace on {b.get('tracks', 0)} tracks" if b.get("source") == "real" else "estimate"
+                old = f", {b['old_bop']} with an older BoP" if b.get("old_bop") else ""
+                src = f"real Daily Race pace on {b.get('tracks', 0)} tracks{old}" if b.get("source") == "real" else "estimate"
                 standing = (f"<p>Level {e(b['tier'])}: #{e(b['rank'])} of {n} in {e(g['label'])} on {SET_NAMES[best]} tracks ({e(src)}).</p>")
             changes = [h for h in hist if h.get("changed") and h.get("verdict")]
             items = "".join(f"<li>{e(h['v'])} ({e(h['date'])}): {e(VERDICT.get(h['verdict'], h['verdict']))}"

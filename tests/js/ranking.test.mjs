@@ -37,3 +37,11 @@ test("rankRow: numbers of the chosen track type; a BoP that left it alone names 
   assert.ok(h.includes("302") && !h.includes("fast tracks</small>") && h.includes('class="pos S">1<'), h);
   assert.ok(String(rankRow({ ...c, last_change: null }, "m", false, "/x/")).includes("Never changed"));
 });
+
+test("source says when races were run on an older BoP", () => {
+  setLang("en");
+  assert.equal(sourceText({ source: "real", tracks: 3, old_bop: 2 }, t), "Real pace, 3 tracks (2 on an older BoP)");
+  setLang("pt");
+  assert.equal(sourceText({ source: "real", tracks: 3, old_bop: 3 }, t), "Ritmo real, 3 pistas (todas com BoP antiga)");
+  setLang("en");
+});

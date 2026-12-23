@@ -8,6 +8,8 @@ from pathlib import Path
 
 from gt7bop.build import version_key
 
+OLD_BOP = 0.4  # what a race from before the car's last BoP change (on that track type) is worth
+
 # (words that must all appear in the layout name, set); first match wins.
 # Classes follow ddm999/gt7info track-bop.txt (MIT-0); unknown layouts default to mid-speed.
 SET_RULES = [
@@ -100,7 +102,8 @@ def version_at(day: str, versions: list[tuple[str, str]]) -> str | None:
 def rate_combos(events: list[dict], groups: dict, today: date | None = None) -> list[dict]:
     """Per track layout and group: leaderboard evidence blended with the model's track-type fit.
 
-    groups: group id -> {"versions": [(v, date)], "cars": [car dicts with id/name/maker/fit/changed_versions]}"""
+    groups: group id -> {"versions": [(v, date)], "cars": [car dicts with id/name/maker/fit/changed_versions]};
+    changed_versions: set -> versions that changed the car on that track type (another type's change says nothing here)."""
     today = today or date.today()
     layouts: dict[str, dict] = {}
     for name in COMMON_TRACKS + [e["track"] for e in events]:
@@ -127,8 +130,8 @@ def rate_combos(events: list[dict], groups: dict, today: date | None = None) -> 
                     car = matcher.match(row["name"])
                     if not car:
                         continue
-                    stale = any(version_key(v) > version_key(bop_v or "0.0") for v in car["changed_versions"])
-                    w = 0.5 ** (age_weeks / 26) * (0.4 if stale else 1.0)  # half-life 6 months, BoP since then
+                    stale = any(version_key(v) > version_key(bop_v or "0.0") for v in car["changed_versions"][layout["set"]])
+                    w = 0.5 ** (age_weeks / 26) * (OLD_BOP if stale else 1.0)  # half-life 6 months, BoP since then
                     evidence.setdefault(car["id"], []).append((w, row, stale))
             if not evs and gid not in ("gr3", "gr4"):
                 continue  # Gr.1/Gr.2 rarely run dailies: only show them where we have data

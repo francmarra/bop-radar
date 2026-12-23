@@ -53,13 +53,19 @@ def _lbw(gap, weight=1.0, laps=100, fresh=True):
     return {"gap_pct": gap, "laps": laps, "top100": 0, "events": 1, "weight": weight, "fresh": fresh}
 
 
-def test_stale_or_thin_layouts_do_not_count_as_real():
-    combos = [_combo("t1", "m", [{"id": "b", "lb": _lbw(0.1, fresh=False)}]),
-              _combo("t2", "m", [{"id": "b", "lb": _lbw(0.1)}]),
+def test_older_bop_layouts_count_as_less_than_one_and_thin_ones_not_at_all():
+    old = lambda n: [_combo(f"o{i}", "m", [{"id": "b", "lb": _lbw(0.3, weight=0.4, fresh=False)}]) for i in range(n)]
+    b = lambda combos: rank_by_pace(combos, GROUPS)["gr3"]["b"]["m"]
+    assert [b(old(n))["source"] for n in (4, 5)] == ["estimate", "real"]  # 5 x 0.4 = 2 layouts
+    one = [_combo("t2", "m", [{"id": "b", "lb": _lbw(0.1)}])]
+    assert b(one + old(2))["source"] == "estimate" and "old_bop" not in b(one + old(2))
+    mixed = b(one + old(3))
+    assert (mixed["source"], mixed["tracks"], mixed["old_bop"]) == ("real", 4, 3)
+    assert mixed["score"] == round(0.7 * (1 - (3 * 0.4 * 0.3 + 0.1) / 2.2 / 3) + 0.3 * 0.5, 3)
+    combos = [
               _combo("t3", "m", [{"id": "c", "lb": _lbw(0.1, laps=3)}]),
               _combo("t4", "m", [{"id": "c", "lb": _lbw(0.1)}])]
     r = rank_by_pace(combos, GROUPS)["gr3"]
-    assert r["b"]["m"]["source"] == "estimate" and r["b"]["m"]["tracks"] == 1  # only one fresh layout
     assert r["c"]["m"]["source"] == "estimate" and r["c"]["m"]["tracks"] == 1  # 3 laps is not evidence
 
 

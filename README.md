@@ -48,7 +48,7 @@ comparator are an optional query layer on top of the same data and can be rebuil
 Recorded as short ADRs in [`docs/adr/`](docs/adr/README.md):
 
 - **Static site + stdlib-only pipeline** — zero hosting cost, no runtime to keep alive ([ADR 1](docs/adr/0001-static-site-stdlib-pipeline.md)).
-- **Real pace over PP** — ranking validated by a backtest on unseen races, ρ +0.25 vs +0.14 ([ADR 2](docs/adr/0002-rank-by-real-pace.md)).
+- **Real pace over PP** — ranking validated by a backtest on unseen races, ρ +0.18 vs +0.10 ([ADR 2](docs/adr/0002-rank-by-real-pace.md)).
 - **Checks gate the deploy** — broken scraped data never reaches the live site ([ADR 3](docs/adr/0003-data-checks-gate-deploy.md)).
 - **API as a read-only mirror** — validated import in one transaction, Testcontainers integration tests ([ADR 4](docs/adr/0004-dotnet-api-read-only-mirror.md)).
 - **Generated client** — frontend types come from the OpenAPI document; CI fails on drift ([ADR 5](docs/adr/0005-openapi-generated-client.md)).
@@ -100,28 +100,30 @@ the next healthy run closes it.
 
 | Output | Method |
 |---|---|
-| Rank / level | per class and BoP track type: **real pace** from Daily Race leaderboards on every layout of that type (≥ 2 layouts with ≥ 10 laps under the current BoP; same 70/30 blend as the per-track rating; unproven cars capped at the median), otherwise the model estimate; S top 10 %, A ≤35 %, B ≤70 %, C rest. PP rank is kept for reference |
+| Rank / level | per class and BoP track type: **real pace** from Daily Race leaderboards on every layout of that type (≥ 2 layouts with ≥ 10 laps, where one raced only before the car's last BoP change on that track type counts as 0.4 of a layout; same 70/30 blend as the per-track rating; unproven cars capped at the median), otherwise the model estimate; S top 10 %, A ≤35 %, B ≤70 %, C rest. PP rank is kept for reference |
 | Verdict | average power-to-weight change over the BoP sets that changed: > +0.25 % buff, < −0.25 % nerf |
 | Track fit | ½ PP rank + ½ the traits each track type rewards (PS/t, rotational G at 60/120/240 km/h, 100–150 km/h acceleration) |
 | Strengths | top / bottom quarter of the group |
-| Per-track rating | 70 % leaderboard pace on that layout (median of a car's best 20 laps vs. the event's 20 fastest, top 1000 laps; 6-month half-life, ×0.4 if the car's BoP changed since) + 30 % track-type fit; no data → fit × 0.85 |
+| Per-track rating | 70 % leaderboard pace on that layout (median of a car's best 20 laps vs. the event's 20 fastest, top 1000 laps; 6-month half-life, ×0.4 if the car's BoP changed since on that track type) + 30 % track-type fit; no data → fit × 0.85 |
 | Tyre wear, fuel | **heuristic estimates** from weight, torque, drivetrain and power relative to the group |
 
 ### Does it work? (backtest)
 
 `uv run gt7bop evaluate` predicts each Gr.3/Gr.4 Daily Race (≥ 8 matched cars) using **only earlier races** and BoP
-changes already released at the time, then compares the predicted order with the real one (Spearman ρ):
+changes already released at the time, then compares the predicted order with the real one (Spearman ρ). It also measures,
+over every Gr.3/Gr.4 race, how many of the top-100 laps were set by the 5 cars ranked best beforehand:
 
-| Ranking | mean ρ (40 events) | better in |
-|---|---|---|
-| Real-pace ranking (this site) | **+0.25** | 65 % of events |
-| PP under BoP (the usual proxy) | +0.14 | 35 % |
+| Ranking | mean ρ (44 events) | better in | top-100 laps by its 5 best (107 events) |
+|---|---|---|---|
+| Real-pace ranking (this site) | **+0.18** | 52 % of events | **48 %** |
+| PP under BoP (the usual proxy) | +0.10 | 48 % | 23 % |
 
-Rules (chosen up front, then checked against 17 alternatives — none scored higher): a layout counts as evidence
-with ≥ 10 laps under the car's current BoP; "real pace" needs ≥ 2 layouts; cars with no evidence are capped at the
-median real-pace score. Caveats: 40 events is a small, noisy sample; car model fit and PP ranks in the backtest are
-today's values, not the historical ones; in the top 1000 laps a few meta cars hold most laps, so many cars have little
-evidence. Deeper and older leaderboard data is the main lever for accuracy.
+Rules: a layout counts as evidence with ≥ 10 laps, or as 0.4 of one if the car only raced it before its last BoP change on
+that track type; "real pace" needs the equivalent of 2 layouts; cars with no evidence are capped at the median real-pace
+score. Counting older BoPs was chosen after seeing this backtest, for coverage: ρ was +0.22 without it, on 16 positions with
+real pace instead of 41 ([ADR 2](docs/adr/0002-rank-by-real-pace.md)). Caveats: 44 events is a small,
+noisy sample; car model fit and PP ranks in the backtest are today's values, not the historical ones; in the top 1000 laps
+a few meta cars hold most laps, so many cars have little evidence. Deeper and older leaderboard data is the main lever for accuracy.
 
 ## Data & credits
 

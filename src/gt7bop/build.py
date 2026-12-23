@@ -18,7 +18,7 @@ class Car:
     drivetrain: str
     # version -> set -> metrics (full state at that version, carried forward when unchanged)
     states: dict[str, dict[str, dict]] = field(default_factory=dict)
-    changed: set[str] = field(default_factory=set)  # versions where this car's BoP changed
+    changed: dict[str, set[str]] = field(default_factory=dict)  # version that changed this car's BoP -> the sets it changed
 
 
 @dataclass
@@ -64,8 +64,8 @@ def build_group(group: str, comparisons: list[Comparison]) -> GroupHistory:
                     car.states[comp.old_version] = _fill_sets({s: r.old for s, r in per_set.items()})
             prev = _latest(car, version)
             new = _fill_sets({s: r.new for s, r in per_set.items()}, prev)
-            if prev is None or _bop(prev) != _bop(new):
-                car.changed.add(version)
+            if sets := {s for s in SETS if prev is None or _bop(prev[s]) != _bop(new[s])}:
+                car.changed[version] = sets
             car.states[version] = new
         # carry forward when the version changed nothing; a table that omits a car means it left the group
         for car in cars.values():
@@ -82,6 +82,6 @@ def _latest(car: Car, before: str) -> dict | None:
     return car.states[max(earlier, key=version_key)] if earlier else None
 
 
-def _bop(state: dict) -> tuple:
-    """The values Polyphony actually sets: power and weight per BoP set."""
-    return tuple((state[s].get("power_ps"), state[s].get("weight_kg")) for s in SETS)
+def _bop(metrics: dict) -> tuple:
+    """The values Polyphony actually sets on one BoP set: power and weight."""
+    return metrics.get("power_ps"), metrics.get("weight_kg")

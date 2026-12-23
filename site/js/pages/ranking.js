@@ -42,7 +42,7 @@ export function rankRow(c, set, straight, href) {
   const time = s.acc_1000 ? html`${dec(s.acc_1000, 2)}<small>s</small>` : "—";
   return html`<tr data-go><td class="pos ${straight ? (s.straight_rank === 1 ? "S" : "") : s.tier}">${(straight ? s.straight_rank : s.rank) ?? "—"}</td>
     <td><div class="car-cell">${carImg(c.id, "s")}<span><a href="${href}">${c.name}</a><small>${c.maker}</small><small class="ph-only">${t("level_x", s.tier)}${s.source === "real" ? "" : `, ${t("src_est").toLowerCase()}`}</small></span></div></td>
-    <td class="wide">${tierBadge(s.tier)}</td><td class="wide xl${s.source === "real" ? "" : " muted"}">${sourceText(s, t)}</td>
+    <td class="wide">${tierBadge(s.tier)}</td><td class="wide xl src${s.source === "real" ? "" : " muted"}">${sourceText(s, t)}</td>
     <td class="r num wide">${p}<small>PS</small></td><td class="r num wide">${w}<small>kg</small></td><td class="r num wide xl">${dec((1000 * p) / w, 1)}</td>
     <td class="r num${straight ? "" : " wide xl"}">${time}</td>
     <td class="r last${straight ? " wide" : ""}">${lc ? html`${lastDelta(c, set)}<br><small class="muted small">${t("in_version", lc.v)}</small>` : html`<span class="muted">${t("never_changed")}</span>`}</td></tr>`;

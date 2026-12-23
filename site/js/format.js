@@ -28,4 +28,4 @@ export const info = (key, t) => {
   return html`<span class="info-wrap"><button type="button" class="info" aria-expanded="false" aria-controls="${id}" aria-label="${t("more_about", t("term_" + key))}">ⓘ</button><span role="tooltip" id="${id}" class="tip" hidden>${t("help_" + key)}</span></span>`;
 };
 // where a class rank comes from: real Daily Race pace or the model
-export const sourceText = (set, t) => (!set ? "" : set.source === "real" ? t("src_pace", set.tracks) : t("src_est"));
+export const sourceText = (set, t) => (!set ? "" : set.source === "real" ? t("src_pace", set.tracks, set.old_bop) : t("src_est"));

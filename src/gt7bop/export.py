@@ -7,7 +7,7 @@ import tomllib
 from datetime import date
 from pathlib import Path
 
-from gt7bop.build import GroupHistory, version_key
+from gt7bop.build import SETS, GroupHistory, version_key
 from gt7bop.leaderboards import effective_cars
 from gt7bop.ranking import rank_by_pace
 from gt7bop.tracks import gte_map_anchor, rate_combos, version_at
@@ -62,7 +62,7 @@ def build_combo_input(histories: list[GroupHistory], assessments: dict[str, dict
             last = assessments[hist.group][name][-1]
             if last["v"] == latest:
                 cars.append({"id": slug(name), "name": name, "maker": car.maker, "fit": last["context"]["fit"],
-                             "changed_versions": sorted(car.changed, key=version_key),
+                             "changed_versions": {s: sorted((v for v, sets in car.changed.items() if s in sets), key=version_key) for s in SETS},
                              "pp_rank": {k: v["rank"] for k, v in last["sets"].items()}})
         combo_input[hist.group] = {"versions": hist.versions, "cars": cars}
     return combo_input

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "weeks": [
   {
    "label": "this",
@@ -76,8 +76,8 @@
        "name": "M6 GT3 Endurance Model '16",
        "tier": null,
        "source": "live",
-       "laps": 9,
-       "share": 9,
+       "laps": 10,
+       "share": 10,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -90,8 +90,8 @@
        "name": "Prelude Gr.3",
        "tier": null,
        "source": "live",
-       "laps": 62,
-       "share": 62,
+       "laps": 59,
+       "share": 59,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -104,8 +104,8 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": null,
        "source": "live",
-       "laps": 21,
-       "share": 21,
+       "laps": 22,
+       "share": 22,
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -114,13 +114,125 @@
        }
       }
      ],
-     "balance": 2.3
+     "balance": 2.4
     }
    ]
   },
   {
    "label": "next",
-   "races": []
+   "races": [
+    {
+     "race": "A",
+     "start": "2026-12-28",
+     "track": "Mount Panorama Motor Racing Circuit",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "RM"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": null,
+     "track_set": "h",
+     "track_id": "mount-panorama-motor-racing-circuit",
+     "cars": []
+    },
+    {
+     "race": "B",
+     "start": "2026-12-28",
+     "track": "WeatherTech Raceway Laguna Seca",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "RM"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": null,
+     "track_set": "l",
+     "track_id": "weathertech-raceway-laguna-seca",
+     "cars": []
+    },
+    {
+     "race": "C",
+     "start": "2026-12-28",
+     "track": "Dragon Trail - Seaside",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "RH",
+      "RM"
+     ],
+     "fuel": "x3",
+     "tyre_wear": "x6",
+     "group": null,
+     "track_set": "m",
+     "track_id": "dragon-trail-seaside",
+     "cars": []
+    },
+    {
+     "race": "A",
+     "start": "2027-01-04",
+     "track": "Special Stage Route X",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "SS"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": null,
+     "track_set": "h",
+     "track_id": null,
+     "cars": []
+    },
+    {
+     "race": "B",
+     "start": "2027-01-04",
+     "track": "Grand Valley - Highway 1 Reverse",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "RH"
+     ],
+     "fuel": "x1",
+     "tyre_wear": "x1",
+     "group": null,
+     "track_set": "m",
+     "track_id": "grand-valley-highway-1-reverse",
+     "cars": []
+    },
+    {
+     "race": "C",
+     "start": "2027-01-04",
+     "track": "Circuit de Spa-Francorchamps",
+     "course_id": "",
+     "category": "",
+     "kind": "tbd",
+     "car": null,
+     "tyres": [
+      "RM",
+      "IM",
+      "W"
+     ],
+     "fuel": "x2",
+     "tyre_wear": "x4",
+     "group": null,
+     "track_set": "m",
+     "track_id": "circuit-de-spa-francorchamps",
+     "cars": []
+    }
+   ]
   }
  ]
 }

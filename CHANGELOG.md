@@ -2,6 +2,12 @@
 
 Notable changes, newest first. Daily `data: BoP update` commits are not listed.
 
+## 2026-12-25 — BoP 1.72 in Gr.4
+- GT ENG!NE's page for 1.72 still has the 1.71 table as Gr.4's Mid-speed BoP. The site copied it, so Gr.4 kept its old values on
+  mid-speed tracks until 1.73 came out, and then showed 1.73 as a change to 30 cars that it never touched. A table copied from
+  the version before is now ignored, in favour of the one the page says all tracks share.
+- The credit link to GT ENG!NE opens its GT7 home page again (the old address answers 403).
+
 ## 2026-12-25 — Ten improvements
 - **Weekly guide:** the coming weeks are listed separately, with the best Gr.3 and Gr.4 cars for each track while the class is
   still unknown. When few cars dominate a race, an Alternatives list completes the top 5.

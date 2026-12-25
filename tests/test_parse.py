@@ -31,5 +31,14 @@ def test_set_from_table_id():
     assert list(parse_page(HTML)[0].sets) == ["h"]
 
 
+def test_shared_table_survives_a_set_with_its_own_table():
+    comp = parse_page(HTML.replace('<a href="gr3-02-archives-22.html">', """<table id="spec_updates_170l">
+        <tr><th></th><th>Car</th><th colspan="3">PP</th><th>Manufac-turer</th><th>Car</th></tr>
+        <tr><td>1</td><td>4C</td><td>1.00</td><td>2.00</td><td>1.00</td><td>Alfa Romeo</td><td>4C Gr.3</td></tr></table>
+        <a href="gr3-02-archives-22.html">"""))[1]
+    assert comp.sets["l"]["4C Gr.3"].new["pp"] == 2.0  # its own table counts...
+    assert comp.shared["l"] is comp.sets["m"] and comp.shared["h"] is comp.sets["m"]  # ...and the remark is kept
+
+
 def test_archive_links():
     assert archive_links(HTML) == ["gr3-02-archives-22.html", "gr3-02-archives-23.html"]

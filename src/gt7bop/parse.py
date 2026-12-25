@@ -42,6 +42,7 @@ class Comparison:
     new_date: str
     note: str = ""
     sets: dict[str, dict[str, CarRow]] = field(default_factory=dict)
+    shared: dict[str, dict[str, CarRow]] = field(default_factory=dict)  # set -> the table an "(... are common)" remark gives it
 
 
 def _norm(text: str) -> str:
@@ -122,6 +123,7 @@ class _Parser(HTMLParser):
             sets[self.table_set] = cars
             for s in _common_sets(self.common_text) - {self.table_set}:
                 sets.setdefault(s, cars)
+                self.comps[-1].shared.setdefault(s, cars)
             self.common_text = ""
             self.table_set = None
 

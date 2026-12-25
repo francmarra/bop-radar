@@ -40,6 +40,8 @@ export const I18N = {
     // more pages
     more_title: "More to explore", nav_meta: "Meta", meta_title: "Meta history", meta_card: "Which cars set the top times, month by month.", series_title: "World Series by brand", series_card: "How each brand's best car does on every Manufacturers Cup track.", compare_title: "Compare cars", compare_card: "Two to four cars side by side, at any BoP version.", drag_card: "1000 m from a standing start, in real time.",
     // weekly guide
+    week_of: "Week of", if_class: (g) => `If it is ${g}`, alt_title: "Alternatives", alt_note: "Not this week's fastest cars: for when you want to drive something else.",
+    wk_gap_note: "Gaps are in seconds per lap, against the 20 fastest laps on that track's leaderboard.", order_note: "The order also counts our BoP estimate, so it can differ from the gaps.",
     // BoP page
     // meta page
     // world series
@@ -77,7 +79,7 @@ export const I18N = {
     track_record: "Leaderboard record", track_record_sub: "Daily Race results with this car (top 1000 laps per event).", gap: "Gap", events: "Events",
     tracks_title: "Tracks", tracks_sub: "Choose a layout to see which cars are fastest there.", with_data: (n) => `${n} leaderboard event${n === 1 ? "" : "s"}`, no_data: "model estimate only",
     track_cars: "Best cars", ev_model: "Estimate",
-    gap_note: "Gap = median of the car's best 20 laps vs. the 20 fastest laps of the event (top 500 laps). Older events and events before the car's last BoP change count less.",
+    gap_note: "Gap = the car's best 20 laps (median) against the 20 fastest laps of the event (top 500 laps). Seconds are per lap, at the pace of the latest event here. Older events and events before the car's last BoP change count less.",
     top100: "in top 100", race_events: "Daily Race events", no_events: "No Daily Race with this class here yet — ranking is the model's estimate for this track type.",
     low: "low", medium: "medium", high: "high", neutral: "neutral", understeer: "understeer", oversteer: "oversteer",
     more_about: (x) => `More about ${x}`,
@@ -112,9 +114,9 @@ export const I18N = {
     generated: "Last updated", not_official: "This is a fan-made site, not affiliated with Polyphony Digital or Sony.",
     nav_week: "This week", week_title: "This week's Daily Races", this_week: "This week", next_week: "Next week",
     week_strip: "This week's Daily Races", one_make_label: "One-make", stale_note: (d) => `This guide may be out of date: it was last updated on ${d}.`, see_guide: "See the full guide", best_bet: "Best bet", top5: (n) => `Top ${n} car${n === 1 ? "" : "s"}`, other_class: (c) => `This race uses ${c} cars. The radar covers Gr.1–4 only.`,
-    src_real: (n) => `Earlier races (${n} laps)`, src_est: "Estimate", one_make: (c) => `Everyone drives the same car: ${c}`,
+    src_real: (n) => `Earlier races (${n}\u00a0laps)`, src_est: "Estimate", one_make: (c) => `Everyone drives the same car: ${c}`,
     other_race: "BoP does not apply to this race. Pick any car within the PP limit.",
-    tbd_race: (d) => `The class is announced when the race starts${d ? ` (${d})` : ""}.`,
+    tbd_race: "The class is only announced when the race starts.",
     next_empty: "Next week's races aren't out yet. They usually appear mid-week.", no_track_data: "No data for this track yet.",
     copy: "Copy summary", copied: "Copied!", copy_manual: "Copy this text:", summary_best: "best", and: "and", saves_tyres: "saves tyres",
     rules_tyres: (x) => `Tyres: ${x}`, rules_fuel: (n) => `Fuel ×${n}`, rules_wear: (n) => `Tyre wear ×${n}`, race_letter: (l) => `Race ${l}`,
@@ -181,6 +183,8 @@ export const I18N = {
     // mais páginas
     more_title: "Mais para explorar", nav_meta: "Meta", meta_title: "História do meta", meta_card: "Que carros fazem os melhores tempos, mês a mês.", series_title: "World Series por marca", series_card: "Como o melhor carro de cada marca se dá em cada pista da Manufacturers Cup.", compare_title: "Comparar carros", compare_card: "Dois a quatro carros lado a lado, em qualquer versão da BoP.", drag_card: "1000 m desde parado, em tempo real.",
     // guia semanal
+    week_of: "Semana de", if_class: (g) => `Se for ${g}`, alt_title: "Alternativas", alt_note: "Não são os carros mais rápidos desta semana: são para quando quiseres levar outro.",
+    wk_gap_note: "As diferenças são em segundos por volta, face às 20 voltas mais rápidas na leaderboard dessa pista.", order_note: "A ordem também conta com a nossa estimativa da BoP, por isso pode não seguir as diferenças.",
     // página BoP
     // página do meta
     // world series
@@ -218,7 +222,7 @@ export const I18N = {
     track_record: "Registo nas leaderboards", track_record_sub: "Resultados das Daily Races com este carro (top 1000 voltas por evento).", gap: "Diferença", events: "Eventos",
     tracks_title: "Pistas", tracks_sub: "Escolhe um traçado para ver que carros são mais rápidos lá.", with_data: (n) => `${n} evento${n === 1 ? "" : "s"} com leaderboard`, no_data: "só estimativa do modelo",
     track_cars: "Melhores carros", ev_model: "Estimativa",
-    gap_note: "Diferença = mediana das 20 melhores voltas do carro vs. as 20 voltas mais rápidas do evento (top 500). Eventos antigos ou anteriores à última alteração de BoP do carro contam menos.",
+    gap_note: "Diferença = as 20 melhores voltas do carro (mediana) face às 20 voltas mais rápidas do evento (top 500). Os segundos são por volta, ao ritmo do evento mais recente aqui. Eventos antigos ou anteriores à última alteração de BoP do carro contam menos.",
     top100: "no top 100", race_events: "Eventos Daily Race", no_events: "Ainda não houve Daily Race desta classe aqui — o ranking é a estimativa do modelo para este tipo de pista.",
     low: "baixo", medium: "médio", high: "alto", neutral: "neutro", understeer: "subviragem", oversteer: "sobreviragem",
     more_about: (x) => `Mais informação sobre ${x}`,
@@ -253,9 +257,9 @@ export const I18N = {
     generated: "Última atualização", not_official: "Este é um site feito por fãs, sem ligação à Polyphony Digital ou à Sony.",
     nav_week: "Esta semana", week_title: "Daily Races desta semana", this_week: "Esta semana", next_week: "Próxima semana",
     week_strip: "Daily Races desta semana", one_make_label: "Marca única", stale_note: (d) => `Este guia pode estar desatualizado: foi atualizado pela última vez a ${d}.`, see_guide: "Ver o guia completo", best_bet: "Melhor aposta", top5: (n) => (n === 1 ? "O melhor carro" : `Os ${n} melhores carros`), other_class: (c) => `Esta corrida usa carros ${c}. O radar só cobre Gr.1–4.`,
-    src_real: (n) => `Corridas anteriores (${n} voltas)`, src_est: "Estimativa", one_make: (c) => `Todos usam o mesmo carro: ${c}`,
+    src_real: (n) => `Corridas anteriores (${n}\u00a0voltas)`, src_est: "Estimativa", one_make: (c) => `Todos usam o mesmo carro: ${c}`,
     other_race: "O BoP não se aplica a esta corrida. Escolhe um carro dentro do limite de PP.",
-    tbd_race: (d) => `A classe é anunciada quando a corrida começar${d ? ` (${d})` : ""}.`,
+    tbd_race: "A classe só é anunciada quando a corrida começa.",
     next_empty: "As corridas da próxima semana ainda não saíram. Normalmente aparecem a meio da semana.", no_track_data: "Ainda não há dados para esta pista.",
     copy: "Copiar resumo", copied: "Copiado!", copy_manual: "Copia este texto:", summary_best: "melhores", and: "e", saves_tyres: "poupa pneus",
     rules_tyres: (x) => `Pneus: ${x}`, rules_fuel: (n) => `Combustível ×${n}`, rules_wear: (n) => `Desgaste ×${n}`, race_letter: (l) => `Corrida ${l}`,

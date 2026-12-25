@@ -99,6 +99,13 @@ def version_at(day: str, versions: list[tuple[str, str]]) -> str | None:
     return max(past, key=version_key) if past else None
 
 
+def _lap_ms(events: list[dict]) -> int | None:
+    """Reference lap of the newest event (its 20 fastest laps), recovered from any stored car: files keep pace and gap only."""
+    cars = max(events, key=lambda e: e["date"])["cars"] if events else []
+    row = next((c for c in cars if c.get("pace_ms")), None)
+    return round(row["pace_ms"] / (1 + row["gap_pct"] / 100)) if row else None
+
+
 def rate_combos(events: list[dict], groups: dict, today: date | None = None) -> list[dict]:
     """Per track layout and group: leaderboard evidence blended with the model's track-type fit.
 
@@ -157,6 +164,8 @@ def rate_combos(events: list[dict], groups: dict, today: date | None = None) -> 
                 share = (i + 1) / len(cars)
                 c["tier"] = "S" if share <= 0.10 else "A" if share <= 0.35 else "B" if share <= 0.70 else "C"
             entry["groups"][gid] = {"events": ev_meta, "cars": cars}
+            if lap_ms := _lap_ms(evs):  # turns a gap in % into seconds per lap
+                entry["groups"][gid]["lap_ms"] = lap_ms
         if entry["groups"]:
             out.append(entry)
     return out

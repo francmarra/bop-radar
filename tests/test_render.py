@@ -70,6 +70,23 @@ def test_escaping_week_and_update_content(tmp_path):
     assert "Slower" in upd and 'href="../../car/odd-car/"' in upd
 
 
+def test_week_page_lists_the_coming_weeks(tmp_path):
+    site = _site(tmp_path)
+    f = site / "data" / "week.json"
+    doc = json.loads(f.read_text(encoding="utf-8"))
+    pick = {"id": "genesis-gr-3", "name": "Genesis <Gr.3>", "tier": "S", "source": "real", "laps": 900}
+    doc["weeks"][1:] = [
+        {"label": "next", "start": "2026-12-28", "races": [{"race": "A", "track": "Spa & Co", "kind": "tbd", "by_class": {"gr3": [pick]}},
+                                                           {"race": "B", "track": "Route X", "kind": "tbd"}]},
+        {"label": "after", "start": "2027-01-04", "races": [{"race": "C", "track": "Suzuka", "kind": "tbd"}]}]
+    f.write_text(json.dumps(doc), encoding="utf-8")
+    render(site, tmp_path / "dist", URL, og=False)
+    week = (tmp_path / "dist" / "week" / "index.html").read_text(encoding="utf-8")
+    assert "<h2>Week of 2026-12-28</h2>" in week and "<h2>Week of 2027-01-04</h2>" in week
+    assert 'Race A · Spa &amp; Co. If it is Gr.3: <a href="../car/genesis-gr-3/">Genesis &lt;Gr.3&gt;</a>' in week
+    assert "<li>Race B · Route X</li>" in week and "None" not in week
+
+
 def test_sitemap_404_robots(tmp_path):
     out = tmp_path / "dist"
     pages = render(_site(tmp_path), out, URL, og=False)

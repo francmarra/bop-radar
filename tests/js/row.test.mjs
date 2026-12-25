@@ -39,3 +39,15 @@ test("carRow without href renders a non-link row", () => {
 test("carRow without a tier never prints undefined", () => {
   assert.ok(!String(carRow({ href: "/car/x/", id: "x", name: "N", pos: 3 })).includes("undefined"));
 });
+
+const { gapSec } = await import("../../site/js/ui.js");
+test("gapSec: signed seconds, decimal comma in PT, nothing without a measurement", () => {
+  assert.equal(gapSec(0.468), "+0.47 s");
+  assert.equal(gapSec(0), "+0.00 s");
+  assert.equal(gapSec(-0.001), "+0.00 s"); // never "−0.00"
+  assert.equal(gapSec(-0.5), "−0.50 s");
+  assert.equal(gapSec(undefined), "");
+  setLang("pt");
+  assert.equal(gapSec(0.12), "+0,12 s");
+  setLang("en");
+});

@@ -1,4 +1,4 @@
-"""This week's (and next week's) Daily Races from gtsh-rank.com, joined with our per-track ratings.
+"""This week's and the coming weeks' Daily Races from gtsh-rank.com, joined with our per-track ratings.
 
 Leaderboard leaders are shown on the cards; only the car is read, never the player."""
 
@@ -12,6 +12,7 @@ from pathlib import Path
 from gt7bop.leaderboards import (
     BASE,
     GROUPS,
+    MIN_LAPS,
     _find,
     _get,
     aggregate,
@@ -20,6 +21,7 @@ from gt7bop.leaderboards import (
     fetch_ranking,
     gtstats_class,
     parse_week_page,
+    reference_ms,
 )
 from gt7bop.tracks import CarMatcher, track_id, track_set
 
@@ -28,6 +30,7 @@ CARD_RE = re.compile(r"<article class=\"daily-race-card([^\"]*)\"[^>]*>(.*?)</ar
 SET_STRENGTHS = {"h": ["straight-line speed", "high-speed cornering"], "m": ["high-speed cornering", "acceleration"],
                  "l": ["low-speed cornering", "acceleration"]}
 TOP_N = 5
+PREVIEW_CLASSES, PREVIEW_N = ("gr3", "gr4"), 3  # the classes Daily Races use, and the cars shown for each before we know which one
 LIVE_DEPTH = 100  # this week's guide reads the elite: the top 100 laps of each running board
 LIVE_MIN_LAPS = LIVE_DEPTH  # early in the week a board that is not full yet is too thin to beat the history
 TYRE_RE = re.compile(r'class="tire-ring tire-[a-z]+ ?[^"]*"[^>]*>([A-Z]{1,2})<')
@@ -87,21 +90,84 @@ def live_rankings(page: str, ranking=fetch_ranking, log=print, class_of=None) ->
     return out
 
 
-def _live_cars(rows: list[dict], names: dict, cars: list[dict]) -> list[tuple[str, int, int]]:
-    """(car id, laps, % of the board) in this week's pace order, mapped onto our cars."""
-    matcher, seen, out = CarMatcher(cars), set(), []
-    for c in aggregate(rows, names):
-        car = matcher.match(c["name"])
-        if car and car["id"] not in seen:
-            seen.add(car["id"])
-            out.append((car["id"], c["laps"], round(c["laps"] / len(rows) * 100)))
-    return out[:TOP_N]
+def gap_seconds(gap_pct: float, lap_ms: float | None) -> dict:
+    """{"gap_s": seconds per lap}, or {} when the pace it was measured against is unknown."""
+    return {"gap_s": round(gap_pct / 100 * lap_ms / 1000, 2) + 0.0} if lap_ms else {}  # + 0.0: no "-0.0" in the JSON
+
+
+def _live_cars(rows: list[dict], names: dict, cars: list[dict]) -> tuple[list[tuple[str, dict]], list[tuple[str, dict]]]:
+    """(car id, evidence) mapped onto our cars: this week's pace order, and the cars with too few laps for a pace (most laps first)."""
+    matcher, seen, ref = CarMatcher(cars), set(), reference_ms(rows)
+    counts = Counter(r["ranking_stats"]["car_code"] for r in rows)
+
+    def mapped(found) -> list[tuple[str, dict]]:
+        out = []
+        for name, laps, gap in found:
+            car = matcher.match(name)
+            if car and car["id"] not in seen:
+                seen.add(car["id"])
+                out.append((car["id"], {"source": "live", "laps": laps, "share": round(laps / len(rows) * 100), **gap}))
+        return out
+
+    paced = mapped((c["name"], c["laps"], gap_seconds(c["gap_pct"], ref)) for c in aggregate(rows, names))
+    return paced, mapped((names.get(f"#CAR{code}", str(code)), n, {}) for code, n in counts.most_common() if n < MIN_LAPS)
+
+
+def _pick(info: dict, cid: str, tier: str | None, evidence: dict, race: dict) -> dict:
+    brief = info.get("brief") or {}
+    drivetrain = {"drivetrain": info["drivetrain"]} if info.get("drivetrain") else {}
+    return {"id": cid, "name": info.get("name", cid), "tier": tier, **evidence, **drivetrain,
+            "why": {"strengths": [s for s in brief.get("strengths", []) if s in SET_STRENGTHS[race["track_set"]]],
+                    "saves_tyres": _multiplier(race["tyre_wear"]) >= 4 and brief.get("tyre_wear") == "low"}}
+
+
+def history_picks(combo: dict | None, group: str | None, race: dict, infos: dict) -> list[dict]:
+    """Every car of a class on this race's track, best first, from our per-track rating."""
+    rated = (combo or {}).get("groups", {}).get(group) or {"cars": []}
+    return [_pick(infos.get((group, c["id"]), {}), c["id"], c["tier"],
+                  {"source": "real", "laps": lb["laps"], **gap_seconds(lb["gap_pct"], rated.get("lap_ms"))} if (lb := c.get("lb"))
+                  else {"source": "estimate", "laps": None}, race) for c in rated["cars"]]
+
+
+def alternatives(cars: list[dict], rare: list[dict], history: list[dict]) -> list[dict]:
+    """What else to drive when the race shows fewer than TOP_N cars: first the rare cars on this week's board, then the
+    track's history, where the best car of each drivetrain not shown yet goes before the next best."""
+    room = TOP_N - len(cars)
+    out = rare[:room] if room > 0 else []
+    shown, drivetrains = {c["id"] for c in cars + out}, {c.get("drivetrain") for c in cars + out} | {None}
+    varied, rest = [], []
+    for c in history:
+        if c["id"] in shown:
+            continue
+        (rest if c.get("drivetrain") in drivetrains else varied).append(c)
+        drivetrains.add(c.get("drivetrain"))
+    return (out + varied + rest)[:max(room, 0)]
+
+
+def class_picks(combo: dict | None, race: dict, infos: dict) -> dict[str, list[dict]]:
+    """The preview names the track but not the class: the best cars there for each class it can be."""
+    picks = {g: history_picks(combo, g, race, infos)[:PREVIEW_N] for g in PREVIEW_CLASSES}
+    return {g: p for g, p in picks.items() if p}
+
+
+def split_weeks(races: list[dict]) -> list[dict]:
+    """The preview lists more than one week: the earliest start is "next", the one after it "after"; later ones can still change."""
+    starts = sorted({r["start"] for r in races if r.get("start")})
+    weeks = [{"label": "next", **({"start": starts[0]} if starts else {}),
+              "races": [r for r in races if not r.get("start") or r["start"] == starts[0]]}]
+    if len(starts) > 1:
+        weeks.append({"label": "after", "start": starts[1], "races": [r for r in races if r.get("start") == starts[1]]})
+    return weeks
+
+
+def car_infos(index: dict) -> dict:
+    return {(g["id"], c["id"]): c for g in index["groups"] for c in g["cars"]}
 
 
 def build_week(schedule: list[dict], tracks: list[dict], index: dict, generated: str, live: dict | None = None) -> dict:
     """live: race letter -> (top laps, car names) of this week's running boards (see live_rankings)."""
     combos = {t["id"]: t for t in tracks}
-    briefs = {(g["id"], c["id"]): c for g in index["groups"] for c in g["cars"]}
+    infos = car_infos(index)
     weeks = {"this": [], "next": []}
     for r in schedule:
         group = GROUPS.get(r["category"]) if r["kind"] == "bop" else None
@@ -111,28 +177,29 @@ def build_week(schedule: list[dict], tracks: list[dict], index: dict, generated:
         race["track_set"] = combo["set"] if combo else track_set(r["track"])
         race["track_id"] = combo["id"] if combo else None  # links the guide to the track page
         race["cars"] = []
-        history = combo["groups"][group]["cars"] if group and combo and group in combo["groups"] else []
-        rows, names = (live or {}).get(r["race"], ([], {})) if group and r["week"] == "this" else ([], {})
+        weeks[r["week"]].append(race)
+        if r["kind"] == "tbd" and (by_class := class_picks(combo, race, infos)):
+            race["by_class"] = by_class
+        if not group:
+            continue
+        history, rare = history_picks(combo, group, race, infos), []
+        lap_ms = ((combo or {}).get("groups", {}).get(group) or {}).get("lap_ms")
+        rows, names = (live or {}).get(r["race"], ([], {})) if r["week"] == "this" else ([], {})
         if len(rows) >= LIVE_MIN_LAPS:
             tiers = {c["id"]: c["tier"] for c in history}
             group_cars = next((g["cars"] for g in index["groups"] if g["id"] == group), [])
-            picks = [(cid, tiers.get(cid), {"source": "live", "laps": laps, "share": share})
-                     for cid, laps, share in _live_cars(rows, names, group_cars)]
+            paced, rare = ([_pick(infos.get((group, cid), {}), cid, tiers.get(cid), ev, race) for cid, ev in found]
+                           for found in _live_cars(rows, names, group_cars))
+            race["cars"] = paced[:TOP_N]
             race["balance"] = effective_cars(list(Counter(r["ranking_stats"]["car_code"] for r in rows).values()))
+            lap_ms = round(reference_ms(rows))
         else:
-            picks = [(c["id"], c["tier"], {"source": "real" if c.get("lb") else "estimate",
-                                           "laps": c["lb"]["laps"] if c.get("lb") else None}) for c in history[:TOP_N]]
-        hard_on_tyres = _multiplier(r["tyre_wear"]) >= 4
-        for cid, tier, src in picks:
-            info = briefs.get((group, cid), {})
-            brief = info.get("brief") or {}
-            race["cars"].append({
-                "id": cid, "name": info.get("name", cid), "tier": tier, **src,
-                "why": {"strengths": [s for s in brief.get("strengths", []) if s in SET_STRENGTHS[race["track_set"]]],
-                        "saves_tyres": hard_on_tyres and brief.get("tyre_wear") == "low"},
-            })
-        weeks[r["week"]].append(race)
-    return {"generated": generated, "weeks": [{"label": k, "races": v} for k, v in weeks.items()]}
+            race["cars"] = history[:TOP_N]
+        if lap_ms:
+            race["lap_ms"] = lap_ms
+        if others := alternatives(race["cars"], rare, history):
+            race["alternatives"] = others
+    return {"generated": generated, "weeks": [{"label": "this", "races": weeks["this"]}, *split_weeks(weeks["next"])]}
 
 
 def update_week(out: Path, fetch=_get, log=print, ranking=fetch_ranking, class_of=gtstats_class) -> bool:

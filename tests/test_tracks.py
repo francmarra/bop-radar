@@ -59,3 +59,19 @@ def test_week_page_rejects_unsafe_values():
     ok = card.format(b="p_rt_1_001", u="/daily/leaderboard?event=AbC=")
     bad = card.format(b="../../evil", u="//evil.com/x") + card.format(b="p_rt_2_001", u="https://evil.com/?event=a")
     assert [e["board"] for e in parse_week_page(ok + bad)] == ["p_rt_1_001"]
+
+
+def _event(day, cars, group="gr3"):
+    return {"date": day, "race": "B", "track": "Suzuka Circuit", "group": group, "board": "x", "tyres": [], "fuel": "", "tyre_wear": "", "cars": cars}
+
+
+def test_lap_ms_is_the_reference_lap_of_the_newest_event():
+    fast = [{"name": "Jaguar F-type Gr.3", "gap_pct": 0.5, "pace_ms": 100500, "laps": 50, "top100": 40}]
+    old = [{"name": "Jaguar F-type Gr.3", "gap_pct": 0.0, "pace_ms": 90000, "laps": 50, "top100": 40}]
+    groups = {"gr3": {"versions": [], "cars": CARS}, "gr4": {"versions": [], "cars": CARS}}
+    def suzuka(events):
+        return next(t for t in rate_combos(events, groups, today=date(2026, 10, 5)) if t["id"] == "suzuka-circuit")["groups"]
+    for events in ([_event("2026-10-01", fast), _event("2026-05-01", old)], [_event("2026-05-01", old), _event("2026-10-01", fast)]):
+        assert suzuka(events)["gr3"]["lap_ms"] == 100000  # 100.5 s is 0.5 % off a 100 s reference
+    assert "lap_ms" not in suzuka([_event("2026-10-01", fast)])["gr4"]  # no events: nothing to measure against
+    assert "lap_ms" not in suzuka([_event("2026-10-01", [{k: v for k, v in fast[0].items() if k != "pace_ms"}])])["gr3"]

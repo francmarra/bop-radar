@@ -184,6 +184,7 @@ def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | N
             body += f"<h2>Race {e(r['race'])} · {e(r['track'])}</h2><p>{e(labels.get(r.get('group'), r.get('category') or ''))}</p>"
             if r.get("cars"):
                 body += "<ol>" + "".join(f'<li><a href="car/{e(c["id"])}/">{e(c["name"])}</a></li>' for c in r["cars"]) + "</ol>"
+    body += coming_weeks((week or {}).get("weeks", []), labels)
     pages.append({"path": "week/", "title": f"This week's GT7 Daily Races — best cars — {NAME}",
                   "description": "This week's Gran Turismo 7 Daily Races: tracks, rules and the best cars for each race under the current BoP.",
                   "body": body, "jsonld": [], "lastmod": (week or {}).get("generated", gen), "image": image("default")})
@@ -201,6 +202,20 @@ def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | N
                           "its class. Levels: S = top 10 %, A = top 35 %, B = top 70 %, C = the rest, based on real Daily Race pace "
                           "when available.</p>", "jsonld": [], "lastmod": gen, "image": image("default")})
     return pages
+
+
+def coming_weeks(weeks: list[dict], labels: dict) -> str:
+    """The next races on the week page: the track is known, the class is not, so the best cars come per possible class."""
+    out = ""
+    for w in weeks:
+        if w["label"] == "this" or not w["races"]:
+            continue
+        items = "".join(f'<li>Race {e(r["race"])} · {e(r["track"])}' + "".join(
+            f'. If it is {e(labels.get(g, g))}: ' + ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' for c in cars)
+            for g, cars in (r.get("by_class") or {}).items()) + "</li>" for r in w["races"])
+        out += (f'<h2>{"Week of " + e(w["start"]) if w.get("start") else "Next week"}</h2>'
+                f"<p>The class of each race is only announced when it starts.</p><ul>{items}</ul>")
+    return out
 
 
 def meta_page(meta: dict | None, labels: dict, gen: str, image) -> dict | None:

@@ -98,6 +98,11 @@ def effective_cars(counts: list[int]) -> float:
     return round(total * total / sum(c * c for c in counts), 1) if total else 0.0
 
 
+def reference_ms(ranking: list[dict]) -> float:
+    """The pace every gap is measured against: the median of the board's TOP_K fastest laps."""
+    return statistics.median(sorted(row["score"] for row in ranking)[:TOP_K])
+
+
 def aggregate(ranking: list[dict], names: dict[str, str]) -> list[dict]:
     """Per-car pace from the top of a leaderboard."""
     laps: dict[int, list[int]] = defaultdict(list)
@@ -105,8 +110,7 @@ def aggregate(ranking: list[dict], names: dict[str, str]) -> list[dict]:
         laps[row["ranking_stats"]["car_code"]].append(row["score"])
     if not laps:
         return []
-    overall = sorted(t for ts in laps.values() for t in ts)
-    ref = statistics.median(overall[:TOP_K])
+    ref = reference_ms(ranking)
     top100 = defaultdict(int)
     for row in ranking[:100]:
         top100[row["ranking_stats"]["car_code"]] += 1

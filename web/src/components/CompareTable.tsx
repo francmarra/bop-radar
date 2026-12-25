@@ -2,7 +2,7 @@ import type { CompareCar, CompareResult } from "../api/client";
 import type { SetCode } from "../api/queries";
 import { bestIndexes, METRIC_DIRECTION, type Metric } from "../lib/best";
 import { num, type Dict, type Lang } from "../lib/i18n";
-import { classLabel, isStatic, siteHref } from "../lib/site";
+import { classLabel, isStatic, pageHref } from "../lib/site";
 import { useLang } from "../state/lang";
 import { CarImg } from "./CarImg";
 import { Tier } from "./Tier";
@@ -96,7 +96,7 @@ export function CompareTable({ data }: { data: CompareResult }) {
               <td />
               {cars.map((c) => (
                 <th key={c.id} scope="col">
-                  <a href={siteHref(`car/${encodeURIComponent(c.id)}/`)}>
+                  <a href={pageHref(`car/${encodeURIComponent(c.id)}/`, lang)}>
                     <CarImg id={c.id} />
                     <b>{c.name}</b>
                   </a>
@@ -139,7 +139,7 @@ export function CompareTable({ data }: { data: CompareResult }) {
 }
 
 function Notes({ data, sameClass }: { data: CompareResult; sameClass: boolean }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const older = data.cars.filter((c) => c.latest && c.latest !== data.version);
   const notes = [
     older.length > 0 && (older.length === data.cars.length ? t.paceOld : t.newer(older.map((c) => c.name), data.version)),
@@ -150,7 +150,7 @@ function Notes({ data, sameClass }: { data: CompareResult; sameClass: boolean })
   return (
     <div className="notes">
       {notes.map((n) => <p key={n}>{n}</p>)}
-      {isStatic() && <p><a className="link-more" href={siteHref("help/")}>{t.glossary}</a></p>}
+      {isStatic() && <p><a className="link-more" href={pageHref("help/", lang)}>{t.glossary}</a></p>}
     </div>
   );
 }

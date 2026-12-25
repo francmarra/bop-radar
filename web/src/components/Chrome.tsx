@@ -1,4 +1,4 @@
-import { siteHref } from "../lib/site";
+import { pageHref } from "../lib/site";
 import { useLang } from "../state/lang";
 import { toggleTheme } from "../state/theme";
 import type { Lang } from "../lib/i18n";
@@ -23,7 +23,7 @@ export function Header() {
     <>
       <a className="skip" href="#app">{t.skip}</a>
       <header className="top">
-        <a className="brand" href={siteHref("")}>
+        <a className="brand" href={pageHref("", lang)}>
           <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
             <rect width="28" height="28" rx="5" fill="var(--text)" />
             <path d="M5 23 23 5" stroke="var(--bg)" strokeWidth="2.4" />
@@ -33,7 +33,7 @@ export function Header() {
         </a>
         <nav className="tabs" aria-label={t.navMain}>
           {PAGES.map((p) => (
-            <a key={p} href={siteHref(`${p}/`)} data-page={p}>
+            <a key={p} href={pageHref(`${p}/`, lang)} data-page={p}>
               <svg className="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 {ICONS[p]}
               </svg>
@@ -73,11 +73,11 @@ const Out = ({ href, children }: { href: string; children: string }) => (
 );
 
 export function Footer() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   return (
     <footer>
       <p className="foot-links">
-        <a href={siteHref("help/")}>{t.help}</a>
+        <a href={pageHref("help/", lang)}>{t.help}</a>
         <span>BoP: <Out href="https://gt-engine.com/gt7/">GT ENG!NE</Out></span>
         <span>Leaderboards: <Out href="https://gtsh-rank.com/daily/">gtsh-rank</Out>, <Out href="https://gtstats.live/">gtstats</Out></span>
         <Out href="https://github.com/francmarra/bop-radar">GitHub</Out>

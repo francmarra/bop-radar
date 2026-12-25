@@ -142,6 +142,14 @@ describe("Portuguese", () => {
     expect(await cells("Pontos fortes")).toEqual(["Aceleração", "Aceleração"]);
   });
 
+  it("links to the Portuguese pages of the site", async () => {
+    open("?ids=genesis-gr-3,prelude-gr-3", "pt");
+    const [genesis] = await screen.findAllByRole("columnheader");
+    expect(genesis!.querySelector("a")).toHaveAttribute("href", "../pt/car/genesis-gr-3/");
+    expect(screen.getByRole("link", { name: "GT7 BoP Radar" })).toHaveAttribute("href", "../pt/");
+    expect(screen.getByRole("link", { name: "Esta semana" })).toHaveAttribute("href", "../pt/week/");
+  });
+
   it("switches language, saves it like the site and keeps the comparison", async () => {
     const user = userEvent.setup();
     open("?ids=genesis-gr-3,prelude-gr-3&set=m&lang=pt", "pt");

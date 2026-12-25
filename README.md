@@ -6,16 +6,19 @@ Every BoP update since version 1.15, with a verdict per car (buff / nerf / mixed
 performance context: which track type it suits (high-, mid- or low-speed BoP), strengths and
 weaknesses, estimated tyre wear and fuel use. Cars are **ranked by real Daily Race pace**, and a
 **Daily Race guide** shows the best cars for each race, from this week's live leaderboards when available. A **balance
-index** (how many cars really share the Daily Race top 100) rates each BoP update. English and Portuguese UI.
+index** (how many cars really share the Daily Race top 100) rates each BoP update. There is also a **meta history** (who set the top times, month by month, and how often dominant
+cars get slowed down), a **World Series by brand** page and a **car comparator**. English and Portuguese, each with its own
+pages (`pt/…`).
 
 - `src/gt7bop/` — Python (stdlib only) pipeline: fetch → parse → build history → assess → JSON
 - `site/` — static SPA source (vanilla JS, no build step) reading `site/data/`
-- `dist/` — deploy build: `site/` + one pre-rendered page per URL (`car/<id>/`, `update/<v>/`, `week/`…), sitemap, share images
+- `dist/` — deploy build: `site/` + one pre-rendered page per URL (`car/<id>/`, `update/<v>/`, `week/`…), sitemap, share images; every page also in Portuguese under `pt/`
 - `data/leaderboards/<board>.json` — per-car pace aggregates of finished Daily Races (no player data)
+- `data/series.toml` — Manufacturers Cup calendar behind the World Series page, edited by hand once a season
 - `data/notes/<car-id>.toml` — optional hand-written notes shown on a car's page (`text = "..."`)
 - `data/car_images.toml` — car id → GT7 car id, used to fetch the official car pictures at build time
 - `api/` — ASP.NET Core 9 read-only REST API over `site/data` (PostgreSQL, Docker, xUnit)
-- `web/` — React + TypeScript car comparator (Vite) on top of the API, see [Car comparator (React)](#car-comparator-react)
+- `web/` — React + TypeScript car comparator (Vite), published as `compare/` on the site's own JSON; can also run on the API, see [Car comparator (React)](#car-comparator-react)
 
 ## Architecture
 
@@ -35,13 +38,15 @@ flowchart LR
   D --> C
   C -- ok --> R[render: pre-rendered pages,<br/>sitemap, share images]
   C -- error --> I[action-alert issue]
-  R --> GP[GitHub Pages<br/>static SPA]
+  R --> GP[GitHub Pages<br/>static SPA + compare/]
+  D --> SW[React comparator<br/>static build] --> R
   D --> IM[importer] --> PG[(PostgreSQL)] --> API[ASP.NET Core API<br/>/api/v1]
-  API --> W[React comparator<br/>types from OpenAPI]
+  API --> W[React comparator<br/>API build, types from OpenAPI]
 ```
 
-The Python pipeline is the single source of truth; the site is static and free to host. The .NET API and the React
-comparator are an optional query layer on top of the same data and can be rebuilt from it at any time.
+The Python pipeline is the single source of truth; the site is static and free to host. The .NET API is
+an optional query layer on top of the same data and can be rebuilt from it at any time. The React comparator has two builds
+from one code base: the published one reads the static JSON, the default one talks to the API.
 
 ## Engineering decisions
 
@@ -87,6 +92,9 @@ py -m http.server -d site 8765  # quick dev: http://127.0.0.1:8765 (SPA only)
 uv run --extra render gt7bop render --out dist --site-url http://127.0.0.1:8765/  # full build: pages, sitemap, share images
 uv run --extra render gt7bop render --out dist --images  # same, plus the official car pictures (see below)
 py -m http.server -d dist 8765
+uv run gt7bop week              # this week's and the coming weeks' Daily Races -> site/data/week.json
+uv run gt7bop insights          # meta history, nerf risk and World Series by brand (offline, from the data above)
+(cd web && npm ci && npm run build:site) && uv run --extra render gt7bop render --out dist --compare web/dist  # with compare/
 uv run gt7bop images            # map new cars to GT7 ids -> data/car_images.toml (prints the ones still unmapped)
 uv run gt7bop evaluate          # backtest the ranking on unseen Daily Races
 uv run gt7bop check --baseline <old site/data> --max-age 2  # sanity checks the Action runs before committing data
@@ -182,8 +190,10 @@ dotnet test api
 
 [![web](https://github.com/francmarra/bop-radar/actions/workflows/web.yml/badge.svg)](https://github.com/francmarra/bop-radar/actions/workflows/web.yml)
 
-Local-only React + TypeScript app (`web/`, Vite) that compares 2–4 cars side by side using the API: best-value highlights
-per stat and a PP-over-BoP-versions chart. Selection lives in the URL (`?ids=…&set=m&version=…`).
+Live at **https://francmarra.github.io/bop-radar/compare/**. React + TypeScript app (`web/`, Vite) that compares 2–4 cars side
+by side: real race pace, best value per stat, strengths and weaknesses, and a PP-over-BoP-versions chart. Selection lives in
+the URL (`?ids=…&set=m&version=…`). The published build (`npm run build:site`) reads the site's JSON files; the default one
+uses the API below.
 
 ![Comparing two cars](docs/img/compare.png)
 

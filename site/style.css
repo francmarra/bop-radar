@@ -229,7 +229,7 @@ svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray:
 .div-bar span:first-child { justify-content: flex-end; border-right: 2px solid var(--control-line); }
 .div-bar i { display: block; height: 22px; } .div-bar .nerf i { background: var(--nerf); } .div-bar .buff i { background: var(--buff); }
 .div-bar.names span { height: auto; padding: 0 10px; border: 0; }
-.upd td { padding-block: 5px; } .upd th:nth-child(3) { width: 66%; }
+.upd td { padding-block: 5px; } .upd td:nth-child(3) { white-space: normal; } .upd th:nth-child(3) { width: 66%; }
 .rows.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
 
 /* tracks */
@@ -359,7 +359,7 @@ svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray:
   .figs.four > div:nth-child(4) { border-left: 1px solid var(--line); border-top: 0; }
 }
 @media (max-width: 1099px) { nav.tabs a[data-page="meta"] { display: none; } } /* home links here too */
-@media (max-width: 919px) { #changes td { white-space: normal; } #changes th, #changes td { padding-inline: 8px; } nav.tabs a[data-page="drag"] { display: none; } } /* no room for a sixth entry: home and car pages link here */
+@media (max-width: 919px) { #changes th, #changes td { white-space: normal; } #changes th, #changes td { padding-inline: 8px; } nav.tabs a[data-page="drag"] { display: none; } } /* no room for a sixth entry: home and car pages link here */
 @media (max-width: 767px) {
   :root { --gut: 16px; --fs-h1: 2.35rem; --fs-h2: 1.4rem; }
   .ph-only { display: block; } .wide { display: none !important; }

@@ -242,3 +242,50 @@ def test_bop_rss_feed(tmp_path):
     home = (out / "index.html").read_text(encoding="utf-8")
     assert '<link rel="alternate" type="application/rss+xml" title="GT7 BoP updates" href="updates.xml">' in home
     assert 'href="../updates.xml"' in (out / "updates" / "index.html").read_text(encoding="utf-8")
+
+
+META = {"generated": "2026-10-16", "groups": {"gr3": {"races": 3, "since": "2026-09-07", "leaders": 1, "months": [
+    {"month": "2026-10", "races": 1, "partial": True, "bop": [], "cars": [{"id": "genesis-gr-3", "name": "Genesis Gr.3", "share": 64}]},
+    {"month": "2026-09", "races": 2, "partial": False, "bop": ["1.71"], "cars": [
+        {"id": "genesis-gr-3", "name": "Genesis Gr.3", "share": 70}, {"id": "odd-car", "name": "Odd <Car> \"X\"", "share": 9}]}]}},
+    "nerf": {"threshold": 10, "updates": 4, "cases": 20, "slower": 8, "all_cases": 352, "all_slower": 43, "watch": {
+        "since": "1.71", "date": "2026-08-20", "groups": {"gr3": {"races": 3, "cars": [{"id": "genesis-gr-3", "name": "Genesis Gr.3", "share": 68}]}}}}}
+
+
+def test_meta_page_lists_the_months_and_the_nerf_numbers(tmp_path):
+    site, out = _site(tmp_path), tmp_path / "dist"
+    assert "meta/" not in render(site, out, URL, og=False)  # no meta.json yet
+    (site / "data" / "meta.json").write_text(json.dumps(META), encoding="utf-8")
+    assert "meta/" in render(site, out, URL, og=False)
+    assert '<a href="../meta/#nerf">Nerf risk now</a>' in (out / "updates" / "index.html").read_text(encoding="utf-8")
+    page = (out / "meta" / "index.html").read_text(encoding="utf-8")
+    assert "<title>GT7 meta history: the top Gr.3 cars month by month — GT7 BoP Radar</title>" in page
+    assert 'content="One car has led Gr.3 in the Gran Turismo 7 Daily Races since September 2026. ' in page
+    assert "<td>October 2026 so far</td><td>1</td>" in page and "<td>1.71</td>" in page
+    assert '<a href="../car/odd-car/">Odd &lt;Car&gt; &quot;X&quot;</a> 9%' in page
+    assert "in 8 of 20 cases (40%). For all cars it was 12%. Only 4 updates so far" in page
+    assert "since BoP 1.71</h3>" in page and "undefined" not in page and "None" not in page.split("<main", 1)[1]
+
+
+def test_meta_page_without_nerf_data(tmp_path):
+    from gt7bop.render import meta_page
+    page = meta_page({"groups": META["groups"]}, {"gr3": "Gr.3"}, "2026-10-16", lambda n: n)
+    assert "Nerf risk" not in page["body"] and page["lastmod"] == "2026-10-16"
+    assert meta_page(None, {}, "", None) is None and meta_page({"groups": {}}, {}, "", None) is None
+
+
+def test_new_cars_on_the_updates_pages(tmp_path):
+    site, out = _site(tmp_path), tmp_path / "dist"
+    path = site / "data" / "index.json"
+    index = json.loads(path.read_text(encoding="utf-8"))
+    index["new_cars"] = [{"version": "1.72", "date": "2026-09-01", "groups": {"gr3": [{"id": "odd-car", "name": "Odd <Car>"}]}},
+                         {"version": "1.71", "date": "2026-08-20", "groups": {"gr3": [{"id": "genesis-gr-3", "name": "Genesis Gr.3"}]}}]
+    path.write_text(json.dumps(index), encoding="utf-8")
+    pages = render(site, out, URL, og=False)
+    assert "update/1.71/" in pages and "update/1.72/" not in pages  # a version that only brought cars has no page
+    items = (out / "updates" / "index.html").read_text(encoding="utf-8")
+    assert '<li>Version 1.72 (2026-09-01): new in Gr.3: <a href="../car/odd-car/">Odd &lt;Car&gt;</a></li>' in items
+    assert items.index("Version 1.72") < items.index("Version 1.71")
+    assert 'Version 1.71</a> (2026-08-20): Gr.3 1 faster, 1 slower; new in Gr.3: <a href="../car/genesis-gr-3/">' in items
+    page = (out / "update" / "1.71" / "index.html").read_text(encoding="utf-8")
+    assert '<h2>New cars</h2><ul><li><a href="../../car/genesis-gr-3/">Genesis Gr.3</a> (Gr.3)</li></ul>' in page

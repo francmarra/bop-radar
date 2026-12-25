@@ -35,13 +35,22 @@ export const I18N = {
     released: (d) => `Released ${d}.`,
     src_live: (p) => `${p}% of the top 100`,
     updates_title: "Every BoP update",
-    updates_sub: "How many cars each game version made slower or faster.",
+    updates_sub: "How many cars each game version made slower or faster, and the new cars it brought.",
     nav_drag: "Drag race", drag_title: "Drag race", drag_lead: "1000 m from a standing start, in real time. Race different cars, or one car against its own older BoP.", drag_class: "Class", drag_version: (n) => `BoP version of the ${n}`, drag_now: "current", drag_remove: (n) => `Remove ${n}`, drag_add: "Add a car…", drag_no_more: (n) => `No other BoP version of the ${n} to race.`, drag_go: "Start", drag_skip: "Skip to result", drag_again: "Race again", drag_copy: "Copy link", drag_copied: "Link copied.", drag_win: (a, s, m, b) => `${a} wins by ${s} s, ${m} m ahead of ${b}.`, drag_tie: (a, b) => `Dead heat: ${a} and ${b}.`, drag_car: "Drag race this car", drag_note: "0–400 m and 0–1000 m times come from GT ENG!NE car specs, with the BoP for medium tracks. The positions between those points are calculated. Winning here is not winning a race: corners, tyres and slipstream are left out.",
     // more pages
     more_title: "More to explore", nav_meta: "Meta", meta_title: "Meta history", meta_card: "Which cars set the top times, month by month.", series_title: "World Series by brand", series_card: "How each brand's best car does on every Manufacturers Cup track.", compare_title: "Compare cars", compare_card: "Two to four cars side by side, at any BoP version.", drag_card: "1000 m from a standing start, in real time.",
     // weekly guide
     // BoP page
+    new_in: (g) => `New in ${g}`, new_cars: "New cars", nerf_link: "Nerf risk now",
     // meta page
+    meta_lead: (n, g, d) => `${n === 1 ? `One car has led ${g} every month` : `${n} different cars have led ${g}`} since ${d}. The leader of a month is the car with the most laps in the top 100 of its Daily Races.`,
+    meta_races: (n, partial) => `${n} ${n === 1 ? "race" : "races"}${partial ? " so far" : ""}`, meta_months: (g) => `${g} month by month`, meta_all: (n) => `Show all ${n} months`,
+    meta_note: "Measured from the top 100 laps of every finished Daily Race. The empty part of a bar is all the other cars. A BoP tag marks a month when an update changed this class.",
+    nerf_title: "Nerf risk", nerf_what: "A nerf is a BoP update that makes a car slower.",
+    nerf_found: (x, p) => `Cars that set ${x.threshold}% or more of the laps in the top 100 were made slower by the next BoP in ${x.slower} of ${x.cases} cases (${p.top}%). For all cars it was ${p.all}%.`,
+    nerf_top: (n) => `Cars at ${n}% or more`, nerf_all: "All cars", nerf_sample: (n) => `Only ${n} ${n === 1 ? "update" : "updates"} so far, so read it as a risk, not a forecast.`,
+    nerf_now: (n, v) => `Cars at ${n}% or more since BoP ${v}`, nerf_early: (g, v) => `Too few ${g} races since BoP ${v} to say anything yet.`, nerf_none: (g, n) => `No ${g} car has ${n}% or more of the laps.`,
+    nerf_note: "A case is one car before one update, measured on the Daily Races since the update before it, in classes with more than one race. If the update left the class alone, the car counts as not slower. The list of current cars also counts this week's races, still running.",
     // world series
     nav_rankings: "Rankings", nav_tracks: "Tracks", nav_about: "About", nav_help: "Help", nav_bop: "BoP", nav_search: "Search", settings: "Settings", close: "Close", skip: "Skip to content", theme_toggle: "Switch light/dark theme",
     loading: "Loading…", load_error: "We couldn't load the data. Check your connection and try again.", retry: "Try again", bop_explain: "BoP (Balance of Performance) is the power and weight adjustment Polyphony makes to keep race cars even.",
@@ -165,13 +174,22 @@ export const I18N = {
     released: (d) => `Saiu a ${d}.`,
     src_live: (p) => `${p}% do top 100`,
     updates_title: "Todas as atualizações de BoP",
-    updates_sub: "Quantos carros ficaram mais lentos ou mais rápidos em cada versão do jogo.",
+    updates_sub: "Quantos carros ficaram mais lentos ou mais rápidos em cada versão do jogo, e os carros novos que trouxe.",
     nav_drag: "Arranque", drag_title: "Corrida de arranque", drag_lead: "1000 m desde parado, em tempo real. Põe carros diferentes a correr, ou um carro contra a sua BoP antiga.", drag_class: "Classe", drag_version: (n) => `Versão de BoP do ${n}`, drag_now: "atual", drag_remove: (n) => `Retirar ${n}`, drag_add: "Juntar um carro…", drag_no_more: (n) => `Não há outra versão de BoP do ${n} para correr.`, drag_go: "Partida", drag_skip: "Saltar para o resultado", drag_again: "Repetir", drag_copy: "Copiar link", drag_copied: "Link copiado.", drag_win: (a, s, m, b) => `${a} ganha por ${s} s, ${m} m à frente do ${b}.`, drag_tie: (a, b) => `Empate: ${a} e ${b}.`, drag_car: "Corrida de arranque", drag_note: "Os tempos de 0–400 m e 0–1000 m vêm das fichas do GT ENG!NE, com a BoP das pistas médias. As posições entre esses pontos são calculadas. Ganhar aqui não é ganhar uma corrida: faltam as curvas, os pneus e o cone de ar.",
     // mais páginas
     more_title: "Mais para explorar", nav_meta: "Meta", meta_title: "História do meta", meta_card: "Que carros fazem os melhores tempos, mês a mês.", series_title: "World Series por marca", series_card: "Como o melhor carro de cada marca se dá em cada pista da Manufacturers Cup.", compare_title: "Comparar carros", compare_card: "Dois a quatro carros lado a lado, em qualquer versão da BoP.", drag_card: "1000 m desde parado, em tempo real.",
     // guia semanal
     // página BoP
+    new_in: (g, n) => `${n === 1 ? "Novo" : "Novos"} em ${g}`, new_cars: "Carros novos", nerf_link: "Risco de nerf agora",
     // página do meta
+    meta_lead: (n, g, d) => `${n === 1 ? `Um só carro liderou ${g} em todos os meses` : `${n} carros diferentes lideraram ${g}`} desde ${d}. Lidera o mês o carro com mais voltas no top 100 das Daily Races.`,
+    meta_races: (n, partial) => `${n} ${n === 1 ? "corrida" : "corridas"}${partial ? " até agora" : ""}`, meta_months: (g) => `${g} mês a mês`, meta_all: (n) => `Ver os ${n} meses`,
+    meta_note: "Medido nas 100 melhores voltas de cada Daily Race já terminada. A parte vazia da barra são todos os outros carros. A etiqueta BoP marca um mês em que uma atualização mexeu nesta classe.",
+    nerf_title: "Risco de nerf", nerf_what: "Um nerf é uma atualização da BoP que deixa um carro mais lento.",
+    nerf_found: (x, p) => `Os carros que fizeram ${x.threshold}% ou mais das voltas do top 100 ficaram mais lentos na BoP seguinte em ${x.slower} de ${x.cases} casos (${p.top}%). Entre todos os carros foram ${p.all}%.`,
+    nerf_top: (n) => `Carros com ${n}% ou mais`, nerf_all: "Todos os carros", nerf_sample: (n) => `${n === 1 ? "Foi só 1 atualização" : `Foram só ${n} atualizações`} até agora, por isso lê isto como um risco, não como uma previsão.`,
+    nerf_now: (n, v) => `Carros com ${n}% ou mais desde a BoP ${v}`, nerf_early: (g, v) => `Ainda há poucas corridas ${g} desde a BoP ${v} para dizer alguma coisa.`, nerf_none: (g, n) => `Nenhum carro ${g} tem ${n}% ou mais das voltas.`,
+    nerf_note: "Um caso é um carro antes de uma atualização, medido nas Daily Races desde a atualização anterior, em classes com mais de uma corrida. Se a atualização não mexeu na classe, o carro conta como se não tivesse ficado mais lento. A lista de carros atuais conta também as corridas desta semana, ainda a decorrer.",
     // world series
     nav_rankings: "Rankings", nav_tracks: "Pistas", nav_about: "Sobre", nav_help: "Ajuda", nav_bop: "BoP", nav_search: "Pesquisa", settings: "Definições", close: "Fechar", skip: "Saltar para o conteúdo", theme_toggle: "Mudar tema claro/escuro",
     loading: "A carregar…", load_error: "Não foi possível carregar os dados. Verifica a ligação e tenta outra vez.", retry: "Tentar outra vez", bop_explain: "O BoP (Balance of Performance) é o ajuste de potência e peso que a Polyphony faz para equilibrar os carros de corrida.",

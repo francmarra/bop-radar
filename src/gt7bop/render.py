@@ -7,11 +7,14 @@ import hashlib
 import json
 import re
 import shutil
+from calendar import month_name
 from datetime import UTC, date, datetime, time
 from email.utils import format_datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
+
+from gt7bop.build import version_key
 
 SITE_URL = "https://francmarra.github.io/bop-radar/"
 NAME = "GT7 BoP Radar"
@@ -33,6 +36,26 @@ def _delta(d: dict) -> str:
 def _counts_sentence(counts: dict) -> str:
     parts = [f"{counts[k]} {w}" for k, w in (("buff", "faster"), ("nerf", "slower"), ("mixed", "mixed")) if counts.get(k)]
     return ", ".join(parts) or "no changes"
+
+
+def _new_cars(groups: dict, labels: dict) -> str:
+    return "; ".join(f"new in {e(labels.get(g, g))}: " + ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' for c in cars)
+                     for g, cars in groups.items())
+
+
+def _update_items(index: dict, labels: dict) -> str:
+    """Every version that changed the BoP or brought new cars; only the first kind has a page of its own."""
+    new = {n["version"]: n for n in index.get("new_cars", [])}
+    done = {u["version"]: u for u in index["updates"]}
+    items = ""
+    for v in sorted(new.keys() | done.keys(), key=version_key, reverse=True):
+        u, name = done.get(v), f"Version {e(v)}"
+        bits = [e(f"{labels.get(g, g)} {_counts_sentence(c)}") for g, c in u["counts"].items()] if u else []
+        if v in new:
+            bits.append(_new_cars(new[v]["groups"], labels))
+        link = f'<a href="update/{e(v)}/">{name}</a>' if u else name
+        items += f"<li>{link} ({e((u or new[v])['date'])}): {'; '.join(bits)}</li>"
+    return items
 
 
 def _jsonld(obj: dict) -> str:
@@ -119,15 +142,19 @@ def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | N
 
     pages.append({"path": "updates/", "title": f"Every GT7 BoP update — {NAME}",
                   "description": "Every Gran Turismo 7 Balance of Performance update since 1.15 for Gr.1–Gr.4 cars, explained.",
-                  "body": '<h1>BoP updates</h1><p><a href="updates.xml">Subscribe (RSS)</a></p><ul>' + "".join(
-                      f'<li><a href="update/{e(u["version"])}/">Version {e(u["version"])}</a> ({e(u["date"])}): '
-                      + e("; ".join(f"{labels.get(g, g)} {_counts_sentence(c)}" for g, c in u["counts"].items())) + "</li>"
-                      for u in index["updates"]) + "</ul>", "jsonld": [], "lastmod": latest["date"] if latest else gen,
+                  "body": '<h1>BoP updates</h1><p><a href="updates.xml">Subscribe (RSS)</a>'
+                          + (' · <a href="meta/#nerf">Nerf risk now</a>' if (data / "meta.json").exists() else "")
+                          + f"</p><ul>{_update_items(index, labels)}</ul>",
+                  "jsonld": [], "lastmod": latest["date"] if latest else gen,
                   "image": image("default")})
 
+    new_cars = {n["version"]: n["groups"] for n in index.get("new_cars", [])}
     for u in index["updates"]:
         detail = _load(data / "updates" / f"{u['version']}.json") or {"groups": {}}
         body = f'<h1>BoP update {e(u["version"])}</h1><p>Released {e(u["date"])}.</p>'
+        if u["version"] in new_cars:
+            body += "<h2>New cars</h2><ul>" + "".join(f'<li><a href="car/{e(c["id"])}/">{e(c["name"])}</a> ({e(labels.get(g, g))})</li>'
+                                                      for g, cars in new_cars[u["version"]].items() for c in cars) + "</ul>"
         for g, cars in detail["groups"].items():
             body += f"<h2>{e(labels.get(g, g))}</h2><ul>" + "".join(
                 f'<li><a href="car/{e(c["id"])}/">{e(c["name"])}</a>: {e(VERDICT.get(c["verdict"], c["verdict"]))}'
@@ -218,9 +245,44 @@ def coming_weeks(weeks: list[dict], labels: dict) -> str:
     return out
 
 
+def _month(day: str) -> str:
+    return f"{month_name[int(day[5:7])]} {day[:4]}"
+
+
+def _meta_cars(cars: list[dict]) -> str:
+    return ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a> {e(c["share"])}%' for c in cars)
+
+
 def meta_page(meta: dict | None, labels: dict, gen: str, image) -> dict | None:
     """meta/: the monthly leaders per class; None while meta.json is missing."""
-    return None
+    if not meta or not meta.get("groups"):
+        return None
+    led = [f"{g['leaders']} different cars have led {labels.get(gid, gid)}" if g["leaders"] != 1 else f"one car has led {labels.get(gid, gid)}"
+           for gid, g in meta["groups"].items()]
+    since = _month(min(g["since"] for g in meta["groups"].values()))
+    body = (f"<h1>Meta history</h1><p>Since {e(since)}, {e(' and '.join(led))}. The leader of a month is the car with the most laps in the "
+            "top 100 of its Daily Races.</p>")
+    for gid, g in meta["groups"].items():
+        rows = "".join(f"<tr><td>{e(_month(m['month']))}{' so far' if m.get('partial') else ''}</td><td>{e(m['races'])}</td>"
+                       f"<td>{_meta_cars(m['cars'])}</td><td>{e(', '.join(m.get('bop') or []))}</td></tr>" for m in g["months"])
+        body += (f"<h2>{e(labels.get(gid, gid))} month by month</h2><table><thead><tr><th>Month</th><th>Races</th>"
+                 f"<th>Share of the laps in the top 100</th><th>BoP updates</th></tr></thead><tbody>{rows}</tbody></table>")
+    nerf = meta.get("nerf") or {}
+    if nerf.get("cases") and nerf.get("all_cases"):
+        n = nerf["updates"]
+        body += (f"<h2 id=\"nerf\">Nerf risk</h2><p>A nerf is a BoP update that makes a car slower. Cars that set {e(nerf['threshold'])}% or more of the "
+                 f"laps in the top 100 were made slower by the next BoP in {e(nerf['slower'])} of {e(nerf['cases'])} cases "
+                 f"({round(100 * nerf['slower'] / nerf['cases'])}%). For all cars it was {round(100 * nerf['all_slower'] / nerf['all_cases'])}%. "
+                 f"Only {e(n)} update{'s' if n != 1 else ''} so far, so read it as a risk, not a forecast.</p>")
+        watch = nerf.get("watch") or {}
+        now = "".join(f"<li>{e(labels.get(gid, gid))}: {_meta_cars(g['cars'])}</li>" for gid, g in watch.get("groups", {}).items() if g["cars"])
+        if now:
+            body += f"<h3>Cars at {e(nerf['threshold'])}% or more since BoP {e(watch['since'])}</h3><ul>{now}</ul>"
+    classes = " and ".join(labels.get(g, g) for g in meta["groups"])
+    return {"path": "meta/", "title": f"GT7 meta history: the top {classes} cars month by month — {NAME}",
+            "description": (f"{' and '.join(led)[0].upper()}{' and '.join(led)[1:]} in the Gran Turismo 7 Daily Races since {since}. "
+                            "See who set the fastest laps each month and which cars risk a nerf."),
+            "body": body, "jsonld": [], "lastmod": meta.get("generated", gen), "image": image("default")}
 
 
 def series_page(series: dict | None, gen: str, image) -> dict | None:

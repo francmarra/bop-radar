@@ -59,7 +59,7 @@ export async function weekPage() {
       <div class="page-head"><div><h1>${t("week_title")}</h1><p class="lead">${t("generated")}: ${fmtDate(data.generated)}</p></div>
       <div class="seg" id="wk" role="group" aria-label="${t("week_title")}">${tabs.map((w) => html`<button type="button" class="${w.id === shown ? "on" : ""}" aria-pressed="${w.id === shown}" data-w="${w.id}">${w.of ? html`<span class="wk-of">${w.of}&nbsp;</span>` : ""}${w.text}</button>`)}</div></div>
       ${isStale(data.generated) ? html`<p class="panel stale" role="note">${t("stale_note", fmtDate(data.generated))}</p>` : ""}
-${notes ? html`<p class="note gap-note">${notes}</p>` : ""}
+      ${notes ? html`<p class="note gap-note">${notes}</p>` : ""}
       <div class="races">${races.length ? races.map(card) : html`<p class="panel">${t("next_empty")}</p>`}</div>
       <p class="mt"><a class="link-more" href="${BASE}series/">${t("ws_week")}</a></p>`;
     app.querySelector("#wk").onclick = (e) => { const b = e.target.closest("[data-w]"); if (b && b.dataset.w !== shown) { shown = b.dataset.w; render(); app.querySelector(`#wk [data-w="${shown}"]`).focus(); } };

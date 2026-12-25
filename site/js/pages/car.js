@@ -28,6 +28,8 @@ export const setChange = (prev, e, s) => {
   return p || w ? deltaText({ power_ps: p || undefined, weight_kg: w || undefined }) : html`<span class="muted">${t("same")}</span>`;
 };
 
+export const compareHref = (id) => `${BASE}compare/?ids=${encodeURIComponent(id)}`; // the comparator then suggests rivals
+
 export async function carPage(id) {
   const car = await load(`cars/${id}.json`);
   const hist = car.history, latest = hist.length - 1;
@@ -47,6 +49,7 @@ export async function carPage(id) {
   app.innerHTML = html`
     <div class="car-head"><div><p class="muted">${[groupLabel(car.group), car.maker, car.drivetrain].join(", ")}</p><h1>${car.name}</h1><p id="summary" class="lead"></p>
       <div class="btns"><a class="btn" href="${BASE}drag/${carsQuery(versions(hist).slice(0, 2).map((h, i) => (i ? { id, v: h.v } : { id })))}">${t("drag_car")}</a>
+        <a class="btn ghost" href="${compareHref(id)}">${t("compare_car")}</a>
         <a class="btn ghost" href="${BASE}ranking/" id="back">${t("ranking_h1", groupLabel(car.group))}</a></div></div>
       ${carImg(id, "l", "", true)}</div>
     <div class="ctx" id="ctx"><p class="muted small" id="ctx-title" aria-live="polite"></p><button type="button" class="btn ghost" id="ctx-now" hidden>${t("ctx_now")}</button></div>

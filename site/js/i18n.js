@@ -307,8 +307,10 @@ export const I18N = {
 };
 export let lang = "en";
 try { lang = localStorage.getItem("lang") || (navigator.language.startsWith("pt") ? "pt" : "en"); } catch { /* storage blocked */ }
-export function setLang(l) {
+// save: only when the visitor chose it; opening a shared /pt/ link must not change their preference
+export function setLang(l, save = true) {
   lang = l;
+  if (!save) return;
   try { localStorage.setItem("lang", l); } catch { /* ignore */ }
 }
 export const t = (k, ...a) => { const v = I18N[lang][k] ?? I18N.en[k] ?? k; return typeof v === "function" ? v(...a) : v; };

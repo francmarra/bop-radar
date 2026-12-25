@@ -242,3 +242,65 @@ def test_bop_rss_feed(tmp_path):
     home = (out / "index.html").read_text(encoding="utf-8")
     assert '<link rel="alternate" type="application/rss+xml" title="GT7 BoP updates" href="updates.xml">' in home
     assert 'href="../updates.xml"' in (out / "updates" / "index.html").read_text(encoding="utf-8")
+
+
+APP = ('<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <title>Compare cars</title>\n'
+       '    <script type="module" crossorigin src="{base}assets/index-abc.js"></script>\n'
+       '    <link rel="stylesheet" crossorigin href="{base}assets/index-abc.css">\n  </head>\n  <body>\n    <div id="root"></div>\n  </body>\n</html>\n')
+
+
+def _app(tmp: Path, base: str = "./") -> Path:
+    app = tmp / "app"
+    (app / "assets").mkdir(parents=True)
+    (app / "index.html").write_text(APP.format(base=base), encoding="utf-8")
+    (app / "assets" / "index-abc.js").write_text("app()", encoding="utf-8")
+    return app
+
+
+def test_compare_is_published_as_a_page(tmp_path):
+    out = tmp_path / "dist"
+    app = _app(tmp_path)
+    pages = render(_site(tmp_path), out, URL, og=False, goatcounter="bop-radar", compare=app)
+    assert pages.count("compare/") == 1
+    assert (out / "compare" / "assets" / "index-abc.js").read_text(encoding="utf-8") == "app()"
+    page = (out / "compare" / "index.html").read_text(encoding="utf-8")
+    assert "<title>Compare GT7 cars side by side — GT7 BoP Radar</title>" in page and page.count("<title>") == 1
+    assert page.count('<meta name="description"') == 1 and f'<link rel="canonical" href="{URL}compare/">' in page
+    assert f'<meta property="og:url" content="{URL}compare/">' in page and f'content="{URL}og/default.png"' in page
+    assert page.count('data-goatcounter="https://bop-radar.goatcounter.com/count"') == 1
+    assert 'src="./assets/index-abc.js"' in page and 'href="./assets/index-abc.css"' in page  # still relative: works under any root
+    assert '<div id="root"><div class="pre"><h1>Compare' in page and 'href="../ranking/"' in page  # readable without JS
+    sm = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert f"<loc>{URL}compare/</loc><lastmod>2026-10-16</lastmod>" in sm and sm.count("<url>") == len(pages)
+    assert "Compare cars" in (app / "index.html").read_text(encoding="utf-8")  # the build itself is left alone
+
+
+def test_no_compare_page_unless_asked(tmp_path):
+    out = tmp_path / "dist"
+    pages = render(_site(tmp_path), out, URL, og=False)
+    assert "compare/" not in pages and not (out / "compare").exists()
+    assert "compare/" not in (out / "sitemap.xml").read_text(encoding="utf-8")
+
+
+def test_compare_without_a_site_build_fails_before_touching_dist(tmp_path):
+    site, out = _site(tmp_path), tmp_path / "dist"
+    render(site, out, URL, og=False)
+    (tmp_path / "empty").mkdir()
+    for folder in ("missing", "empty"):
+        with pytest.raises(FileNotFoundError, match=r"index\.html not found; run `npm ci && npm run build:site`"):
+            render(site, out, URL, og=False, compare=tmp_path / folder)
+    with pytest.raises(ValueError, match="not the site build"):  # `npm run build` writes to the same folder, for the API
+        render(site, out, URL, og=False, compare=_app(tmp_path, base="/"))
+    assert (out / "index.html").exists()
+
+
+def test_render_compare_option(monkeypatch):
+    from gt7bop import cli
+    from gt7bop import render as render_module
+
+    seen = {}
+    monkeypatch.setattr(render_module, "render", lambda *a, **kw: seen.update(kw) or [])
+    cli.main(["render", "--no-og"])
+    assert "compare" not in seen
+    cli.main(["render", "--no-og", "--compare", "web/dist"])
+    assert seen["compare"] == cli.ROOT / "web" / "dist"

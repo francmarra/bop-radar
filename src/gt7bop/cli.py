@@ -33,6 +33,7 @@ def main(argv: list[str] | None = None) -> None:
     rp.add_argument("--no-og", action="store_true", help="skip share images")
     rp.add_argument("--images", action="store_true", help="download/convert official car pictures (needs the render extra)")
     rp.add_argument("--goatcounter", help="GoatCounter site code: adds cookie-free visit counting (deploy builds only)")
+    rp.add_argument("--compare", metavar="DIR", help="site build of the comparator (web/dist), published as compare/")
     sub.add_parser("week", help="this/next week's Daily Races joined with track ratings -> site/data/week.json")
     sub.add_parser("insights", help="meta history and World Series by brand -> site/data/meta.json, series.json (offline)")
     sub.add_parser("images", help="map cars to GT7 ids -> data/car_images.toml")
@@ -46,6 +47,8 @@ def main(argv: list[str] | None = None) -> None:
         if args.images:
             extra = {"car_images": carimages.read_mapping(ROOT / "data" / "car_images.toml"),
                      "image_cache": ROOT / "cache" / "car-images"}
+        if args.compare:
+            extra["compare"] = ROOT / args.compare
         pages = render.render(ROOT / "site", ROOT / args.out, args.site_url, og=not args.no_og, goatcounter=args.goatcounter, **extra)
         print(f"render: {len(pages)} pages -> {args.out}/")
         return

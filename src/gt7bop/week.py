@@ -129,6 +129,12 @@ def history_picks(combo: dict | None, group: str | None, race: dict, infos: dict
                   else {"source": "estimate", "laps": None}, race) for c in rated["cars"]]
 
 
+def class_ranking_picks(group: str, race: dict, infos: dict) -> list[dict]:
+    """For a track we have never seen this class on: its ranking on that type of track, always marked as an estimate."""
+    ranked = [(c["sets"][race["track_set"]]["rank"], cid, c) for (g, cid), c in infos.items() if g == group and c.get("sets")]
+    return [_pick(c, cid, None, {"source": "estimate", "laps": None}, race) for _, cid, c in sorted(ranked, key=lambda x: x[0])]
+
+
 def alternatives(cars: list[dict], rare: list[dict], history: list[dict]) -> list[dict]:
     """What else to drive when the race shows fewer than TOP_N cars: first the rare cars on this week's board, then the
     track's history, where the best car of each drivetrain not shown yet goes before the next best."""
@@ -197,7 +203,7 @@ def build_week(schedule: list[dict], tracks: list[dict], index: dict, generated:
             race["cars"] = history[:TOP_N]
         if lap_ms:
             race["lap_ms"] = lap_ms
-        if others := alternatives(race["cars"], rare, history):
+        if others := alternatives(race["cars"], rare, history or class_ranking_picks(group, race, infos)) if race["cars"] else []:
             race["alternatives"] = others
     return {"generated": generated, "weeks": [{"label": "this", "races": weeks["this"]}, *split_weeks(weeks["next"])]}
 

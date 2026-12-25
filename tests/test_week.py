@@ -347,8 +347,21 @@ def test_no_alternatives_for_a_full_list_or_without_any():
     full = build_week([_race()], [_track(gr3=_hist(*((c, None) for c in "abcdef")))], index, "d")["weeks"][0]["races"][0]
     assert len(full["cars"]) == 5 and "alternatives" not in full
     live = {"B": (_rows([(1, 100, 100000)]), {"#CAR1": "M a"})}
+    index = _index(gr3={"a": "FR"})
     alone = build_week([_race(track="Nowhere Ring")], [], index, "d", live)["weeks"][0]["races"][0]
-    assert [c["id"] for c in alone["cars"]] == ["a"] and "alternatives" not in alone  # unknown track: nothing to add
+    assert [c["id"] for c in alone["cars"]] == ["a"] and "alternatives" not in alone  # no other car in the class
+    empty = build_week([_race(track="Nowhere Ring")], [], index, "d")["weeks"][0]["races"][0]
+    assert empty["cars"] == [] and "alternatives" not in empty
+
+
+def test_a_track_without_history_takes_alternatives_from_the_class_ranking():
+    index = _index(gr3={"a": "FR", "b": "FR", "c": "MR"})
+    for rank, c in enumerate(index["groups"][0]["cars"], 1):
+        c["sets"] = {s: {"rank": 4 - rank if s == "m" else rank} for s in "hml"}  # c, b, a on medium tracks
+    live = {"B": (_rows([(1, 100, 100000)]), {"#CAR1": "M a"})}
+    race = build_week([_race(track="Nowhere Ring")], [], index, "d", live)["weeks"][0]["races"][0]
+    assert [(c["id"], c["source"]) for c in race["alternatives"]] == [("c", "estimate"), ("b", "estimate")]
+    assert all("gap_s" not in c and c["tier"] is None for c in race["alternatives"])
 
 
 def test_gap_in_seconds_uses_the_pace_it_was_measured_against():

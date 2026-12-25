@@ -177,7 +177,37 @@
        }
       }
      ],
-     "balance": 2.4
+     "balance": 2.4,
+     "alternatives": [
+      {
+       "id": "911-gt3-r-992-22",
+       "name": "911 GT3 R (992) '22",
+       "tier": null,
+       "source": "estimate",
+       "laps": null,
+       "drivetrain": "RR",
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "296-gt3-23",
+       "name": "296 GT3 '23",
+       "tier": null,
+       "source": "estimate",
+       "laps": null,
+       "drivetrain": "MR",
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      }
+     ]
     }
    ]
   },

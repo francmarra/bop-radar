@@ -1,5 +1,5 @@
-import { t } from "../i18n.js";
-import { BASE } from "../router.js";
+import { t, lang } from "../i18n.js";
+import { BASE, compareLink } from "../router.js";
 import { html, sourceText } from "../format.js";
 import { store, state } from "../data.js";
 import { app, fmtDate, lastDelta } from "../ui.js";
@@ -39,7 +39,7 @@ export async function homePage() {
       <div class="sec-head"><h2 id="lead-h">${t("leaders_title")}</h2><a class="link-more" href="${BASE}ranking/">${t("see_ranking")}</a></div>
       <ul class="leaders">${leaders.map(([x, c]) => html`<li><a href="${carHref(c.id)}">${carImg(c.id, "l")}<span class="muted">${x.label}</span><b>${c.name}</b><span class="muted small">${sourceText(c.sets[state.set], t)}</span></a></li>`)}</ul></section>
     <section class="sec" aria-labelledby="more-h"><div class="sec-head"><h2 id="more-h">${t("more_title")}</h2></div>
-      <ul class="more">${[["meta/", "meta_title", "meta_card"], ["series/", "series_title", "series_card"], ["compare/", "compare_title", "compare_card"], ["drag/", "drag_title", "drag_card"]].map(([path, title, text]) => html`<li><a href="${BASE}${path}"><b>${t(title)}</b><span class="muted small">${t(text)}</span></a></li>`)}</ul></section>`;
+      <ul class="more">${[["meta/", "meta_title", "meta_card"], ["series/", "series_title", "series_card"], [null, "compare_title", "compare_card"], ["drag/", "drag_title", "drag_card"]].map(([path, title, text]) => html`<li><a href="${path ? BASE + path : compareLink(lang)}"><b>${t(title)}</b><span class="muted small">${t(text)}</span></a></li>`)}</ul></section>`;
 
   const seg = app.querySelector("#map-groups");
   seg.onclick = (e) => { const b = e.target.closest("[data-g]"); if (b) { state.group = b.dataset.g; renderMap(ix, u); } };

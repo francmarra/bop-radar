@@ -1,5 +1,5 @@
 /* Car picture helper: <img> when we have the file, neutral silhouette otherwise. */
-import { BASE } from "./router.js";
+import { ROOT } from "./router.js";
 import { store } from "./data.js";
 import { html, raw } from "./format.js";
 
@@ -10,5 +10,5 @@ export function carImg(id, size, alt = "", eager = false) {
   if (!dim) return html`<span class="car-img car-img-${size} car-sil" aria-hidden="true">${SILHOUETTE}</span>`;
   let [w, h] = dim;
   if (size === "s") { h = Math.round((h * 160) / w); w = 160; }
-  return html`<img class="car-img car-img-${size}" src="${BASE}img/cars/${encodeURIComponent(id)}-${size}.webp" width="${w}" height="${h}" ${eager ? raw('loading="eager" fetchpriority="high"') : raw('loading="lazy"')} decoding="async" alt="${alt}">`;
+  return html`<img class="car-img car-img-${size}" src="${ROOT}img/cars/${encodeURIComponent(id)}-${size}.webp" width="${w}" height="${h}" ${eager ? raw('loading="eager" fetchpriority="high"') : raw('loading="lazy"')} decoding="async" alt="${alt}">`;
 }

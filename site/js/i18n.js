@@ -43,6 +43,17 @@ export const I18N = {
     // BoP page
     // meta page
     // world series
+    ws_lead: "At the start of the Manufacturers Cup you sign with one brand. Pick a brand to see where it is strong and where it is weak.",
+    ws_basis: (y) => `This uses the ${y} tracks and today's BoP: the positions are our ratings, not that season's results.`, ws_next: (y, d) => `The ${y} calendar wasn't out on ${d}, so its tracks may be different.`,
+    ws_brand: "Brand", ws_all: "All brands", ws_avg: "Average", ws_best_of: (b, n) => (b < n ? `best ${b} of ${n} tracks` : `all ${n} tracks`), ws_strong: "Strongest", ws_weak: "Weakest", ws_p: (n) => `P${n}`,
+    ws_real_n: (m, n) => (m ? `real pace on ${m} of ${n} tracks` : "estimates only"), ws_est: "estimate", ws_real: "real pace", ws_real_old: "real pace, older BoP",
+    ws_round: (n, d) => `Round ${n}, ${d}`, ws_out: "left out of the average", ws_races: (n) => (n ? `${n} ${n === 1 ? "race" : "races"}` : "no races"),
+    ws_how: (b, n) => `The average is the brand's mean position on its best ${b} tracks${b < n ? `, because only the best ${b} of the ${n} rounds count` : ""}.`, ws_brackets: "The track left out is in brackets.", ws_tap: "Tap a brand to see its tracks.",
+    ws_note_est: (e, n) => `* is our estimate, used when the brand's car has no Daily Race laps on that track: ${e} of the ${n} positions.`,
+    ws_note_real: (r, old) => `The other ${r} use real Daily Race laps${old ? `, but ${old} of those have no laps since the car's last BoP change` : ""}.`,
+    ws_note_car: "Each position uses the brand's best Gr.3 car on that track, so the car can change from track to track. Before you sign, check in the game which cars the event allows.",
+    ws_left_out: (m, cars, y) => `${m} (${cars}) isn't on the ${y} brand list, so it isn't in the table.`,
+    ws_source: "Source", ws_src_calendar: (y) => `${y} calendar on gran-turismo.com`, ws_src_makers: (y) => `${y} brand list`, ws_week: "World Series: which brand for which track",
     nav_rankings: "Rankings", nav_tracks: "Tracks", nav_about: "About", nav_help: "Help", nav_bop: "BoP", nav_search: "Search", settings: "Settings", close: "Close", skip: "Skip to content", theme_toggle: "Switch light/dark theme",
     loading: "Loading…", load_error: "We couldn't load the data. Check your connection and try again.", retry: "Try again", bop_explain: "BoP (Balance of Performance) is the power and weight adjustment Polyphony makes to keep race cars even.",
     no_change: "no change", search_car: "Search car or maker…", search_track: "Search track…",
@@ -173,6 +184,17 @@ export const I18N = {
     // página BoP
     // página do meta
     // world series
+    ws_lead: "No início da Manufacturers Cup assinas por uma marca. Escolhe uma para veres em que pistas é forte e em que pistas é fraca.",
+    ws_basis: (y) => `Usa as pistas de ${y} e a BoP de hoje: as posições são a nossa avaliação, não os resultados dessa época.`, ws_next: (y, d) => `O calendário de ${y} ainda não tinha saído a ${d}, por isso as pistas podem ser outras.`,
+    ws_brand: "Marca", ws_all: "Todas as marcas", ws_avg: "Média", ws_best_of: (b, n) => (b < n ? `${b} melhores de ${n} pistas` : `as ${n} pistas`), ws_strong: "Mais forte", ws_weak: "Mais fraca", ws_p: (n) => `${n}.º`,
+    ws_real_n: (m, n) => (m ? `ritmo real em ${m} de ${n} pistas` : "só estimativas"), ws_est: "estimativa", ws_real: "ritmo real", ws_real_old: "ritmo real, BoP antiga",
+    ws_round: (n, d) => `Ronda ${n}, ${d}`, ws_out: "fora da média", ws_races: (n) => (n ? `${n} ${n === 1 ? "corrida" : "corridas"}` : "sem corridas"),
+    ws_how: (b, n) => `A média é a posição média da marca nas suas ${b} melhores pistas${b < n ? `, porque só contam as ${b} melhores das ${n} rondas` : ""}.`, ws_brackets: "A pista que fica de fora está entre parênteses.", ws_tap: "Toca numa marca para veres as pistas dela.",
+    ws_note_est: (e, n) => `* é a nossa estimativa, usada quando o carro da marca não tem voltas em Daily Races nessa pista: ${e} das ${n} posições.`,
+    ws_note_real: (r, old) => `As outras ${r} usam voltas reais das Daily Races${old ? `, mas ${old} delas não têm voltas desde a última mudança de BoP do carro` : ""}.`,
+    ws_note_car: "Cada posição usa o melhor carro Gr.3 da marca nessa pista, por isso o carro pode mudar de pista para pista. Antes de assinares, vê no jogo que carros o evento permite.",
+    ws_left_out: (m, cars, y) => `A ${m} (${cars}) não está na lista de marcas de ${y}, por isso não entra na tabela.`,
+    ws_source: "Fonte", ws_src_calendar: (y) => `calendário de ${y} em gran-turismo.com`, ws_src_makers: (y) => `lista de marcas de ${y}`, ws_week: "World Series: que marca para que pista",
     nav_rankings: "Rankings", nav_tracks: "Pistas", nav_about: "Sobre", nav_help: "Ajuda", nav_bop: "BoP", nav_search: "Pesquisa", settings: "Definições", close: "Fechar", skip: "Saltar para o conteúdo", theme_toggle: "Mudar tema claro/escuro",
     loading: "A carregar…", load_error: "Não foi possível carregar os dados. Verifica a ligação e tenta outra vez.", retry: "Tentar outra vez", bop_explain: "O BoP (Balance of Performance) é o ajuste de potência e peso que a Polyphony faz para equilibrar os carros de corrida.",
     no_change: "sem alterações", search_car: "Procurar carro ou marca…", search_track: "Procurar pista…",

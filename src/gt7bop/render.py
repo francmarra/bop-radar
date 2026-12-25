@@ -210,7 +210,36 @@ def meta_page(meta: dict | None, labels: dict, gen: str, image) -> dict | None:
 
 def series_page(series: dict | None, gen: str, image) -> dict | None:
     """series/: the brand table for the Manufacturers Cup tracks; None while series.json is missing."""
-    return None
+    if not series or not series.get("makers"):
+        return None
+    rounds, makers, season = series["rounds"], series["makers"], series["season"]
+    lead = (f"Every brand's best Gr.3 car on the {len(rounds)} tracks of the {season} Manufacturers Cup, with today's BoP. "
+            "The positions are our ratings, not that season's results.")
+    if series.get("checked"):
+        lead += f" The {season + 1} calendar was not out on {series['checked']}, so its tracks may be different."
+
+    def calendar_item(i: int, r: dict) -> str:
+        name = e(r["track"])
+        if r["races"]:  # the other track pages are not pre-rendered (track_pages)
+            name = f'<a href="track/{e(r["track_id"])}/gr3/">{name}</a>'
+        best = next(m for m in makers if m["rounds"][i]["pos"] == 1)
+        car = best["rounds"][i]
+        return (f'<li>{e(r["date"])}, {name}. Best rated there today: {e(best["maker"])}, with the <a href="car/{e(car["id"])}/">{e(car["name"])}</a>'
+                f'{"" if car["real"] else " (estimate)"}.</li>')
+
+    rows = "".join(f'<tr><td>{m["pos"]}</td><td>{e(m["maker"])}</td><td>{m["avg"]:.1f}</td>'
+                   + "".join(f'<td>{r["pos"]}{"" if r["real"] else "*"}</td>' for r in m["rounds"]) + "</tr>" for m in makers)
+    left = "".join(f'<p>{e(x["maker"])} ({e(", ".join(c["name"] for c in x["cars"]))}) is not on the {season} brand list, so it is not in '
+                   "the table.</p>" for x in series.get("left_out", []))
+    return {"path": "series/", "title": f"GT7 Manufacturers Cup: which brand to sign with — {NAME}",
+            "description": (f"Which brand is strong on which track? All {len(makers)} brands on the {season} Gran Turismo 7 Manufacturers "
+                            f"Cup tracks, under the current BoP. Best on average: {', '.join(m['maker'] for m in makers[:3])}."),
+            "body": (f"<h1>World Series by brand</h1><p>{e(lead)}</p><h2>All brands</h2><table><thead><tr><th>Position</th><th>Brand</th>"
+                     f"<th>Average of the best {series['best_of']}</th>" + "".join(f"<th>{e(r.get('short') or r['track'])}</th>" for r in rounds)
+                     + f"</tr></thead><tbody>{rows}</tbody></table><p>Each number is the brand's place on that track. * = estimate: its car has "
+                     f"no Daily Race laps there. Some of the other laps are from an older BoP.</p>{left}<h2>{season} calendar</h2><ol>"
+                     + "".join(calendar_item(i, r) for i, r in enumerate(rounds)) + "</ol>"),
+            "jsonld": [], "lastmod": gen, "image": image("default")}
 
 
 def track_pages(tracks: list[dict], index: dict, labels: dict, site_url: str, gen: str, image) -> list[dict]:

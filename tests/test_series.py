@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from gt7bop import series
+from gt7bop.render import series_page
 from gt7bop.tracks import track_id
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,3 +125,21 @@ def test_committed_calendar_builds_on_the_committed_data():
     assert [m["pos"] for m in doc["makers"]] == list(range(1, n + 1))
     for i in range(len(dates)):
         assert sorted(m["rounds"][i]["pos"] for m in doc["makers"]) == list(range(1, n + 1))
+
+
+def test_pre_rendered_page(tmp_path):
+    scores = {"alfa-a": [.9] * 6, "beta-a": [.5] * 6, "hrc-a": [.7] * 6}
+    index = _index("Alfa", "Beta", "HRC")
+    index["groups"][0]["cars"][0]["name"] = "Alfa <A>"
+    tracks = _tracks(scores)
+    tracks[0]["groups"]["gr3"]["events"] = [{}]
+    cal = _calendar(tmp_path, ["Alfa", "Beta"], extra="checked = 2026-12-25")
+    page = series_page(series.build(index, tracks, cal), "2026-12-25", lambda n: f"{n}.png")
+    assert page["path"] == "series/" and "2026" in page["description"] and "Alfa, Beta" in page["description"]
+    body = page["body"]
+    assert "<h1>World Series by brand</h1>" in body and "Alfa &lt;A&gt;" in body and "<A>" not in body
+    assert 'href="track/one/gr3/"' in body and "track/two/" not in body  # only tracks with races are pre-rendered
+    assert "2027 calendar" in body and "2026-12-25" in body and "HRC" in body
+    assert "not that season's results" in body.replace("&#x27;", "'")
+    assert body.count("<tr>") == 3
+    assert series_page(None, "2026-12-25", lambda n: n) is None

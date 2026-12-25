@@ -37,6 +37,26 @@ def test_history_carries_forward_and_fills_sets():
     assert a.changed == {"1.69": {"h", "m"}, "1.71": {"m"}}  # per set: the slow-track BoP never moved
 
 
+def test_table_left_over_from_the_version_before():
+    """Gr.4 1.72: the page said "High / Mid / Low-speed are common" but its Mid-speed table was still the 1.71 one."""
+    def table(old, new):
+        return {"Car A": CarRow("A", "FR", m(*old), m(*new))}
+
+    v171, v172 = table((611, 309, 1130), (631, 309, 1130)), table((631, 309, 1130), (623, 302, 1190))
+    same = table((623, 302, 1190), (623, 302, 1190))
+    before = Comparison("1.70", "2026-06-11", "1.71", "2026-08-20", sets={"h": v171, "m": v171, "l": v171})
+    after = Comparison("1.72", "2026-10-15", "1.73", "2026-12-10", sets={"h": same, "m": same, "l": same})
+    update = Comparison("1.71", "2026-08-20", "1.72", "2026-10-15",
+                        sets={"h": v172, "m": table((611, 309, 1130), (631, 309, 1130)), "l": v172}, shared={"m": v172, "l": v172})
+    a = build_group("gr4", [after, update, before]).cars["Car A"]
+    assert a.states["1.72"]["m"]["weight_kg"] == 1190  # the shared table, not the left-over one
+    assert a.changed["1.72"] == {"h", "m", "l"} and "1.73" not in a.changed  # and 1.73 changed nothing
+
+    update.shared = {}  # the page does not say: keep the values the set had
+    a = build_group("gr4", [update, before]).cars["Car A"]
+    assert a.states["1.72"]["m"]["weight_kg"] == 1130 and a.changed["1.72"] == {"h", "l"}
+
+
 def test_verdict_and_summary():
     out = assess_group(build_group("gr3", comps()))
     last = out["Car A"][-1]

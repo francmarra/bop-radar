@@ -78,7 +78,7 @@ export function Footer() {
     <footer>
       <p className="foot-links">
         <a href={pageHref("help/", lang)}>{t.help}</a>
-        <span>BoP: <Out href="https://gt-engine.com/gt7/">GT ENG!NE</Out></span>
+        <span>BoP: <Out href="https://gt-engine.com/gt7/gt7.html">GT ENG!NE</Out></span>
         <span>Leaderboards: <Out href="https://gtsh-rank.com/daily/">gtsh-rank</Out>, <Out href="https://gtstats.live/">gtstats</Out></span>
         <Out href="https://github.com/francmarra/bop-radar">GitHub</Out>
       </p>

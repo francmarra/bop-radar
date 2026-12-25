@@ -36,6 +36,20 @@ def _fill_sets(sets: dict[str, dict], prev: dict | None = None) -> dict[str, dic
     return {s: sets.get(s) or (prev or {}).get(s) or base for s in SETS}
 
 
+def _own_tables(comp: Comparison, before: Comparison | None) -> dict[str, dict]:
+    """The update's tables, minus any that is a copy of the version before: GT ENG!NE's 1.72 page still has the 1.71 Mid-speed
+    table in Gr.4. Such a set takes the table the page says it shares; without one it keeps its previous values."""
+    if before is None:
+        return comp.sets
+    out = {}
+    for s, rows in comp.sets.items():
+        if rows != before.sets.get(s):
+            out[s] = rows
+        elif s in comp.shared and comp.shared[s] != rows:
+            out[s] = comp.shared[s]
+    return out
+
+
 def build_group(group: str, comparisons: list[Comparison]) -> GroupHistory:
     by_new: dict[str, Comparison] = {}
     dates: dict[str, str] = {}
@@ -48,9 +62,12 @@ def build_group(group: str, comparisons: list[Comparison]) -> GroupHistory:
 
     cars: dict[str, Car] = {}
     previous = ""
+    last_comp = None  # the newest update so far that has tables
     for version, _ in versions:
         comp = by_new.get(version)
-        rows_by_set = comp.sets if comp else {}
+        rows_by_set = _own_tables(comp, last_comp) if comp else {}
+        if comp and comp.sets:
+            last_comp = comp
         names = {n for rows in rows_by_set.values() for n in rows}
         for name in names:
             per_set = {s: r for s, rows in rows_by_set.items() if (r := rows.get(name)) and r.new.get("pp")}

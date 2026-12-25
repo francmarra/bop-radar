@@ -135,7 +135,7 @@ a few meta cars hold most laps, so many cars have little evidence. Deeper and ol
 
 ## Data & credits
 
-- BoP values: [GT ENG!NE](https://gt-engine.com/gt7/) car-spec pages and archives (cached locally,
+- BoP values: [GT ENG!NE](https://gt-engine.com/gt7/gt7.html) car-spec pages and archives (cached locally,
   fetched politely, at most daily). Where the source's "Old" values disagree with its previous "New"
   values, the change shows up as *mixed*.
 - Leaderboards: official Daily Race rankings via [gtsh-rank.com](https://gtsh-rank.com/daily/) — only

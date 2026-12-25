@@ -7,7 +7,7 @@ A static website that tracks **Balance of Performance (BoP)** changes in Gran Tu
 ## Data sources
 | Source | What | Licence / terms |
 |---|---|---|
-| [GT ENG!NE](https://gt-engine.com/gt7/) — `gt7/cars/grN/grN-01-specs.html` + `grN-02-archives*.html` | Per-car BoP values per game version (PP, power, torque, weight, balance, acceleration, stability, rotation G), split into High/Mid/Low-speed BoP sets, Old→New per update since 1.35 | No robots.txt. Credited and linked on every page; pages cached locally, fetched at most weekly with a 1.5 s delay |
+| [GT ENG!NE](https://gt-engine.com/gt7/gt7.html) — `gt7/cars/grN/grN-01-specs.html` + `grN-02-archives*.html` | Per-car BoP values per game version (PP, power, torque, weight, balance, acceleration, stability, rotation G), split into High/Mid/Low-speed BoP sets, Old→New per update since 1.35 | No robots.txt. Credited and linked on every page; pages cached locally, fetched at most weekly with a 1.5 s delay |
 | Official GT7 update notes | Context only (H/M/L BoP introduced in 1.19) | — |
 
 Official notes do not list per-car BoP, so GT ENG!NE is the primary source.

@@ -153,7 +153,7 @@
        "source": "live",
        "laps": 11,
        "share": 11,
-       "gap_s": 0.05,
+       "gap_s": 0.07,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -169,7 +169,7 @@
        "source": "live",
        "laps": 51,
        "share": 51,
-       "gap_s": 0.17,
+       "gap_s": 0.19,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -185,7 +185,7 @@
        "source": "live",
        "laps": 26,
        "share": 26,
-       "gap_s": 0.21,
+       "gap_s": 0.23,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -243,7 +243,7 @@
       }
      ],
      "balance": 2.9,
-     "lap_ms": 140358,
+     "lap_ms": 140340,
      "alternatives": [
       {
        "id": "gt-r-nismo-gt3-18",
@@ -691,17 +691,15 @@
         }
        },
        {
-        "id": "gr-supra-racing-concept-18",
-        "name": "GR Supra Racing Concept '18",
+        "id": "rc-f-gt3-17",
+        "name": "RC F GT3 '17",
         "tier": "S",
         "source": "real",
-        "laps": 6,
-        "gap_s": 0.56,
+        "laps": 5,
+        "gap_s": 0.44,
         "drivetrain": "FR",
         "why": {
-         "strengths": [
-          "high-speed cornering"
-         ],
+         "strengths": [],
          "saves_tyres": false
         }
        }

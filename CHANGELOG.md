@@ -10,7 +10,8 @@ Notable changes, newest first. Daily `data: BoP update` commits are not listed.
   often cars with 10 % or more of those laps were made slower by the next BoP. Few updates so far: a risk, not a forecast.
 - **World Series by brand** (`series/`): each brand's position and best Gr.3 car on the six 2026 Manufacturers Cup tracks. The
   calendar is in `data/series.toml`; the 2027 one had not been announced on 25 December.
-- **Car comparator online** (`compare/`): the React app in `web/` now also builds for the static site, with real race pace.
+- **Car comparator online** (`compare/`): the React app in `web/` now also builds for the static site, with real race pace. Cars of
+  different classes compare at the BoP each one races with now.
 - The BoP pages show the **new cars** each version brought, including versions that changed no BoP (`new_cars` in `index.json`).
 - **Portuguese pages** of their own under `pt/`, linked to the English ones with `hreflang`. The address decides the language.
 - New step `gt7bop insights`; a failed GitHub Pages deploy is tried a second time before an alert is raised.

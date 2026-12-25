@@ -85,14 +85,22 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
+      # 2026-12-24 GitHub dropped the connection ("HttpError: other side closed") and the site stayed a day old: try twice, only the second failure counts
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before the second attempt
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
       # 2026-12-13 the Pages CDN served 0-byte JS/CSS after a good deploy: fail (so the alert job opens an issue) if a key file stays empty
       - name: Check the live site
         env:
-          URL: ${{ steps.deployment.outputs.page_url }}
+          URL: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
         run: |
           for f in "" js/router.js js/main.js style.css data/index.json; do
             n=0

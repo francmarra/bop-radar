@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 globalThis.document = { getElementById: () => null };
 const { t, setLang } = await import("../../site/js/i18n.js");
-const { specSheet, techSheet, measuredLines, measuredTracks } = await import("../../site/js/pages/car.js");
+const { specSheet, techSheet, measuredLines, measuredTracks, compareHref } = await import("../../site/js/pages/car.js");
 
 test("specSheet shows the position and the five headline values", () => {
   const s = String(specSheet({ power_ps: 476, weight_kg: 1260, ps_per_t: 377.8, pp: 687.78, acc_1000: 22.29, straight_rank: 39, balance: "52:48" }, t,
@@ -11,6 +11,13 @@ test("specSheet shows the position and the five headline values", () => {
   for (const x of ["476", "1260", "377.8", "687.78", "22.29", "P39", "of 54", "Level A, estimate", "−15 kg</span> in 1.73", t("same")]) assert.ok(s.includes(x), x);
   assert.equal(s.match(/<dt/g).length, 6);
   assert.ok(!s.includes(t("balance")));
+});
+
+test("the compare button opens the comparator with this car, as a normal page load", async () => {
+  const { shouldIntercept, BASE } = await import("../../site/js/router.js");
+  assert.equal(compareHref("genesis-gr-3"), `${BASE}compare/?ids=genesis-gr-3`);
+  const a = { target: "", hasAttribute: () => false, href: "https://example.org/bop-radar/compare/?ids=genesis-gr-3" };
+  assert.equal(shouldIntercept({ button: 0 }, a, "https://example.org", "/bop-radar/"), false);
 });
 
 test("techSheet shows balance and handling", () => {

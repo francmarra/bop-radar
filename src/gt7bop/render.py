@@ -392,16 +392,44 @@ def analytics_tag(code: str) -> str:
     return f'<script data-goatcounter="https://{code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
 
 
+COMPARE_BODY = ('<div class="pre"><h1>Compare Gran Turismo 7 race cars</h1><p>Put two to four Gr.1–Gr.4 cars side by side: power, weight, torque, '
+                'PS/t and PP at any recorded BoP version, with their class position from real Daily Race pace when there is enough data.</p>'
+                '<p><a href="../ranking/">Cars by class</a> · <a href="../updates/">BoP updates</a> · <a href="../">GT7 BoP Radar</a></p></div>')
+
+
+def compare_shell(app: Path) -> str:
+    """index.html of the comparator built for the site; a wrong folder must stop the build, not publish a blank page."""
+    index = app / "index.html"
+    build = "run `npm ci && npm run build:site` in web/ first"
+    if not index.is_file():
+        raise FileNotFoundError(f"--compare: {index} not found; {build}")
+    html = index.read_text(encoding="utf-8")
+    if '<div id="root"></div>' not in html or re.search(r'(?:src|href)="/(?!/)', html):
+        raise ValueError(f"--compare: {index} is not the site build of the comparator (`npm run build` makes the one for the API); {build}")
+    return html
+
+
+def compare_page(shell: str, site_url: str, gen: str, image) -> tuple[dict, str]:
+    """compare/: the React app of web/ as a page of the site, with a real head and some text for search engines."""
+    page = {"path": "compare/", "title": f"Compare GT7 cars side by side — {NAME}",
+            "description": ("Compare two to four Gran Turismo 7 Gr.1–Gr.4 cars side by side: power, weight, PP and PS/t at any BoP version, "
+                            "with real Daily Race pace."),
+            "url": f"{site_url}compare/", "lastmod": gen, "image": image("default")}
+    return page, page_html(shell, "", page, "").replace('<div id="root"></div>', f'<div id="root">{COMPARE_BODY}</div>', 1)
+
+
 def render(site: Path, out: Path, site_url: str = SITE_URL, og: bool = True, goatcounter: str | None = None,
-           car_images: dict[str, int] | None = None, image_cache: Path | None = None, fetch=None) -> list[str]:
+           car_images: dict[str, int] | None = None, image_cache: Path | None = None, fetch=None, compare: Path | None = None) -> list[str]:
     site_url = site_url.rstrip("/") + "/"
+    app = compare_shell(compare) if compare else None  # before the old build is deleted
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(site, out)
     root = urlparse(site_url).path
     shell = versioned_shell((site / "index.html").read_text(encoding="utf-8"), site, root)
     if goatcounter:
-        shell = shell.replace("</head>", f"  {analytics_tag(goatcounter)}\n</head>", 1)
+        tag = f"  {analytics_tag(goatcounter)}\n</head>"
+        shell, app = shell.replace("</head>", tag, 1), app and app.replace("</head>", tag, 1)
     images: set[str] = set()
     if og:
         try:
@@ -437,6 +465,11 @@ def render(site: Path, out: Path, site_url: str = SITE_URL, og: bool = True, goa
         target = out / p["path"] / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
+    if app:
+        shutil.copytree(compare, out / "compare")
+        page, html = compare_page(app, site_url, pages[0]["lastmod"], image)
+        (out / "compare" / "index.html").write_text(html, encoding="utf-8")
+        pages.append(page)
     # 404.html is served at any depth: absolute paths
     (out / "404.html").write_text(page_html(shell, root, {"title": f"Page not found — {NAME}", "description": HOME_DESC, "noindex": True},
                                             '<p class="muted">Loading…</p>'), encoding="utf-8")

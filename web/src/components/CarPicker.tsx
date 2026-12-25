@@ -2,6 +2,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { CarSummaryDto } from "../api/client";
 import { useCarSearch } from "../api/queries";
 import { useDebounced } from "../hooks/useDebounced";
+import { classLabel } from "../lib/site";
+import { useLang } from "../state/lang";
+import { CarImg } from "./CarImg";
 import "./CarPicker.css";
 
 const MAX_CARS = 4;
@@ -13,9 +16,10 @@ type Props = {
 };
 
 export function CarPicker({ selected, onAdd, onRemove }: Props) {
+  const { t } = useLang();
   const [text, setText] = useState("");
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(-1);
+  const [moved, setMoved] = useState(-1); // where the arrow keys went; -1 = not used yet
   const debounced = useDebounced(text, 250);
   const search = useCarSearch(debounced);
   const base = useId();
@@ -39,6 +43,9 @@ export function CarPicker({ selected, onAdd, onRemove }: Props) {
   // Only show results for the text currently in the debounce window, never an older query's.
   const results = text === debounced ? (search.data ?? []) : [];
   const expanded = open && results.length > 0;
+  // Like the site's search, Enter takes the first result (that can still be added) without pressing an arrow.
+  const active = moved >= 0 ? moved : results.findIndex((r) => !selected.some((s) => s.id === r.id));
+  const nothing = open && text.trim().length >= 2 && text === debounced && search.isSuccess && results.length === 0;
   const optionId = (i: number) => `${base}-opt-${i}`;
 
   function choose(car: CarSummaryDto) {
@@ -47,7 +54,7 @@ export function CarPicker({ selected, onAdd, onRemove }: Props) {
     onAdd(car);
     setText("");
     setOpen(false);
-    setActive(-1);
+    setMoved(-1);
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
@@ -61,69 +68,82 @@ export function CarPicker({ selected, onAdd, onRemove }: Props) {
       }
       e.preventDefault();
       const step = e.key === "ArrowDown" ? 1 : -1;
-      setActive((a) => (a + step + results.length) % results.length);
+      setMoved((Math.max(active, 0) + (active < 0 ? 0 : step) + results.length) % results.length);
     } else if (e.key === "Enter" && expanded && active >= 0) {
       e.preventDefault();
       choose(results[active]!);
     } else if (e.key === "Escape") {
       setOpen(false);
-      setActive(-1);
+      setMoved(-1);
     }
   }
 
   return (
     <div className="car-picker">
-      <ul className="car-picker-chips" ref={chips}>
-        {selected.map((s) => (
-          <li key={s.id}>
-            {s.label}
-            <button type="button" aria-label={`Remove ${s.label}`} onClick={() => {
-                refocusInput.current = true;
-                onRemove(s.id);
-              }}>
-              ×
-            </button>
-          </li>
-        ))}
-      </ul>
-      <label htmlFor={`${base}-input`}>Search cars</label>
-      <input
-        id={`${base}-input`}
-        ref={input}
-        role="combobox"
-        aria-expanded={expanded}
-        aria-controls={`${base}-list`}
-        aria-autocomplete="list"
-        aria-activedescendant={expanded && active >= 0 ? optionId(active) : undefined}
-        autoComplete="off"
-        disabled={full}
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          setOpen(true);
-          setActive(-1);
-        }}
-        onKeyDown={onKeyDown}
-        onBlur={() => setOpen(false)}
-      />
-      {full && <p className="car-picker-note">Maximum 4 cars</p>}
-      {expanded && (
-        <ul id={`${base}-list`} className="car-picker-list" role="listbox" aria-label="Search results">
-          {results.map((car, i) => (
-            <li
-              key={car.id}
-              id={optionId(i)}
-              role="option"
-              aria-selected={i === active}
-              aria-disabled={selected.some((s) => s.id === car.id) || undefined}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => choose(car)}
-            >
-              {car.name} · {car.maker} · {car.group}
+      {selected.length > 0 && (
+        <ul className="chips" ref={chips}>
+          {selected.map((s) => (
+            <li key={s.id}>
+              {s.label}
+              <button
+                type="button"
+                aria-label={t.remove(s.label)}
+                onClick={() => {
+                  refocusInput.current = true;
+                  onRemove(s.id);
+                }}
+              >
+                <span aria-hidden="true">×</span>
+              </button>
             </li>
           ))}
         </ul>
       )}
+      <label htmlFor={`${base}-input`}>{t.search}</label>
+      <div className="search">
+        <input
+          id={`${base}-input`}
+          ref={input}
+          role="combobox"
+          aria-expanded={expanded}
+          aria-controls={`${base}-list`}
+          aria-autocomplete="list"
+          aria-activedescendant={expanded && active >= 0 ? optionId(active) : undefined}
+          autoComplete="off"
+          disabled={full}
+          placeholder={full ? undefined : t.searchPh}
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            setOpen(true);
+            setMoved(-1);
+          }}
+          onClick={() => setOpen(true)}
+          onKeyDown={onKeyDown}
+          onBlur={() => setOpen(false)}
+        />
+        {expanded && (
+          <ul id={`${base}-list`} className="suggest" role="listbox" aria-label={t.results}>
+            {results.map((car, i) => (
+              <li
+                key={car.id}
+                id={optionId(i)}
+                ref={i === moved ? (li) => li?.scrollIntoView?.({ block: "nearest" }) : undefined}
+                role="option"
+                aria-label={`${car.name} · ${car.maker} · ${classLabel(car.group)}`}
+                aria-selected={i === active}
+                aria-disabled={selected.some((s) => s.id === car.id) || undefined}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => choose(car)}
+              >
+                <CarImg id={car.id} />
+                <span><b>{car.name}</b> <span className="muted">{car.maker} · {classLabel(car.group)}</span></span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <p className="muted small" role="status">{full ? t.max : nothing ? t.noResults(text.trim()) : ""}</p>
     </div>
   );
 }

@@ -1,0 +1,34 @@
+.top { display: flex; align-items: center; gap: 28px; min-height: 64px; position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 11px; min-height: var(--tap); font-weight: 700; font-stretch: 80%; font-size: 1.28rem; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand svg { flex: none; }
+nav.tabs { display: flex; flex: 1; min-width: 0; align-items: center; align-self: stretch; }
+nav.tabs a { display: inline-flex; align-items: center; align-self: stretch; flex: none; padding: 0 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+nav.tabs a:hover { color: var(--text); text-decoration: none; }
+nav.tabs .ico { display: none; }
+.icon-btn, .lang button { display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); padding: 0 12px; background: none; border: 0; cursor: pointer; font-weight: 600; color: var(--muted); }
+.icon-btn { padding: 0; border: 1px solid var(--line); border-radius: var(--radius); font-size: var(--fs-lg); line-height: 1; }
+.icon-btn:hover { color: var(--text); border-color: var(--control-line); }
+#settings { position: fixed; inset: 60px max(var(--gut), calc((100% - var(--page)) / 2 + var(--gut))) auto auto; margin: 0; padding: 8px; background: var(--panel); color: var(--text); border: 1px solid var(--control-line); border-radius: var(--radius); }
+#settings:popover-open { display: flex; gap: 8px; align-items: center; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.lang button.on { background: var(--text); color: var(--bg); }
+
+footer { padding-block: 26px 40px; color: var(--muted); font-size: var(--fs-sm); border-top: 1px solid var(--line); line-height: 1.9; }
+footer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--control-line); }
+footer a:hover { color: var(--text); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+
+@media (min-width: 768px) and (max-width: 919px) { nav.tabs a[data-page="drag"] { display: none; } }
+@media (max-width: 1099px) { nav.tabs a[data-page="meta"] { display: none; } } /* the home page links here too */
+@media (max-width: 767px) {
+  .top { min-height: 56px; position: static; justify-content: space-between; gap: 8px; }
+  #settings { inset: 52px var(--gut) auto auto; }
+  nav.tabs { position: fixed; inset: auto 0 0 0; display: grid; grid-template-columns: repeat(5, 1fr); min-height: 58px; padding-bottom: env(safe-area-inset-bottom); background: var(--panel); border-top: 1px solid var(--line); z-index: 6; }
+  nav.tabs a { flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: 4px; font-size: var(--fs-sm); font-stretch: 88%; line-height: 1.2; text-align: center; }
+  nav.tabs .ico { display: block; }
+  footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); } /* keeps its last line above the fixed bar */
+}
+@media (max-width: 379px) { nav.tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); } nav.tabs a { white-space: normal; } }
+@media (forced-colors: active) { .lang button.on { outline: 2px solid Highlight; outline-offset: -2px; } }
+@media print { .top, nav.tabs { display: none; } }

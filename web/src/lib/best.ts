@@ -1,7 +1,8 @@
-export type Metric = "rank" | "pp" | "powerPs" | "torqueKgfm" | "weightKg" | "psPerT";
+export type Metric = "rank" | "position" | "pp" | "powerPs" | "torqueKgfm" | "weightKg" | "psPerT";
 
 export const METRIC_DIRECTION: Record<Metric, "max" | "min"> = {
   rank: "min",
+  position: "min",
   pp: "max",
   powerPs: "max",
   torqueKgfm: "max",

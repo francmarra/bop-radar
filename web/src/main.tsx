@@ -4,13 +4,16 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./theme.css";
 import { makeQueryClient } from "./api/queryClient";
+import { LangProvider } from "./state/lang";
 
 const queryClient = makeQueryClient();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
+    <LangProvider>
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    </LangProvider>
   </StrictMode>,
 );

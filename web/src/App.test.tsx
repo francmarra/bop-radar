@@ -28,8 +28,8 @@ function captureCompare() {
 it("renders the title and the empty state", () => {
   server.use(...handlers);
   renderWithClient(<App />);
-  expect(screen.getByRole("heading", { name: "BoP Radar — Compare" })).toBeInTheDocument();
-  expect(screen.getByText("Pick 2 to 4 cars to compare")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Compare cars" })).toBeInTheDocument();
+  expect(screen.getByText(/^Pick 2 to 4 cars/)).toBeInTheDocument();
 });
 
 it("compares two cars picked from the search", async () => {
@@ -41,7 +41,7 @@ it("compares two cars picked from the search", async () => {
   await user.click(await screen.findByRole("option", { name: /155 2\.5/ }));
   await user.type(input, "963");
   await user.click(await screen.findByRole("option", { name: /963/ }));
-  expect(await screen.findByRole("table", { name: "Version 1.71 · set M" })).toBeInTheDocument();
+  expect(await screen.findByRole("table", { name: "BoP 1.71, medium tracks" })).toBeInTheDocument();
 });
 
 it("loads ids from the URL", async () => {
@@ -57,7 +57,7 @@ it("refetches with set=h when H is chosen", async () => {
   const user = userEvent.setup();
   renderWithClient(<App />);
   await screen.findByRole("table");
-  await user.click(screen.getByRole("radio", { name: "H" }));
+  await user.click(screen.getByRole("radio", { name: "Fast" }));
   await waitFor(() => expect(seen.some((u) => u.searchParams.get("set") === "h")).toBe(true));
 });
 
@@ -124,7 +124,7 @@ it("keeps set and version in the URL and restores them on back", async () => {
   const user = userEvent.setup();
   renderWithClient(<App />);
   await screen.findByRole("table");
-  await user.click(screen.getByRole("radio", { name: "H" }));
+  await user.click(screen.getByRole("radio", { name: "Fast" }));
   expect(window.location.search).toContain("set=h");
   const select = screen.getByRole("combobox", { name: "Version" });
   await within(select).findByRole("option", { name: "1.70" });
@@ -133,9 +133,9 @@ it("keeps set and version in the URL and restores them on back", async () => {
   window.history.back();
   await waitFor(() => expect(window.location.search).not.toContain("version"));
   await waitFor(() => expect(screen.getByRole("combobox", { name: "Version" })).toHaveValue(""));
-  expect(screen.getByRole("radio", { name: "H" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Fast" })).toBeChecked();
   window.history.back();
-  await waitFor(() => expect(screen.getByRole("radio", { name: "M" })).toBeChecked());
+  await waitFor(() => expect(screen.getByRole("radio", { name: "Medium" })).toBeChecked());
 });
 
 it("shows car names, not ids, in chips right after picking", async () => {

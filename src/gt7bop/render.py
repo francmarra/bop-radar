@@ -1,13 +1,13 @@
 """Build `dist/`: the static site plus one pre-rendered page per URL, a sitemap and share images.
 
 Search engines and link previews get a real URL, title, description and readable content for every car,
-update and the weekly guide; the SPA takes over on boot and renders the same page in the visitor's language."""
+update and the weekly guide; the SPA takes over on boot and renders the same page. Every page exists twice, in English
+at the root and in Portuguese under pt/ (texts.py), and the address decides the language, as in site/js/router.js."""
 
 import hashlib
 import json
 import re
 import shutil
-from calendar import month_name
 from datetime import UTC, date, datetime, time
 from email.utils import format_datetime
 from html import escape
@@ -15,46 +15,43 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from gt7bop.build import version_key
+from gt7bop.texts import EN, NAME, TEXTS, localize_shell
 
 SITE_URL = "https://francmarra.github.io/bop-radar/"
-NAME = "GT7 BoP Radar"
-SET_NAMES = {"h": "fast", "m": "medium", "l": "slow"}
-VERDICT = {"buff": "Faster", "nerf": "Slower", "mixed": "Mixed"}
-HOME_DESC = ("Gran Turismo 7 Balance of Performance history, per-car context and the best Gr.1–Gr.4 cars, "
-             "ranked by real Daily Race pace.")
+LANG_DIR = {"en": "", "pt": "pt/"}
 
 
 def e(text) -> str:
     return escape(str(text if text is not None else ""), quote=True)
 
 
-def _delta(d: dict) -> str:
+def _delta(d: dict | None, t=EN) -> str:
+    d = d or {}
     bits = [f"{d['power_ps']:+g} PS" if d.get("power_ps") else "", f"{d['weight_kg']:+g} kg" if d.get("weight_kg") else ""]
-    return ", ".join(b for b in bits if b)
+    return t.dec(", ".join(b for b in bits if b))
 
 
-def _counts_sentence(counts: dict) -> str:
-    parts = [f"{counts[k]} {w}" for k, w in (("buff", "faster"), ("nerf", "slower"), ("mixed", "mixed")) if counts.get(k)]
-    return ", ".join(parts) or "no changes"
+def _counts_sentence(counts: dict, t=EN) -> str:
+    return ", ".join(t.count(k, counts[k]) for k in ("buff", "nerf", "mixed") if counts.get(k)) or t.no_changes
 
 
-def _new_cars(groups: dict, labels: dict) -> str:
-    return "; ".join(f"new in {e(labels.get(g, g))}: " + ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' for c in cars)
+def _new_cars(groups: dict, labels: dict, t) -> str:
+    return "; ".join(f"{t.new_in(e(labels.get(g, g)), len(cars))}: " + ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' for c in cars)
                      for g, cars in groups.items())
 
 
-def _update_items(index: dict, labels: dict) -> str:
+def _update_items(index: dict, labels: dict, t) -> str:
     """Every version that changed the BoP or brought new cars; only the first kind has a page of its own."""
     new = {n["version"]: n for n in index.get("new_cars", [])}
     done = {u["version"]: u for u in index["updates"]}
     items = ""
     for v in sorted(new.keys() | done.keys(), key=version_key, reverse=True):
-        u, name = done.get(v), f"Version {e(v)}"
-        bits = [e(f"{labels.get(g, g)} {_counts_sentence(c)}") for g, c in u["counts"].items()] if u else []
+        u, name = done.get(v), t.version(e(v))
+        bits = [e(f"{labels.get(g, g)} {_counts_sentence(c, t)}") for g, c in u["counts"].items()] if u else []
         if v in new:
-            bits.append(_new_cars(new[v]["groups"], labels))
+            bits.append(_new_cars(new[v]["groups"], labels, t))
         link = f'<a href="update/{e(v)}/">{name}</a>' if u else name
-        items += f"<li>{link} ({e((u or new[v])['date'])}): {'; '.join(bits)}</li>"
+        items += f"<li>{link} ({e(t.date((u or new[v])['date']))}): {'; '.join(bits)}</li>"
     return items
 
 
@@ -71,15 +68,30 @@ HEAD_DROP = re.compile(r'\s*<(?:meta (?:name="description"|property="og:[^"]+"|n
 REL_ATTR = re.compile(r'\b(href|src)="(?!https?:|#|/|data:|mailto:)([^"]*)"')
 
 
-def page_html(shell: str, prefix: str, meta: dict, body: str) -> str:
-    """prefix: how to reach the site root from this page ("", "../", "../../" or an absolute "/bop-radar/")."""
-    html = HEAD_DROP.sub("", shell)
-    html = REL_ATTR.sub(lambda m: f'{m[1]}="{(prefix + ("" if m[2] in ("./", ".") else m[2])) or "./"}"', html)
+def _rel(html: str, root: str, lang: str) -> str:
+    """Links are written from the site root ("week/", "style.css"); `root` is how to get there from this page. Both languages
+    share the files, but pages link to pages in their own language: pt/ is one level down, so that takes one "../" less."""
+    pages = root.removeprefix("../") if lang == "pt" else root
+
+    def fix(m: re.Match) -> str:
+        path, tail = re.fullmatch(r"([^?#]*)(.*)", "" if m[2] in ("./", ".") else m[2]).groups()
+        if lang == "pt" and path == "compare/":  # one app for both languages: compareLink() in router.js
+            return f'{m[1]}="{root}{path}{tail + "&amp;" if tail else "?"}lang=pt"'
+        return f'{m[1]}="{((pages if not path or path.endswith("/") else root) + path + tail) or "./"}"'
+
+    return REL_ATTR.sub(fix, html)
+
+
+def page_html(shell: str, root: str, meta: dict, body: str, lang: str = "en") -> str:
+    """root: how to reach the site root from this page ("", "../", "../../" or an absolute "/bop-radar/")."""
+    html = _rel(HEAD_DROP.sub("", shell), root, lang)
     head = [f'<meta name="description" content="{e(meta["description"])}">']
     if meta.get("noindex"):
         head.append('<meta name="robots" content="noindex">')
     else:
-        head += [f'<link rel="canonical" href="{e(meta["url"])}">', '<meta property="og:type" content="website">',
+        head += [f'<link rel="canonical" href="{e(meta["url"])}">',
+                 *(f'<link rel="alternate" hreflang="{code}" href="{e(url)}">' for code, url in meta.get("alternates", {}).items()),
+                 '<meta property="og:type" content="website">', f'<meta property="og:locale" content="{TEXTS[lang].og_locale}">',
                  f'<meta property="og:site_name" content="{NAME}">', f'<meta property="og:title" content="{e(meta["title"])}">',
                  f'<meta property="og:description" content="{e(meta["description"])}">', f'<meta property="og:url" content="{e(meta["url"])}">',
                  f'<meta property="og:image" content="{e(meta["image"])}">', '<meta property="og:image:width" content="1200">',
@@ -87,7 +99,7 @@ def page_html(shell: str, prefix: str, meta: dict, body: str) -> str:
     head += meta.get("jsonld", [])
     html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{e(meta['title'])}</title>", html, count=1)
     html = html.replace("</head>", "  " + "\n  ".join(head) + "\n</head>", 1)
-    return re.sub(r'(<main id="app"[^>]*>).*?(</main>)', lambda m: m[1] + '<div class="pre">' + body + "</div>" + m[2], html, count=1, flags=re.DOTALL)
+    return re.sub(r'(<main id="app"[^>]*>).*?(</main>)', lambda m: m[1] + '<div class="pre">' + _rel(body, root, lang) + "</div>" + m[2], html, count=1, flags=re.DOTALL)
 
 
 def _hash(path: Path) -> str:
@@ -109,8 +121,11 @@ def _load(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | None = None) -> list[dict]:
-    """Each page: {path, title, description, body (html, links relative to the site root), jsonld, lastmod}."""
+def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | None = None, lang: str = "en",
+                compare: bool = False) -> list[dict]:
+    """Each page: {path, title, description, body (html, links relative to the site root), jsonld, lastmod}.
+    site_url: where the pages of this language start; the paths do not include the pt/."""
+    t = TEXTS[lang]
     data = site / "data"
     index = _load(data / "index.json")
     labels = {g["id"]: g["label"] for g in index["groups"]}
@@ -124,46 +139,43 @@ def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | N
         for g in index["groups"])
     latest_html = ""
     if latest:
-        latest_html = (f'<h2>Latest BoP: version {e(latest["version"])} ({e(latest["date"])})</h2><ul>'
-                       + "".join(f"<li>{e(labels.get(g, g))}: {e(_counts_sentence(c))}</li>" for g, c in latest["counts"].items())
-                       + f'</ul><p><a href="update/{e(latest["version"])}/">See all changes</a></p>')
+        latest_html = (f'<h2>{t.home_latest(e(latest["version"]), e(t.date(latest["date"])))}</h2><ul>'
+                       + "".join(f"<li>{e(labels.get(g, g))}: {e(_counts_sentence(c, t))}</li>" for g, c in latest["counts"].items())
+                       + f'</ul><p><a href="update/{e(latest["version"])}/">{t.home_all}</a></p>')
     leaders = "".join(f'<li>{e(g["label"])}: <a href="car/{e(c["id"])}/">{e(c["name"])}</a></li>'
                       for g in index["groups"] if g["cars"] for c in [min(g["cars"], key=lambda c: c["sets"]["m"]["rank"])])
-    pages.append({"path": "", "title": f"{NAME} — best Gr.1–4 cars and every BoP change", "description": HOME_DESC,
-                  "body": f"<h1>How did BoP change your car?</h1><p>BoP (Balance of Performance) is the power and weight adjustment "
-                          f"Polyphony makes to keep race cars even.</p><h2>No. 1 in each class</h2><ul>{leaders}</ul>"
-                          f'<p><a href="ranking/">Cars by class</a> · <a href="week/">Daily Races this week</a> · '
-                          f'<a href="tracks/">Tracks</a> · <a href="updates/">BoP updates</a> · <a href="help/">Help</a></p>{latest_html}',
+    there = {"meta/": (data / "meta.json").exists(), "series/": (data / "series.json").exists(), "compare/": compare}  # optional pages
+    links = " · ".join(f'<a href="{path}">{text}</a>' for path, text in t.home_links.items() if there.get(path, True))
+    pages.append({"path": "", "title": t.home_title, "description": t.home_desc,
+                  "body": f"<h1>{t.home_h1}</h1><p>{t.home_lead}</p><h2>{t.home_leaders}</h2><ul>{leaders}</ul><p>{links}</p>{latest_html}",
                   "jsonld": [_jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": site_url})],
                   "lastmod": gen, "image": image("default")})
-    pages.append({"path": "ranking/", "title": f"Best GT7 Gr.1–4 cars by class — {NAME}",
-                  "description": "The best Gran Turismo 7 Gr.1–Gr.4 cars under the current BoP, ranked by real Daily Race pace on fast, medium and slow tracks.",
-                  "body": f"<h1>Cars by class</h1><h2>Medium-speed tracks</h2>{top}", "jsonld": [], "lastmod": gen, "image": image("default")})
+    pages.append({"path": "ranking/", "title": f"{t.ranking_title} — {NAME}", "description": t.ranking_desc,
+                  "body": f"<h1>{t.ranking_h1}</h1><h2>{t.set_heading['m']}</h2>{top}", "jsonld": [], "lastmod": gen, "image": image("default")})
 
-    pages.append({"path": "updates/", "title": f"Every GT7 BoP update — {NAME}",
-                  "description": "Every Gran Turismo 7 Balance of Performance update since 1.15 for Gr.1–Gr.4 cars, explained.",
-                  "body": '<h1>BoP updates</h1><p><a href="updates.xml">Subscribe (RSS)</a>'
-                          + (' · <a href="meta/#nerf">Nerf risk now</a>' if (data / "meta.json").exists() else "")
-                          + f"</p><ul>{_update_items(index, labels)}</ul>",
+    pages.append({"path": "updates/", "title": f"{t.updates_title} — {NAME}", "description": t.updates_desc,
+                  "body": f'<h1>{t.updates_h1}</h1><p><a href="updates.xml">{t.updates_rss}</a>'
+                          + (f' · <a href="meta/#nerf">{t.updates_nerf}</a>' if (data / "meta.json").exists() else "")
+                          + f"</p><ul>{_update_items(index, labels, t)}</ul>",
                   "jsonld": [], "lastmod": latest["date"] if latest else gen,
                   "image": image("default")})
 
     new_cars = {n["version"]: n["groups"] for n in index.get("new_cars", [])}
     for u in index["updates"]:
         detail = _load(data / "updates" / f"{u['version']}.json") or {"groups": {}}
-        body = f'<h1>BoP update {e(u["version"])}</h1><p>Released {e(u["date"])}.</p>'
+        body = f'<h1>{t.update_h1(e(u["version"]))}</h1><p>{t.update_released(e(t.date(u["date"])))}</p>'
         if u["version"] in new_cars:
-            body += "<h2>New cars</h2><ul>" + "".join(f'<li><a href="car/{e(c["id"])}/">{e(c["name"])}</a> ({e(labels.get(g, g))})</li>'
-                                                      for g, cars in new_cars[u["version"]].items() for c in cars) + "</ul>"
+            body += f"<h2>{t.new_cars}</h2><ul>" + "".join(f'<li><a href="car/{e(c["id"])}/">{e(c["name"])}</a> ({e(labels.get(g, g))})</li>'
+                                                           for g, cars in new_cars[u["version"]].items() for c in cars) + "</ul>"
         for g, cars in detail["groups"].items():
             body += f"<h2>{e(labels.get(g, g))}</h2><ul>" + "".join(
-                f'<li><a href="car/{e(c["id"])}/">{e(c["name"])}</a>: {e(VERDICT.get(c["verdict"], c["verdict"]))}'
-                + (f" ({e(_delta(c.get('delta', {})))})" if _delta(c.get("delta", {})) else "") + "</li>" for c in cars) + "</ul>"
-        summary = "; ".join(f"{labels.get(g, g)}: {_counts_sentence(c)}" for g, c in u["counts"].items())
+                f'<li><a href="car/{e(c["id"])}/">{e(c["name"])}</a>: {e(t.verdict.get(c["verdict"], c["verdict"]))}'
+                + (f" ({e(delta)})" if (delta := _delta(c.get("delta"), t)) else "") + "</li>" for c in cars) + "</ul>"
+        summary = "; ".join(f"{labels.get(g, g)}: {_counts_sentence(c, t)}" for g, c in u["counts"].items())
         path = f"update/{u['version']}/"
-        pages.append({"path": path, "title": f"GT7 BoP update {u['version']} — what changed — {NAME}",
-                      "description": f"Gran Turismo 7 BoP update {u['version']} ({u['date']}): {summary}.", "body": body,
-                      "jsonld": [_crumbs(site_url, [("BoP updates", "updates/"), (f"Version {u['version']}", path)])],
+        pages.append({"path": path, "title": f"{t.update_title(u['version'])} — {NAME}",
+                      "description": t.update_desc(u["version"], t.date(u["date"]), summary), "body": body,
+                      "jsonld": [_crumbs(site_url, [(t.updates_h1, "updates/"), (t.version(u["version"]), path)])],
                       "lastmod": u["date"], "image": image(f"update-{u['version']}")})
 
     for g in index["groups"]:
@@ -178,122 +190,109 @@ def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | N
             standing = ""
             if best in now:
                 b = now[best]
-                old = f", {b['old_bop']} with an older BoP" if b.get("old_bop") else ""
-                src = f"real Daily Race pace on {b.get('tracks', 0)} tracks{old}" if b.get("source") == "real" else "estimate"
-                standing = (f"<p>Level {e(b['tier'])}: #{e(b['rank'])} of {n} in {e(g['label'])} on {SET_NAMES[best]} tracks ({e(src)}).</p>")
+                src = t.car_pace(b.get("tracks", 0), b.get("old_bop")) if b.get("source") == "real" else t.car_estimate
+                standing = f"<p>{t.car_standing(e(b['tier']), e(b['rank']), n, e(g['label']), t.set_tracks[best], e(src))}</p>"
             changes = [h for h in hist if h.get("changed") and h.get("verdict")]
-            items = "".join(f"<li>{e(h['v'])} ({e(h['date'])}): {e(VERDICT.get(h['verdict'], h['verdict']))}"
-                            + (f" — {e(_delta(h.get('delta') or {}))}" if _delta(h.get("delta") or {}) else "") + "</li>"
+            items = "".join(f"<li>{e(h['v'])} ({e(t.date(h['date']))}): {e(t.verdict.get(h['verdict'], h['verdict']))}"
+                            + (f" — {e(delta)}" if (delta := _delta(h.get("delta"), t)) else "") + "</li>"
                             for h in reversed(changes))
             path = f"car/{meta['id']}/"
             pic = ""
-            if meta["id"] in (pics or {}):  # src is made depth-relative in render()
+            if meta["id"] in (pics or {}):
                 w, h = pics[meta["id"]]
                 pic = f'<img src="img/cars/{e(meta["id"])}-l.webp" width="{w}" height="{h}" alt="{e(car["name"])}">'
-            level = f", level {now[best]['tier']} (#{now[best]['rank']}/{n})" if best in now else ""
+            level = t.car_level(now[best]["tier"], now[best]["rank"], n) if best in now else ""
             pages.append({
-                "path": path, "title": f"{car['name']} BoP history — {NAME}",
-                "description": (f"{car['name']} ({g['label']}, {car['maker']}) in Gran Turismo 7: every BoP change since "
-                                f"{hist[0]['v']}{level}, best on {SET_NAMES[best]} tracks."),
+                "path": path, "title": f"{t.car_title(car['name'])} — {NAME}",
+                "description": t.car_desc(car["name"], g["label"], car["maker"], hist[0]["v"], level, t.set_tracks[best]),
                 "body": (f"{pic}<h1>{e(car['name'])}</h1><p>{e(g['label'])} · {e(car['maker'])} · {e(car['drivetrain'])}</p>{standing}"
-                         f"<h2>BoP history</h2>" + (f"<ol>{items}</ol>" if items else f"<p>No BoP changes since version {e(hist[0]['v'])}.</p>")),
+                         f"<h2>{t.car_history}</h2>" + (f"<ol>{items}</ol>" if items else f"<p>{t.car_no_changes(e(hist[0]['v']))}</p>")),
                 "jsonld": [_crumbs(site_url, [(g["label"], ""), (car["name"], path)])],
                 "lastmod": hist[-1]["date"], "image": image(f"car-{meta['id']}")})
 
-    pages += track_pages(_load(data / "tracks.json") or [], index, labels, site_url, gen, image)
+    pages += track_pages(_load(data / "tracks.json") or [], index, labels, site_url, gen, image, t)
 
     week = _load(data / "week.json")
-    body = "<h1>This week's Daily Races</h1>"
+    body = f"<h1>{t.week_h1}</h1>"
     for w in (week or {}).get("weeks", []):
         if w["label"] != "this":
             continue
         for r in w["races"]:
-            body += f"<h2>Race {e(r['race'])} · {e(r['track'])}</h2><p>{e(labels.get(r.get('group'), r.get('category') or ''))}</p>"
+            body += f"<h2>{t.week_race(e(r['race']), e(r['track']))}</h2><p>{e(labels.get(r.get('group')) or t.week_class(r))}</p>"
             if r.get("cars"):
                 body += "<ol>" + "".join(f'<li><a href="car/{e(c["id"])}/">{e(c["name"])}</a></li>' for c in r["cars"]) + "</ol>"
-    body += coming_weeks((week or {}).get("weeks", []), labels)
-    pages.append({"path": "week/", "title": f"This week's GT7 Daily Races — best cars — {NAME}",
-                  "description": "This week's Gran Turismo 7 Daily Races: tracks, rules and the best cars for each race under the current BoP.",
+    body += coming_weeks((week or {}).get("weeks", []), labels, t)
+    pages.append({"path": "week/", "title": f"{t.week_title} — {NAME}", "description": t.week_desc,
                   "body": body, "jsonld": [], "lastmod": (week or {}).get("generated", gen), "image": image("default")})
-    pages.append({"path": "drag/", "title": f"GT7 drag race: compare cars and BoP versions — {NAME}",
-                  "description": "Race Gran Turismo 7 Gr.1–Gr.4 cars over 1000 m with their real acceleration times, or one car against its own older BoP.",
-                  "body": "<h1>Drag race</h1><p>1000 m from a standing start, in real time. Race different cars, or one car against its own "
-                          "older BoP. 0–400 m and 0–1000 m times come from GT ENG!NE car specs; the positions in between are calculated.</p>",
-                  "jsonld": [], "lastmod": gen, "image": image("default")})
-    for extra in (meta_page(_load(data / "meta.json"), labels, gen, image), series_page(_load(data / "series.json"), gen, image)):
+    pages.append({"path": "drag/", "title": f"{t.drag_title} — {NAME}", "description": t.drag_desc,
+                  "body": f"<h1>{t.drag_h1}</h1><p>{t.drag_lead}</p>", "jsonld": [], "lastmod": gen, "image": image("default")})
+    for extra in (meta_page(_load(data / "meta.json"), labels, gen, image, t), series_page(_load(data / "series.json"), gen, image, t)):
         if extra:
             pages.append(extra)
-    pages.append({"path": "help/", "title": f"Help and glossary — {NAME}",
-                  "description": "How to use GT7 BoP Radar, what BoP, PP, PS/t and levels mean, and where the data comes from.",
-                  "body": "<h1>Help</h1><p>Find your car with the search box, read what changed in its BoP history and compare it with "
-                          "its class. Levels: S = top 10 %, A = top 35 %, B = top 70 %, C = the rest, based on real Daily Race pace "
-                          "when available.</p>", "jsonld": [], "lastmod": gen, "image": image("default")})
+    pages.append({"path": "help/", "title": f"{t.help_title} — {NAME}", "description": t.help_desc,
+                  "body": f"<h1>{t.help_h1}</h1><p>{t.help_lead}</p>", "jsonld": [], "lastmod": gen, "image": image("default")})
     return pages
 
 
-def coming_weeks(weeks: list[dict], labels: dict) -> str:
+def coming_weeks(weeks: list[dict], labels: dict, t=EN) -> str:
     """The next races on the week page: the track is known, the class is not, so the best cars come per possible class."""
     out = ""
     for w in weeks:
         if w["label"] == "this" or not w["races"]:
             continue
-        items = "".join(f'<li>Race {e(r["race"])} · {e(r["track"])}' + "".join(
-            f'. If it is {e(labels.get(g, g))}: ' + ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' for c in cars)
+        items = "".join(f"<li>{t.week_race(e(r['race']), e(r['track']))}" + "".join(
+            f". {t.week_if(e(labels.get(g, g)))}: " + ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' for c in cars)
             for g, cars in (r.get("by_class") or {}).items()) + "</li>" for r in w["races"])
-        out += (f'<h2>{"Week of " + e(w["start"]) if w.get("start") else "Next week"}</h2>'
-                f"<p>The class of each race is only announced when it starts.</p><ul>{items}</ul>")
+        out += (f"<h2>{t.week_of(e(t.date(w['start']))) if w.get('start') else t.week_next}</h2>"
+                f"<p>{t.week_tbd}</p><ul>{items}</ul>")
     return out
 
 
-def _month(day: str) -> str:
-    return f"{month_name[int(day[5:7])]} {day[:4]}"
+def _cap(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def _head_row(names) -> str:
+    return "<thead><tr>" + "".join(f"<th>{e(name)}</th>" for name in names) + "</tr></thead>"
 
 
 def _meta_cars(cars: list[dict]) -> str:
     return ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a> {e(c["share"])}%' for c in cars)
 
 
-def meta_page(meta: dict | None, labels: dict, gen: str, image) -> dict | None:
+def meta_page(meta: dict | None, labels: dict, gen: str, image, t=EN) -> dict | None:
     """meta/: the monthly leaders per class; None while meta.json is missing."""
     if not meta or not meta.get("groups"):
         return None
-    led = [f"{g['leaders']} different cars have led {labels.get(gid, gid)}" if g["leaders"] != 1 else f"one car has led {labels.get(gid, gid)}"
-           for gid, g in meta["groups"].items()]
-    since = _month(min(g["since"] for g in meta["groups"].values()))
-    body = (f"<h1>Meta history</h1><p>Since {e(since)}, {e(' and '.join(led))}. The leader of a month is the car with the most laps in the "
-            "top 100 of its Daily Races.</p>")
+    led = t.meta_and.join(t.meta_led(g["leaders"], labels.get(gid, gid)) for gid, g in meta["groups"].items())
+    since = t.month(min(g["since"] for g in meta["groups"].values()))
+    body = f"<h1>{t.meta_h1}</h1><p>{t.meta_lead(e(since), e(led))}</p>"
     for gid, g in meta["groups"].items():
-        rows = "".join(f"<tr><td>{e(_month(m['month']))}{' so far' if m.get('partial') else ''}</td><td>{e(m['races'])}</td>"
+        rows = "".join(f"<tr><td>{e(_cap(t.month(m['month'])))}{f' {t.meta_so_far}' if m.get('partial') else ''}</td><td>{e(m['races'])}</td>"
                        f"<td>{_meta_cars(m['cars'])}</td><td>{e(', '.join(m.get('bop') or []))}</td></tr>" for m in g["months"])
-        body += (f"<h2>{e(labels.get(gid, gid))} month by month</h2><table><thead><tr><th>Month</th><th>Races</th>"
-                 f"<th>Share of the laps in the top 100</th><th>BoP updates</th></tr></thead><tbody>{rows}</tbody></table>")
+        body += f"<h2>{t.meta_months(e(labels.get(gid, gid)))}</h2><table>{_head_row(t.meta_cols)}<tbody>{rows}</tbody></table>"
     nerf = meta.get("nerf") or {}
     if nerf.get("cases") and nerf.get("all_cases"):
-        n = nerf["updates"]
-        body += (f"<h2 id=\"nerf\">Nerf risk</h2><p>A nerf is a BoP update that makes a car slower. Cars that set {e(nerf['threshold'])}% or more of the "
-                 f"laps in the top 100 were made slower by the next BoP in {e(nerf['slower'])} of {e(nerf['cases'])} cases "
-                 f"({round(100 * nerf['slower'] / nerf['cases'])}%). For all cars it was {round(100 * nerf['all_slower'] / nerf['all_cases'])}%. "
-                 f"Only {e(n)} update{'s' if n != 1 else ''} so far, so read it as a risk, not a forecast.</p>")
+        pct, pct_all = round(100 * nerf["slower"] / nerf["cases"]), round(100 * nerf["all_slower"] / nerf["all_cases"])
+        body += (f'<h2 id="nerf">{t.nerf_h2}</h2><p>{t.nerf_found(e(nerf["threshold"]), e(nerf["slower"]), e(nerf["cases"]), pct, pct_all)} '
+                 f'{t.nerf_sample(nerf["updates"])}</p>')
         watch = nerf.get("watch") or {}
         now = "".join(f"<li>{e(labels.get(gid, gid))}: {_meta_cars(g['cars'])}</li>" for gid, g in watch.get("groups", {}).items() if g["cars"])
         if now:
-            body += f"<h3>Cars at {e(nerf['threshold'])}% or more since BoP {e(watch['since'])}</h3><ul>{now}</ul>"
-    classes = " and ".join(labels.get(g, g) for g in meta["groups"])
-    return {"path": "meta/", "title": f"GT7 meta history: the top {classes} cars month by month — {NAME}",
-            "description": (f"{' and '.join(led)[0].upper()}{' and '.join(led)[1:]} in the Gran Turismo 7 Daily Races since {since}. "
-                            "See who set the fastest laps each month and which cars risk a nerf."),
+            body += f"<h3>{t.nerf_now(e(nerf['threshold']), e(watch['since']))}</h3><ul>{now}</ul>"
+    return {"path": "meta/", "title": f"{t.meta_title([labels.get(g, g) for g in meta['groups']])} — {NAME}",
+            "description": t.meta_desc(led, since),
             "body": body, "jsonld": [], "lastmod": meta.get("generated", gen), "image": image("default")}
 
 
-def series_page(series: dict | None, gen: str, image) -> dict | None:
+def series_page(series: dict | None, gen: str, image, t=EN) -> dict | None:
     """series/: the brand table for the Manufacturers Cup tracks; None while series.json is missing."""
     if not series or not series.get("makers"):
         return None
     rounds, makers, season = series["rounds"], series["makers"], series["season"]
-    lead = (f"Every brand's best Gr.3 car on the {len(rounds)} tracks of the {season} Manufacturers Cup, with today's BoP. "
-            "The positions are our ratings, not that season's results.")
+    lead = t.series_lead(len(rounds), season)
     if series.get("checked"):
-        lead += f" The {season + 1} calendar was not out on {series['checked']}, so its tracks may be different."
+        lead += " " + t.series_checked(season + 1, t.date(series["checked"]))
 
     def calendar_item(i: int, r: dict) -> str:
         name = e(r["track"])
@@ -301,54 +300,50 @@ def series_page(series: dict | None, gen: str, image) -> dict | None:
             name = f'<a href="track/{e(r["track_id"])}/gr3/">{name}</a>'
         best = next(m for m in makers if m["rounds"][i]["pos"] == 1)
         car = best["rounds"][i]
-        return (f'<li>{e(r["date"])}, {name}. Best rated there today: {e(best["maker"])}, with the <a href="car/{e(car["id"])}/">{e(car["name"])}</a>'
-                f'{"" if car["real"] else " (estimate)"}.</li>')
+        link = f'<a href="car/{e(car["id"])}/">{e(car["name"])}</a>'
+        return (f'<li>{e(t.date(r["date"]))}, {name}. {t.series_best(e(best["maker"]), link)}'
+                f'{"" if car["real"] else f" ({t.series_estimate})"}.</li>')
 
-    rows = "".join(f'<tr><td>{m["pos"]}</td><td>{e(m["maker"])}</td><td>{m["avg"]:.1f}</td>'
+    rows = "".join(f'<tr><td>{m["pos"]}</td><td>{e(m["maker"])}</td><td>{t.dec(f"{m['avg']:.1f}")}</td>'
                    + "".join(f'<td>{r["pos"]}{"" if r["real"] else "*"}</td>' for r in m["rounds"]) + "</tr>" for m in makers)
-    left = "".join(f'<p>{e(x["maker"])} ({e(", ".join(c["name"] for c in x["cars"]))}) is not on the {season} brand list, so it is not in '
-                   "the table.</p>" for x in series.get("left_out", []))
-    return {"path": "series/", "title": f"GT7 Manufacturers Cup: which brand to sign with — {NAME}",
-            "description": (f"Which brand is strong on which track? All {len(makers)} brands on the {season} Gran Turismo 7 Manufacturers "
-                            f"Cup tracks, under the current BoP. Best on average: {', '.join(m['maker'] for m in makers[:3])}."),
-            "body": (f"<h1>World Series by brand</h1><p>{e(lead)}</p><h2>All brands</h2><table><thead><tr><th>Position</th><th>Brand</th>"
-                     f"<th>Average of the best {series['best_of']}</th>" + "".join(f"<th>{e(r.get('short') or r['track'])}</th>" for r in rounds)
-                     + f"</tr></thead><tbody>{rows}</tbody></table><p>Each number is the brand's place on that track. * = estimate: its car has "
-                     f"no Daily Race laps there. Some of the other laps are from an older BoP.</p>{left}<h2>{season} calendar</h2><ol>"
+    left = "".join(f"<p>{t.series_left_out(e(x['maker']), e(', '.join(c['name'] for c in x['cars'])), season)}</p>"
+                   for x in series.get("left_out", []))
+    cols = _head_row([*t.series_cols(series["best_of"]), *(r.get("short") or r["track"] for r in rounds)])
+    return {"path": "series/", "title": f"{t.series_title} — {NAME}",
+            "description": t.series_desc(len(makers), season, ", ".join(m["maker"] for m in makers[:3])),
+            "body": (f"<h1>{t.series_h1}</h1><p>{e(lead)}</p><h2>{t.series_all}</h2><table>{cols}<tbody>{rows}</tbody></table>"
+                     f"<p>{t.series_note}</p>{left}<h2>{t.series_calendar(season)}</h2><ol>"
                      + "".join(calendar_item(i, r) for i, r in enumerate(rounds)) + "</ol>"),
             "jsonld": [], "lastmod": gen, "image": image("default")}
 
 
-def track_pages(tracks: list[dict], index: dict, labels: dict, site_url: str, gen: str, image) -> list[dict]:
+def track_pages(tracks: list[dict], index: dict, labels: dict, site_url: str, gen: str, image, t=EN) -> list[dict]:
     """tracks/ plus one page per track and class that has real Daily Race data ("best Gr.3 car at Spa" is what people
     search for); estimate-only combos stay reachable in the app but are not offered to search engines (thin content)."""
     names = {c["id"]: c["name"] for g in index["groups"] for c in g["cars"]}
-    pages, by_set = [], {s: [] for s in SET_NAMES}
-    for tr in sorted(tracks, key=lambda t: t["name"]):
+    pages, by_set = [], {s: [] for s in t.set_heading}
+    for tr in sorted(tracks, key=lambda x: x["name"]):
         for gid, tg in tr["groups"].items():
             if not tg["events"]:
                 continue
             path = f"track/{tr['id']}/{gid}/"
             label = labels.get(gid, gid)
-            by_set.setdefault(tr["set"], []).append(f'<li><a href="{e(path)}">{e(tr["name"])} · {e(label)}</a></li>')
+            by_set[tr["set"]].append(f'<li><a href="{e(path)}">{e(tr["name"])} · {e(label)}</a></li>')
             top = [c for c in tg["cars"] if c["id"] in names][:10]
-            events = "".join(f"<li>{e(ev['date'])}: Race {e(ev['race'])}, tyres {e(' '.join(ev['tyres']))}, fuel {e(ev['fuel'])}, "
-                             f"tyre wear {e(ev['tyre_wear'])}, BoP {e(ev.get('bop') or '?')}</li>" for ev in tg["events"])
+            events = "".join("<li>" + t.track_event(e(t.date(ev["date"])), e(ev["race"]), e(" ".join(ev["tyres"])), e(ev["fuel"]),
+                                                    e(ev["tyre_wear"]), e(ev.get("bop") or "?")) + "</li>" for ev in tg["events"])
             n = len(tg["events"])
             pages.append({
-                "path": path, "title": f"Best GT7 {label} cars at {tr['name']} — {NAME}",
-                "description": (f"The best Gran Turismo 7 {label} cars at {tr['name']} under the current BoP, from {n} Daily Race "
-                                f"leaderboard{'s' if n != 1 else ''}: " + ", ".join(names[c["id"]] for c in top[:3]) + "."),
-                "body": (f"<h1>Best {e(label)} cars at {e(tr['name'])}</h1><p>{e(SET_NAMES.get(tr['set'], '').capitalize())}-speed track · "
-                         f"{n} Daily Race{'s' if n != 1 else ''} with leaderboards.</p><ol>"
-                         + "".join(f'<li><a href="car/{e(c["id"])}/">{e(names[c["id"]])}</a> (level {e(c["tier"])})</li>' for c in top)
-                         + f"</ol><h2>Daily Races here</h2><ul>{events}</ul>"),
-                "jsonld": [_crumbs(site_url, [("Tracks", "tracks/"), (f"{tr['name']} · {label}", path)])],
+                "path": path, "title": f"{t.track_title(label, tr['name'])} — {NAME}",
+                "description": t.track_desc(label, tr["name"], n, ", ".join(names[c["id"]] for c in top[:3])),
+                "body": (f"<h1>{t.track_h1(e(label), e(tr['name']))}</h1><p>{t.set_track[tr['set']]} · {t.track_races(n)}</p><ol>"
+                         + "".join(f'<li><a href="car/{e(c["id"])}/">{e(names[c["id"]])}</a> ({t.track_level(e(c["tier"]))})</li>' for c in top)
+                         + f"</ol><h2>{t.track_events}</h2><ul>{events}</ul>"),
+                "jsonld": [_crumbs(site_url, [(t.tracks_h1, "tracks/"), (f"{tr['name']} · {label}", path)])],
                 "lastmod": max(ev["date"] for ev in tg["events"]), "image": image("default")})
-    body = "<h1>Tracks</h1><p>Pick a track and class to see which cars are fastest there.</p>" + "".join(
-        f"<h2>{SET_NAMES[s].capitalize()}-speed tracks</h2><ul>{''.join(items)}</ul>" for s, items in by_set.items() if items)
-    return [{"path": "tracks/", "title": f"Best GT7 cars for every track — {NAME}",
-             "description": "The best Gran Turismo 7 Gr.1–Gr.4 cars for each track, from real Daily Race leaderboards.",
+    body = f"<h1>{t.tracks_h1}</h1><p>{t.tracks_lead}</p>" + "".join(
+        f"<h2>{t.set_heading[s]}</h2><ul>{''.join(items)}</ul>" for s, items in by_set.items() if items)
+    return [{"path": "tracks/", "title": f"{t.tracks_title} — {NAME}", "description": t.tracks_desc,
              "body": body, "jsonld": [], "lastmod": gen, "image": image("default")}] + pages
 
 
@@ -369,8 +364,8 @@ def bop_feed(site: Path, site_url: str) -> str:
         detail = _load(data / "updates" / f"{u['version']}.json") or {"groups": {}}
         link = f"{site_url}update/{u['version']}/"
         html = "".join(f"<h3>{e(labels.get(g, g))}</h3><ul>" + "".join(
-            f'<li><a href="{e(site_url)}car/{e(c["id"])}/">{e(c["name"])}</a>: {e(VERDICT.get(c["verdict"], c["verdict"]))}'
-            + (f" ({e(_delta(c.get('delta') or {}))})" if _delta(c.get("delta") or {}) else "") + "</li>" for c in cars) + "</ul>"
+            f'<li><a href="{e(site_url)}car/{e(c["id"])}/">{e(c["name"])}</a>: {e(EN.verdict.get(c["verdict"], c["verdict"]))}'
+            + (f" ({e(delta)})" if (delta := _delta(c.get("delta"))) else "") + "</li>" for c in cars) + "</ul>"
             for g, cars in detail["groups"].items())
         summary = "; ".join(f"{labels.get(g, g)}: {_counts_sentence(c)}" for g, c in u["counts"].items())
         title = f"GT7 BoP update {u['version']} — {summary}"
@@ -455,23 +450,26 @@ def render(site: Path, out: Path, site_url: str = SITE_URL, og: bool = True, goa
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "data" / "images.json").write_text(json.dumps(pics, separators=(",", ":")), encoding="utf-8")
 
-    pages = build_pages(site, site_url, image, pics)
-    for p in pages:
-        depth = p["path"].count("/")
-        prefix = "../" * depth
-        body = re.sub(r'href="(?!https?:|#|/)([^"]*)"', lambda m, prefix=prefix: f'href="{prefix}{m[1]}"', p["body"]) if depth else p["body"]
-        body = body.replace('<img src="img/', f'<img src="{prefix}img/')
-        html = page_html(shell, prefix, {**p, "url": site_url + p["path"]}, body)
-        target = out / p["path"] / "index.html"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(html, encoding="utf-8")
+    i18n = (site / "js" / "i18n.js").read_text(encoding="utf-8")
+    pages = []
+    for lang, folder in LANG_DIR.items():
+        lang_shell = shell if lang == "en" else localize_shell(shell, i18n, lang)
+        for p in build_pages(site, site_url + folder, image, pics, lang, compare=bool(app)):
+            twins = {code: site_url + other + p["path"] for code, other in LANG_DIR.items()}
+            path = folder + p["path"]
+            html = page_html(lang_shell, "../" * path.count("/"),
+                             {**p, "url": twins[lang], "alternates": {**twins, "x-default": twins["en"]}}, p["body"], lang)
+            target = out / path / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(html, encoding="utf-8")
+            pages.append({**p, "path": path})
     if app:
         shutil.copytree(compare, out / "compare")
         page, html = compare_page(app, site_url, pages[0]["lastmod"], image)
         (out / "compare" / "index.html").write_text(html, encoding="utf-8")
         pages.append(page)
     # 404.html is served at any depth: absolute paths
-    (out / "404.html").write_text(page_html(shell, root, {"title": f"Page not found — {NAME}", "description": HOME_DESC, "noindex": True},
+    (out / "404.html").write_text(page_html(shell, root, {"title": f"Page not found — {NAME}", "description": EN.home_desc, "noindex": True},
                                             '<p class="muted">Loading…</p>'), encoding="utf-8")
     urls = "".join(f"  <url><loc>{e(site_url + p['path'])}</loc><lastmod>{e(p['lastmod'])}</lastmod></url>\n" for p in pages)
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'

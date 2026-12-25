@@ -33,6 +33,14 @@ describe("useCompareParams", () => {
     expect(result.current[0]).toEqual({ ids: ["a", "b"], set: "h" });
   });
 
+  it("keeps ?lang in the link, and drops an unknown one", () => {
+    window.history.replaceState(null, "", "/?ids=a,b&set=m&lang=pt");
+    const { result } = renderHook(() => useCompareParams());
+    act(() => result.current[1]({ set: "h" }));
+    expect(window.location.search).toBe("?ids=a,b&set=h&lang=pt");
+    expect(parseCompareParams("?ids=a&lang=xx")).toEqual({ ids: ["a"], set: "m" });
+  });
+
   it("keeps a valid version", () => {
     window.history.replaceState(null, "", "/?ids=a&set=h&version=v1");
     const { result } = renderHook(() => useCompareParams());

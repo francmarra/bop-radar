@@ -282,3 +282,103 @@ def test_update_week_warns_without_live_data(tmp_path):
     logs = []
     assert update_week(tmp_path, fetch=lambda url: FIXTURE, log=logs.append, ranking=down, class_of=None)
     assert any(m.startswith("warning: week: no live") for m in logs)
+
+
+def _track(tid="circuit-de-spa-francorchamps", **groups):
+    return {"id": tid, "name": tid, "set": "m", "groups": groups}
+
+
+def _hist(*cars, lap_ms=None):
+    """cars: (id, gap_pct or None), best first."""
+    out = {"events": [], "cars": [{"id": cid, "score": .5, "model": .5, "tier": "A", "lb": None if gap is None else {
+        "gap_pct": gap, "laps": 40, "top100": 9, "events": 1}} for cid, gap in cars]}
+    return {**out, "lap_ms": lap_ms} if lap_ms else out
+
+
+def _index(**groups):
+    """group -> {car id: drivetrain}; the maker is "M" and the name is the id."""
+    return {"groups": [{"id": g, "label": g, "cars": [{"id": c, "name": c, "maker": "M", "drivetrain": d, "brief": None} for c, d in cars.items()]}
+                       for g, cars in groups.items()]}
+
+
+def _tbd(start, **kw):
+    return _race(kind="tbd", week="next", category="", start=start, **kw)
+
+
+def test_coming_weeks_are_split_by_start_date():
+    races = [_tbd("2027-01-04"), _tbd("2026-12-28"), _tbd(None), _tbd("2027-01-11"), _tbd("2026-12-28", race="C")]
+    week = build_week(races, TRACKS, INDEX, "d")["weeks"]
+    assert [(w["label"], w.get("start"), len(w["races"])) for w in week] == [
+        ("this", None, 0), ("next", "2026-12-28", 3), ("after", "2027-01-04", 1)]  # no date: next; a third week is dropped
+    assert [w["label"] for w in build_week([_tbd("2026-12-28")], TRACKS, INDEX, "d")["weeks"]] == ["this", "next"]
+    assert build_week([_race()], TRACKS, INDEX, "d")["weeks"][1] == {"label": "next", "races": []}
+
+
+def test_preview_race_lists_the_best_cars_of_both_classes():
+    tracks = [_track(gr3=_hist(("a", 0.0), ("b", 0.5), ("c", None), ("d", None), lap_ms=100000), gr4=_hist(("x", None)))]
+    index = _index(gr3=dict.fromkeys("abcd", "FR"), gr4={"x": "FF"})
+    race = build_week([_tbd("2026-12-28")], tracks, index, "d")["weeks"][1]["races"][0]
+    assert list(race["by_class"]) == ["gr3", "gr4"] and [c["id"] for c in race["by_class"]["gr3"]] == ["a", "b", "c"]
+    a, b, c = race["by_class"]["gr3"]
+    assert (a["gap_s"], b["gap_s"], b["source"], b["drivetrain"], b["laps"]) == (0.0, 0.5, "real", "FR", 40)
+    assert c["source"] == "estimate" and "gap_s" not in c
+    assert race["cars"] == [] and "alternatives" not in race
+    unknown = build_week([_tbd("2026-12-28", track="Special Stage Route X")], tracks, index, "d")["weeks"][1]["races"][0]
+    assert "by_class" not in unknown
+
+
+def test_alternatives_fill_the_list_to_five():
+    names = {"#CAR1": "M main", "#CAR2": "M rare", "#CAR3": "M rarer"}
+    live = {"B": (_rows([(1, 95, 100000), (3, 1, 100100), (2, 4, 100200)]), names)}
+    tracks = [_track(gr3=_hist(("main", 0.0), ("fr1", 0.2), ("fr2", 0.3), ("mr", 1.0), ("rare", 1.1), lap_ms=90000))]
+    index = _index(gr3={"main": "FR", "rare": "FR", "rarer": "4WD", "fr1": "FR", "fr2": "FR", "mr": "MR"})
+    race = build_week([_race()], tracks, index, "d", live)["weeks"][0]["races"][0]
+    assert [c["id"] for c in race["cars"]] == ["main"]
+    alts = race["alternatives"]
+    # on the board with too few laps for a pace, most used first; then the best car of a drivetrain not shown yet; then by rank
+    assert [c["id"] for c in alts] == ["rare", "rarer", "mr", "fr1"]
+    assert [(c["source"], c.get("share"), c["laps"]) for c in alts[:2]] == [("live", 4, 4), ("live", 1, 1)]
+    assert "gap_s" not in alts[0]  # four laps are not a pace
+    assert race["board"] == [{"id": "main", "name": "main", "share": 95}, {"id": "rare", "name": "rare", "share": 4},
+                             {"id": "rarer", "name": "rarer", "share": 1}]
+    assert (alts[2]["source"], alts[2]["gap_s"], alts[2]["drivetrain"]) == ("real", 0.9, "MR")
+
+
+def test_no_alternatives_for_a_full_list_or_without_any():
+    index = _index(gr3=dict.fromkeys("abcdef", "FR"))
+    full = build_week([_race()], [_track(gr3=_hist(*((c, None) for c in "abcdef")))], index, "d")["weeks"][0]["races"][0]
+    assert len(full["cars"]) == 5 and "alternatives" not in full
+    live = {"B": (_rows([(1, 100, 100000)]), {"#CAR1": "M a"})}
+    index = _index(gr3={"a": "FR"})
+    alone = build_week([_race(track="Nowhere Ring")], [], index, "d", live)["weeks"][0]["races"][0]
+    assert [c["id"] for c in alone["cars"]] == ["a"] and "alternatives" not in alone  # no other car in the class
+    empty = build_week([_race(track="Nowhere Ring")], [], index, "d")["weeks"][0]["races"][0]
+    assert empty["cars"] == [] and "alternatives" not in empty
+
+
+def test_a_track_without_history_takes_alternatives_from_the_class_ranking():
+    index = _index(gr3={"a": "FR", "b": "FR", "c": "MR"})
+    for rank, c in enumerate(index["groups"][0]["cars"], 1):
+        c["sets"] = {s: {"rank": 4 - rank if s == "m" else rank} for s in "hml"}  # c, b, a on medium tracks
+    live = {"B": (_rows([(1, 100, 100000)]), {"#CAR1": "M a"})}
+    race = build_week([_race(track="Nowhere Ring")], [], index, "d", live)["weeks"][0]["races"][0]
+    assert [(c["id"], c["source"]) for c in race["alternatives"]] == [("c", "estimate"), ("b", "estimate")]
+    assert all("gap_s" not in c and c["tier"] is None for c in race["alternatives"])
+
+
+def test_gap_in_seconds_uses_the_pace_it_was_measured_against():
+    live = {"B": (_rows([(1, 50, 100000), (2, 50, 101000)]), NAMES)}
+    race = build_week([_race()], TRACKS, INDEX, "d", live)["weeks"][0]["races"][0]
+    assert race["lap_ms"] == 100010  # median of the board's 20 fastest laps
+    assert [c["gap_s"] for c in race["cars"]] == [0.0, 1.0]
+    tracks = [_track(gr3=_hist(("f-type", 0.25), ("genesis", None), lap_ms=140000))]
+    race = build_week([_race()], tracks, INDEX, "d")["weeks"][0]["races"][0]
+    assert race["lap_ms"] == 140000 and race["cars"][0]["gap_s"] == 0.35 and "gap_s" not in race["cars"][1]
+    assert "lap_ms" not in build_week([_race()], TRACKS, INDEX, "d")["weeks"][0]["races"][0]  # tracks.json from before lap_ms
+
+
+def test_gap_can_be_ahead_of_the_reference():
+    # a car with few laps, all near the top, beats the median of the 20 fastest
+    live = {"B": (_rows([(1, 6, 99500), (2, 94, 100000)]), NAMES)}
+    cars = build_week([_race()], TRACKS, INDEX, "d", live)["weeks"][0]["races"][0]["cars"]
+    assert [(c["id"], c["gap_s"]) for c in cars] == [("genesis", -0.5), ("f-type", 0.01)]

@@ -2,6 +2,20 @@
 
 Notable changes, newest first. Daily `data: BoP update` commits are not listed.
 
+## 2026-12-25 — Ten improvements
+- **Weekly guide:** the coming weeks are listed separately, with the best Gr.3 and Gr.4 cars for each track while the class is
+  still unknown. When few cars dominate a race, an Alternatives list completes the top 5.
+- **Gaps in seconds per lap** in the guide and on the track pages (`lap_ms` in `tracks.json`, `gap_s` in `week.json`).
+- **Meta history** (`meta/`): which cars set the top-100 Daily Race laps in Gr.3 and Gr.4, month by month, and **nerf risk**: how
+  often cars with 10 % or more of those laps were made slower by the next BoP. Few updates so far: a risk, not a forecast.
+- **World Series by brand** (`series/`): each brand's position and best Gr.3 car on the six 2026 Manufacturers Cup tracks. The
+  calendar is in `data/series.toml`; the 2027 one had not been announced on 25 December.
+- **Car comparator online** (`compare/`): the React app in `web/` now also builds for the static site, with real race pace. Cars of
+  different classes compare at the BoP each one races with now.
+- The BoP pages show the **new cars** each version brought, including versions that changed no BoP (`new_cars` in `index.json`).
+- **Portuguese pages** of their own under `pt/`, linked to the English ones with `hreflang`. The address decides the language.
+- New step `gt7bop insights`; a failed GitHub Pages deploy is tried a second time before an alert is raised.
+
 ## 2026-12-23 — More real pace in the rankings
 - A BoP change now only ages a car's races on the track type it changed, and tracks raced on an older BoP count as 0.4 of a track instead of nothing. Positions with real pace go from 16 to 41 of 372 with today's data.
 - The source says so: "Real pace, 3 tracks (2 on an older BoP)" (`old_bop` in the data).

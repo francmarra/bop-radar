@@ -1,10 +1,10 @@
-/* GT7 BoP Radar — static SPA with real paths: / · week/ · tracks/ · track/<id>/<g>/ · updates/ · update/<v>/ · car/<id>/ · drag/ · help/ */
+/* GT7 BoP Radar — static SPA with real paths: / · week/ · tracks/ · track/<id>/<g>/ · updates/ · update/<v>/ · car/<id>/ · drag/ · meta/ · series/ · help/ */
 import { t, lang, setLang } from "./i18n.js";
 import { html } from "./format.js";
 import { getIndex, getImages, store } from "./data.js";
 import { app } from "./ui.js";
 import { initTheme, toggleTheme } from "./theme.js";
-import { BASE, pathOf, hashToPath, link, rootPath, shouldIntercept } from "./router.js";
+import { ROOT, pathOf, hashToPath, link, rootPath, shouldIntercept, langOf, setBase, inLang } from "./router.js";
 import { mountSearch } from "./search.js";
 import { homePage } from "./pages/home.js";
 import { rankingPage } from "./pages/ranking.js";
@@ -14,13 +14,14 @@ import { carPage } from "./pages/car.js";
 import { helpPage } from "./pages/help.js";
 import { weekPage } from "./pages/week.js";
 import { dragPage } from "./pages/drag.js";
+import { metaPage } from "./pages/meta.js";
+import { seriesPage } from "./pages/series.js";
 
 function chrome() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
   document.querySelectorAll(".lang button").forEach((b) => { b.classList.toggle("on", b.dataset.lang === lang); b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
-  document.getElementById("theme").setAttribute("aria-label", t("theme_toggle"));
-  document.getElementById("settings-btn").setAttribute("aria-label", t("settings"));
+  for (const [sel, key] of [["#theme", "theme_toggle"], ["#settings-btn", "settings"], ["nav.tabs", "nav_main"], [".lang", "language"]]) document.querySelector(sel).setAttribute("aria-label", t(key));
   q.placeholder = t("find_ph"); qEmpty.dataset.msg = t("find_empty");
 }
 const dlg = document.getElementById("search-dlg"), q = document.getElementById("q"), qList = document.getElementById("q-list"), qEmpty = document.getElementById("q-empty");
@@ -38,15 +39,23 @@ document.querySelector(".lang").onclick = (e) => {
   const l = e.target.dataset.lang;
   if (!l || l === lang) return;
   setLang(l);
+  history.pushState(null, "", inLang(location.pathname, l) + location.search);
   route();
 };
 
+// header links are relative in the HTML (for crawlers); make them absolute, in the current language, for in-app navigation
+const headerPaths = new Map([...document.querySelectorAll("header a[href], footer a[data-t=\"nav_help\"]")].map((a) => [a, rootPath(a.getAttribute("href")).replace(/^pt\//, "")]));
+const headerLinks = () => headerPaths.forEach((path, a) => { a.href = link(path); });
+
 let focusOnRoute = false; // not on first load, so the page starts at the top for everyone
 async function route() {
+  const l = langOf(location.pathname);
+  setBase(l); setLang(l, false);
+  headerLinks();
   const [page, a, b] = pathOf(location.pathname);
   chrome();
   dlg.close(); // choosing a car navigates; browser back also lands here
-  const current = { ranking: "ranking", car: "ranking", week: "week", tracks: "tracks", track: "tracks", update: "updates", updates: "updates", drag: "drag" }[page ?? ""];
+  const current = { ranking: "ranking", car: "ranking", week: "week", tracks: "tracks", track: "tracks", update: "updates", updates: "updates", drag: "drag", meta: "meta", series: "week" }[page ?? ""];
   document.querySelectorAll("nav.tabs a").forEach((x) => {
     const on = x.dataset.page === current;
     x.classList.toggle("on", on);
@@ -63,6 +72,8 @@ async function route() {
     else if (page === "ranking") rankingPage();
     else if (page === "week") await weekPage();
     else if (page === "drag") await dragPage();
+    else if (page === "meta") await metaPage();
+    else if (page === "series") await seriesPage();
     else if (page === "help" || page === "about") helpPage();
     else await homePage();
   } catch (e) {
@@ -71,7 +82,7 @@ async function route() {
   }
   const h1 = app.querySelector("h1");
   // first load keeps the pre-rendered, search-friendly <title>; in-app navigation updates it
-  if (focusOnRoute) document.title = page && h1 ? `${h1.textContent.trim()} — GT7 BoP Radar` : "GT7 BoP Radar";
+  if (focusOnRoute || retitle) document.title = page && h1 ? `${h1.textContent.trim()} — GT7 BoP Radar` : "GT7 BoP Radar";
   if (focusOnRoute && h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
   // GoatCounter (production builds only) counts the first load itself; in-app navigation is counted here
   if (focusOnRoute) window.goatcounter?.count?.({ path: location.pathname, title: document.title });
@@ -81,11 +92,12 @@ async function route() {
 // links shared before the switch to paths (#/car/x) land on the real page
 const legacy = hashToPath(location.hash);
 if (legacy !== null) history.replaceState(null, "", link(legacy));
-// header links are relative in the HTML (for crawlers); make them absolute for in-app navigation
-document.querySelectorAll("header a[href], footer a[data-t=\"nav_help\"]").forEach((a) => { a.href = link(rootPath(a.getAttribute("href"))); });
+// a visitor who prefers Portuguese gets the Portuguese address (a crawler reports English and stays where it is)
+let retitle = /^Page not found/.test(document.title); // 404.html serves pages that are not pre-rendered
+if (lang === "pt" && langOf(location.pathname) === "en") { retitle = true; history.replaceState(null, "", inLang(location.pathname, "pt") + location.search + location.hash); }
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[href]");
-  if (!a || !shouldIntercept(e, a, location.origin, BASE, location.pathname)) return;
+  if (!a || !shouldIntercept(e, a, location.origin, ROOT, location.pathname)) return;
   e.preventDefault();
   if (a.href !== location.href) history.pushState(null, "", a.href);
   route();

@@ -23,3 +23,7 @@ it("thins 34 version labels to at most 8, keeping first and last", () => {
   expect(idx[0]).toBe(0);
   expect(idx.at(-1)).toBe(33);
 });
+
+it("draws a step per version, up to where the next one starts", () => {
+  expect(toPath([1, 3], (i) => i * 10, (v) => v)).toBe("M0 1H10 V3H20");
+});

@@ -1,6 +1,33 @@
-.compare-table-wrap { overflow-x: auto; max-width: 100%; }
-.compare-table { border-collapse: collapse; width: 100%; font-family: var(--mono); background: var(--panel); }
-.compare-table caption { text-align: left; padding: 8px 0; font-family: var(--head); letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--muted); }
-.compare-table th, .compare-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-.compare-table th[scope="row"] { text-align: left; color: var(--muted); font-weight: normal; position: sticky; left: 0; background: var(--panel); }
-.compare-table td.best { color: var(--buff); font-weight: 700; }
+.compare-wrap { position: relative; overflow-x: auto; max-width: 100%; } /* relative: the hidden "best" texts scroll with their cells, not with the page */
+/* the label column stays put while the cars scroll under it; the cars share the rest and never get narrower than --min */
+.compare { --label: 210px; --min: 150px; width: 100%; min-width: calc(var(--label) + var(--cars) * var(--min)); table-layout: fixed; border-collapse: separate; border-spacing: 0; } /* collapsed borders do not follow sticky cells */
+.compare caption { padding-bottom: 14px; text-align: left; font-size: var(--fs-h2); line-height: 1.15; font-weight: 700; font-stretch: 80%; }
+.compare th, .compare td { padding: 10px 14px; border-top: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+.compare thead td { width: var(--label); }
+.compare thead td, .compare th[scope="row"] { position: sticky; left: 0; z-index: 1; background: var(--bg); padding-left: 0; }
+.compare thead th, .compare thead td { border-top: 0; vertical-align: bottom; }
+.compare thead a { display: block; min-height: var(--tap); }
+.compare thead .car-img { max-width: 200px; margin-bottom: 6px; }
+.compare thead b { display: block; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.compare thead small { font-weight: 400; }
+.compare .group th { padding: 26px 0 8px; border-top: 0; font-size: 1rem; font-weight: 600; }
+.compare .group span { position: sticky; left: 0; }
+.compare th[scope="row"] { font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }
+.compare td { color: var(--muted); }
+.compare td small { font-weight: 400; }
+.compare .txt { display: block; font-size: var(--fs-sm); line-height: 1.35; overflow-wrap: anywhere; hyphens: auto; }
+.compare td.best { color: var(--text); font-weight: 700; }
+.compare .star { white-space: pre; }
+.notes { display: grid; gap: 4px; margin-top: 16px; max-width: 78ch; font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 767px) {
+  .compare { --label: 88px; --min: 100px; }
+  .compare th, .compare td { padding: 9px 6px; }
+  .compare th[scope="row"] { padding-left: 0; padding-right: 8px; overflow-wrap: anywhere; hyphens: auto; }
+}
+@media (max-width: 767px) and (min-width: 360px) { .compare { --label: 108px; --min: 104px; } }
+@media (max-width: 767px) { /* tighter, so three cars fit on a phone and only the fourth needs a scroll */
+  .compare.many { --label: 84px; --min: 86px; font-size: .92rem; }
+  .compare.many th, .compare.many td { padding-inline: 4px; } .compare.many th[scope="row"], .compare.many .group th { padding-left: 0; }
+  .compare.many .txt, .compare.many th[scope="row"] { font-stretch: 85%; }
+}
+@media (forced-colors: active) { .compare td.best { outline: 1px solid Highlight; outline-offset: -3px; } }

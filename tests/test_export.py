@@ -114,3 +114,42 @@ def test_export_index_has_power_and_weight(tmp_path):
     car = next(c for c in index["groups"][0]["cars"] if c["id"] == a)
     now = json.loads((cars / f"{a}.json").read_text(encoding="utf-8"))["history"][-1]["sets"]
     assert car["bop"] == {k: [v["power_ps"], v["weight_kg"]] for k, v in now.items()}
+
+
+def _hist(i, group, *versions, changed=True):
+    return {"id": i, "name": i.upper(), "group": group,
+            "history": [{"v": v, "date": f"2026-01-{n:02d}", "changed": changed and n == 1} for n, v in enumerate(versions, 1)]}
+
+
+def test_new_cars_start_after_their_class_newest_version_first():
+    from gt7bop.export import new_cars
+    cars = [_hist("old", "gr3", "1.9", "1.10"), _hist("b", "gr3", "1.10"), _hist("a", "gr3", "1.10"), _hist("late", "gr4", "1.10"),
+            _hist("next", "gr4", "1.11"), _hist("gr1-first", "gr1", "1.11"), _hist("other", "gr3", "1.11")]
+    assert new_cars(cars) == [
+        {"version": "1.11", "date": "2026-01-01", "groups": {"gr3": [{"id": "other", "name": "OTHER"}], "gr4": [{"id": "next", "name": "NEXT"}]}},
+        {"version": "1.10", "date": "2026-01-01", "groups": {"gr3": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}]}}]
+    assert new_cars([]) == []
+
+
+def test_a_car_listed_late_or_renamed_is_not_new():
+    from gt7bop.export import new_cars
+    assert new_cars([_hist("old", "gr3", "1.9"), _hist("renamed", "gr3", "1.10", changed=False)]) == []
+
+
+def test_export_writes_new_cars_and_leaves_updates_alone(tmp_path):
+    import json
+
+    from test_assess import comps, m
+
+    from gt7bop.assess import assess_group
+    from gt7bop.build import build_group
+    from gt7bop.export import export
+    from gt7bop.parse import CarRow, Comparison
+    row = lambda old: CarRow("N", "FR", old, m(690, 460, 1280))
+    # 1.72 only brings Car C (no old values); Car D is listed for the first time but had them
+    added = Comparison("1.71", "2026-08-20", "1.72", "2026-10-15", sets={"m": {"Car C": row({}), "Car D": row(m(690, 460, 1280))}})
+    hist = build_group("gr3", [added, *comps()])
+    export([hist], {"gr3": assess_group(hist)}, tmp_path / "out", tmp_path / "notes")
+    index = json.loads((tmp_path / "out" / "index.json").read_text(encoding="utf-8"))
+    assert index["new_cars"] == [{"version": "1.72", "date": "2026-10-15", "groups": {"gr3": [{"id": "car-c", "name": "Car C"}]}}]
+    assert [u["version"] for u in index["updates"]] == ["1.71", "1.69"]  # 1.72 changed no car

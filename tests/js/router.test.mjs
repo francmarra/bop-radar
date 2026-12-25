@@ -36,6 +36,7 @@ test("only plain clicks on internal page links are intercepted", () => {
   assert.equal(shouldIntercept(ev(), a(o + "/other-project/"), o, b, here), false);
   assert.equal(shouldIntercept(ev(), a(o + "/bop-radar/data/index.json"), o, b, here), false);
   assert.equal(shouldIntercept(ev(), a(o + "/bop-radar/#app"), o, b, here), false);
+  assert.equal(shouldIntercept(ev(), a(o + "/bop-radar/compare/?ids=a,b"), o, b, here), false);
 });
 
 import { rootPath } from "../../site/js/router.js";

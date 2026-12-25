@@ -2,12 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#1a1d21" />
+    <script id="boot">
+      // Runs before first paint. Language: ?lang, then the site's saved choice, then the browser. Theme: the site's saved choice, dark otherwise.
+      (function (d) {
+        var ok = function (l) { return l === "pt" || l === "en" ? l : null; };
+        var lang = ok(new URLSearchParams(location.search).get("lang")), theme;
+        try { theme = localStorage.getItem("theme"); lang = lang || ok(localStorage.getItem("lang")); } catch (e) { /* storage blocked */ }
+        d.classList.add("js");
+        d.lang = lang || (/^pt/i.test(navigator.language || "") ? "pt" : "en");
+        if (theme === "light" || theme === "dark") d.dataset.theme = theme;
+      })(document.documentElement);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Compare cars — GT7 BoP Radar</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='5' fill='%23eef0f2'/%3E%3Cpath d='M5 23 23 5' stroke='%23121417' stroke-width='2.4'/%3E%3Cpath d='M9.7 6l4 6.5h-8zM18.5 22.5l4-6.5h-8z' fill='%23121417'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <title>BoP Radar — Compare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

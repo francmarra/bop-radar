@@ -32,6 +32,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
       - name: Lint and test
         run: |
           uv run ruff check src tests
@@ -45,6 +47,7 @@ jobs:
           uv run gt7bop leaderboards --pages 2 || echo "warning: leaderboards fetch failed, kept stored events (see log)" | tee "$RUNNER_TEMP/leaderboards.txt"
           uv run gt7bop update --refresh
           uv run gt7bop week | tee "$RUNNER_TEMP/week.txt"
+          (uv run gt7bop insights || echo "warning: insights crashed, kept the previous meta.json and series.json") | tee "$RUNNER_TEMP/insights.txt"
       # errors stop here, before bad data is committed or deployed; warnings deploy and raise an alert
       - name: Check data
         id: check
@@ -63,18 +66,34 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data data/leaderboards
           git diff --cached --quiet || git commit -m "data: BoP update $(date -u +%F)" && git push
+      # the comparator only changes with web/: most days this reuses the last build and never needs npm
+      - uses: actions/cache@v4
+        id: web
+        with:
+          path: web/dist
+          key: web-dist-${{ hashFiles('web/**') }}
+      # an extra page: when it can't be built, the data still goes out without compare/ and the alert job says so
+      - name: Build the comparator
+        if: steps.web.outputs.cache-hit != 'true' || hashFiles('web/dist/index.html') == ''
+        continue-on-error: true
+        timeout-minutes: 10
+        working-directory: web
+        run: npm ci --prefer-offline --no-audit --no-fund && npm run build:site
       - name: Build site (pre-rendered pages, sitemap, share images)
         id: render
         run: |
           set -o pipefail
-          uv run --extra render gt7bop render --out dist --images --goatcounter "${{ vars.GOATCOUNTER }}" 2>&1 | tee "$RUNNER_TEMP/render.txt"  # repo variable; empty = no analytics
+          compare=()
+          if [ -f web/dist/index.html ]; then compare=(--compare web/dist)
+          else echo "warning: comparator build failed, compare/ is not published (see log)" | tee "$RUNNER_TEMP/web.txt"; fi
+          uv run --extra render gt7bop render --out dist --images "${compare[@]}" --goatcounter "${{ vars.GOATCOUNTER }}" 2>&1 | tee "$RUNNER_TEMP/render.txt"  # repo variable; empty = no analytics
       - name: Collect report (check + render warnings)
         id: collect
         if: always()
         env:
           CHECK_REPORT: ${{ steps.check.outputs.report }}
         run: |
-          { echo "report<<REPORT_EOF"; [ -n "$CHECK_REPORT" ] && echo "$CHECK_REPORT"; grep -hE '^warning:' "$RUNNER_TEMP/leaderboards.txt" "$RUNNER_TEMP/week.txt" "$RUNNER_TEMP/render.txt" 2>/dev/null || true; echo REPORT_EOF; } >> "$GITHUB_OUTPUT"
+          { echo "report<<REPORT_EOF"; [ -n "$CHECK_REPORT" ] && echo "$CHECK_REPORT"; grep -hE '^warning:' "$RUNNER_TEMP/leaderboards.txt" "$RUNNER_TEMP/week.txt" "$RUNNER_TEMP/insights.txt" "$RUNNER_TEMP/web.txt" "$RUNNER_TEMP/render.txt" 2>/dev/null || true; echo REPORT_EOF; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -84,14 +103,22 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
+      # 2026-12-24 GitHub dropped the connection ("HttpError: other side closed") and the site stayed a day old: try twice, only the second failure counts
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before the second attempt
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
       # 2026-12-13 the Pages CDN served 0-byte JS/CSS after a good deploy: fail (so the alert job opens an issue) if a key file stays empty
       - name: Check the live site
         env:
-          URL: ${{ steps.deployment.outputs.page_url }}
+          URL: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
         run: |
           for f in "" js/router.js js/main.js style.css data/index.json; do
             n=0

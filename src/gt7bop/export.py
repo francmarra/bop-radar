@@ -52,6 +52,24 @@ def _last_change(entries: list[dict]) -> dict | None:
     return None
 
 
+def new_cars(cars: list[dict]) -> list[dict]:
+    """Versions that brought cars to a class, newest first: [{version, date, groups: {gr3: [{id, name}]}}]. cars: car files.
+
+    A car is new when its history starts after the first version known for its class and with a change: a car whose first
+    table already had values from the version before was not new, only listed late (911 RSR (991)) or renamed (V8 Vantage)."""
+    start: dict[str, tuple] = {}
+    for c in cars:
+        v = version_key(c["history"][0]["v"])
+        start[c["group"]] = min(start.get(c["group"], v), v)
+    out: dict[str, dict] = {}
+    for c in sorted(cars, key=lambda c: (c["group"], c["name"])):
+        first = c["history"][0]
+        if first["changed"] and version_key(first["v"]) > start[c["group"]]:
+            n = out.setdefault(first["v"], {"version": first["v"], "date": first["date"], "groups": {}})
+            n["groups"].setdefault(c["group"], []).append({"id": c["id"], "name": c["name"]})
+    return [out[v] for v in sorted(out, key=version_key, reverse=True)]
+
+
 def build_combo_input(histories: list[GroupHistory], assessments: dict[str, dict]) -> dict:
     """rate_combos/rank_by_pace input: the cars still in each group's current BoP list."""
     combo_input: dict[str, dict] = {}
@@ -160,6 +178,7 @@ def export(histories: list[GroupHistory], assessments: dict[str, dict], out: Pat
         _dump(out / "updates" / f"{v}.json", u)
         index["updates"].append({"version": v, "date": u["date"], "balance": u["balance"],
                                  "counts": {g: _counts(lst) for g, lst in u["groups"].items()}})
+    index["new_cars"] = new_cars(list(car_files.values()))
     _dump(out / "index.json", index)
 
 

@@ -2,7 +2,7 @@ import { t } from "../i18n.js";
 import { BASE } from "../router.js";
 import { html } from "../format.js";
 import { load, store, state, groupLabel as gl } from "../data.js";
-import { app, dec, fmtDate, setBadge } from "../ui.js";
+import { app, dec, fmtDate, gapSec, setBadge } from "../ui.js";
 const groupLabel = (id) => gl(store.index, id);
 import { carById as cb } from "../data.js";
 import { carRow } from "../row.js";
@@ -42,17 +42,20 @@ export async function trackPage(id, group) {
   const events = g.events.map((e) => html`<div class="ev"><p><b>${fmtDate(e.date)}</b>, ${t("race_letter", e.race).toLowerCase().replace(/.$/, (x) => x.toUpperCase())}</p>
     <p>${e.tyres.map((x) => html`<span class="tyre ${x.toLowerCase()}">${x}</span>`)}</p>
     <p class="muted small">${t("fuel")} ${e.fuel}, ${t("tyre_wear").toLowerCase()} ${e.tyre_wear}, BoP ${e.bop || "?"}</p></div>`);
+  const gap = (pct) => (g.lap_ms // seconds need the reference lap; the percentage alone is the fallback
+    ? html`<span class="num gap">${gapSec(pct / 100 * g.lap_ms / 1000)}<small>${dec(pct, 2)}%</small></span>`
+    : html`<span class="num">+${dec(pct, 2)}<small>%</small></span>`);
   const rows = g.cars.map((c, i) => {
     const car = carById(c.id) || { name: c.id, maker: "", brief: null };
     const lb = c.lb;
-    return carRow({ href: `${BASE}car/${encodeURIComponent(c.id)}/`, id: c.id, name: car.name, sub: car.maker, pos: i + 1, tier: c.tier, estimate: !lb, end: lb ? html`<span class="num">+${dec(lb.gap_pct, 2)}<small>%</small></span>` : "—" });
+    return carRow({ href: `${BASE}car/${encodeURIComponent(c.id)}/`, id: c.id, name: car.name, sub: car.maker, pos: i + 1, tier: c.tier, estimate: !lb, end: lb ? gap(lb.gap_pct) : "—" });
   });
   const speeds = map?.points.map((p) => p[2]);
   app.innerHTML = html`
     <div class="page-head"><div><p>${setBadge(tr.set)}</p><h1>${tr.name}</h1></div>
       <div class="seg">${Object.keys(tr.groups).map((x) => html`<a class="${x === group ? "on" : ""}"${x === group ? html` aria-current="true"` : ""} href="${BASE}track/${encodeURIComponent(tr.id)}/${encodeURIComponent(x)}/">${groupLabel(x)}</a>`)}</div></div>
     <div class="track-grid">
-      <section aria-labelledby="best-h"><div class="sec-head"><h2 id="best-h">${t("track_cars")}, ${groupLabel(group)}</h2></div><div class="rows">${rows}</div><p class="note">${t("gap_note")}</p></section>
+      <section aria-labelledby="best-h"><div class="sec-head"><h2 id="best-h">${t("track_cars")}, ${groupLabel(group)}</h2></div><div class="rows">${rows}</div><p class="note">${t("gap_note")} ${t("order_note")}</p></section>
       <aside>
         ${map ? html`<section class="panel"><h2>${t("map_title")}</h2>${mapSvg(map.points, `${t("map_title")}: ${tr.name}`)}
           <p class="map-legend" aria-hidden="true"><span>${Math.min(...speeds)} km/h</span><i class="ramp"></i><span>${Math.max(...speeds)} km/h</span></p>

@@ -2,13 +2,14 @@ name: web
 
 on:
   push:
-    paths: ['web/**', '.github/workflows/web.yml']
+    paths: ['web/**', 'site/data/index.json', 'site/data/cars/**', 'site/style.css', '.github/workflows/web.yml']
   pull_request:
-    paths: ['web/**', '.github/workflows/web.yml']
+    paths: ['web/**', 'site/data/index.json', 'site/data/cars/**', 'site/style.css', '.github/workflows/web.yml']
 
 permissions:
   contents: read
 
+# site/: the tests read the real data files and the site's colour tokens
 jobs:
   web:
     runs-on: ubuntu-latest
@@ -27,3 +28,4 @@ jobs:
       - run: npm run typecheck
       - run: npm test -- --run
       - run: npm run build
+      - run: npm run build:site

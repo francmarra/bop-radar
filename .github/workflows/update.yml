@@ -32,6 +32,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
       - name: Lint and test
         run: |
           uv run ruff check src tests
@@ -64,18 +66,27 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data data/leaderboards
           git diff --cached --quiet || git commit -m "data: BoP update $(date -u +%F)" && git push
+      # an extra page: when it can't be built, the data still goes out without compare/ and the alert job says so
+      - name: Build the comparator
+        run: |
+          (cd web && npm ci --prefer-offline --no-audit --no-fund && npm run build:site) || {
+            rm -rf web/dist
+            echo "warning: comparator build failed, compare/ is not published (see log)" | tee "$RUNNER_TEMP/web.txt"
+          }
       - name: Build site (pre-rendered pages, sitemap, share images)
         id: render
         run: |
           set -o pipefail
-          uv run --extra render gt7bop render --out dist --images --goatcounter "${{ vars.GOATCOUNTER }}" 2>&1 | tee "$RUNNER_TEMP/render.txt"  # repo variable; empty = no analytics
+          compare=()
+          if [ -d web/dist ]; then compare=(--compare web/dist); fi
+          uv run --extra render gt7bop render --out dist --images "${compare[@]}" --goatcounter "${{ vars.GOATCOUNTER }}" 2>&1 | tee "$RUNNER_TEMP/render.txt"  # repo variable; empty = no analytics
       - name: Collect report (check + render warnings)
         id: collect
         if: always()
         env:
           CHECK_REPORT: ${{ steps.check.outputs.report }}
         run: |
-          { echo "report<<REPORT_EOF"; [ -n "$CHECK_REPORT" ] && echo "$CHECK_REPORT"; grep -hE '^warning:' "$RUNNER_TEMP/leaderboards.txt" "$RUNNER_TEMP/week.txt" "$RUNNER_TEMP/insights.txt" "$RUNNER_TEMP/render.txt" 2>/dev/null || true; echo REPORT_EOF; } >> "$GITHUB_OUTPUT"
+          { echo "report<<REPORT_EOF"; [ -n "$CHECK_REPORT" ] && echo "$CHECK_REPORT"; grep -hE '^warning:' "$RUNNER_TEMP/leaderboards.txt" "$RUNNER_TEMP/week.txt" "$RUNNER_TEMP/insights.txt" "$RUNNER_TEMP/web.txt" "$RUNNER_TEMP/render.txt" 2>/dev/null || true; echo REPORT_EOF; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

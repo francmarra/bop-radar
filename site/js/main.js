@@ -21,8 +21,7 @@ function chrome() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
   document.querySelectorAll(".lang button").forEach((b) => { b.classList.toggle("on", b.dataset.lang === lang); b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
-  document.getElementById("theme").setAttribute("aria-label", t("theme_toggle"));
-  document.getElementById("settings-btn").setAttribute("aria-label", t("settings"));
+  for (const [sel, key] of [["#theme", "theme_toggle"], ["#settings-btn", "settings"], ["nav.tabs", "nav_main"], [".lang", "language"]]) document.querySelector(sel).setAttribute("aria-label", t(key));
   q.placeholder = t("find_ph"); qEmpty.dataset.msg = t("find_empty");
 }
 const dlg = document.getElementById("search-dlg"), q = document.getElementById("q"), qList = document.getElementById("q-list"), qEmpty = document.getElementById("q-empty");

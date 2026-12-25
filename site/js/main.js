@@ -1,4 +1,4 @@
-/* GT7 BoP Radar — static SPA with real paths: / · week/ · tracks/ · track/<id>/<g>/ · updates/ · update/<v>/ · car/<id>/ · drag/ · help/ */
+/* GT7 BoP Radar — static SPA with real paths: / · week/ · tracks/ · track/<id>/<g>/ · updates/ · update/<v>/ · car/<id>/ · drag/ · meta/ · series/ · help/ */
 import { t, lang, setLang } from "./i18n.js";
 import { html } from "./format.js";
 import { getIndex, getImages, store } from "./data.js";
@@ -14,6 +14,8 @@ import { carPage } from "./pages/car.js";
 import { helpPage } from "./pages/help.js";
 import { weekPage } from "./pages/week.js";
 import { dragPage } from "./pages/drag.js";
+import { metaPage } from "./pages/meta.js";
+import { seriesPage } from "./pages/series.js";
 
 function chrome() {
   document.documentElement.lang = lang;
@@ -46,7 +48,7 @@ async function route() {
   const [page, a, b] = pathOf(location.pathname);
   chrome();
   dlg.close(); // choosing a car navigates; browser back also lands here
-  const current = { ranking: "ranking", car: "ranking", week: "week", tracks: "tracks", track: "tracks", update: "updates", updates: "updates", drag: "drag" }[page ?? ""];
+  const current = { ranking: "ranking", car: "ranking", week: "week", tracks: "tracks", track: "tracks", update: "updates", updates: "updates", drag: "drag", meta: "meta", series: "week" }[page ?? ""];
   document.querySelectorAll("nav.tabs a").forEach((x) => {
     const on = x.dataset.page === current;
     x.classList.toggle("on", on);
@@ -63,6 +65,8 @@ async function route() {
     else if (page === "ranking") rankingPage();
     else if (page === "week") await weekPage();
     else if (page === "drag") await dragPage();
+    else if (page === "meta") await metaPage();
+    else if (page === "series") await seriesPage();
     else if (page === "help" || page === "about") helpPage();
     else await homePage();
   } catch (e) {

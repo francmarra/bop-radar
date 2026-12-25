@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from gt7bop import carimages, check, leaderboards, measured, render, week
+from gt7bop import carimages, check, insights, leaderboards, measured, render, week
 from gt7bop.assess import assess_group
 from gt7bop.build import build_group
 from gt7bop.evaluate import evaluate
@@ -34,6 +34,7 @@ def main(argv: list[str] | None = None) -> None:
     rp.add_argument("--images", action="store_true", help="download/convert official car pictures (needs the render extra)")
     rp.add_argument("--goatcounter", help="GoatCounter site code: adds cookie-free visit counting (deploy builds only)")
     sub.add_parser("week", help="this/next week's Daily Races joined with track ratings -> site/data/week.json")
+    sub.add_parser("insights", help="meta history and World Series by brand -> site/data/meta.json, series.json (offline)")
     sub.add_parser("images", help="map cars to GT7 ids -> data/car_images.toml")
     ck = sub.add_parser("check", help="sanity-check site/data before committing/deploying (exit 1 on errors)")
     ck.add_argument("--baseline", type=Path, help="previous site/data to compare against")
@@ -71,6 +72,10 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.cmd == "week":
         week.update_week(ROOT / "site" / "data")
+        return
+
+    if args.cmd == "insights":
+        insights.update(ROOT)
         return
 
     if args.cmd == "leaderboards":

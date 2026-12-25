@@ -9,7 +9,7 @@ export const I18N = {
     axis_weight: "Weight (kg)",
     movers: (g) => `Biggest changes in ${g}`,
     movers_old: (g, now, v) => `${g} didn't change in ${now}. Its latest changes, in ${v}`,
-    all_tracks: "All tracks", drag_open: "Start a race", see_n_changes: (n) => (n === 1 ? "See the change" : `See all ${n} changes`),
+    all_tracks: "All tracks", see_n_changes: (n) => (n === 1 ? "See the change" : `See all ${n} changes`),
     in_version: (v) => `in ${v}`,
     one_make_note: "Same car for everyone",
     ranking_h1: (g) => `${g} ranking`,
@@ -37,6 +37,12 @@ export const I18N = {
     updates_title: "Every BoP update",
     updates_sub: "How many cars each game version made slower or faster.",
     nav_drag: "Drag race", drag_title: "Drag race", drag_lead: "1000 m from a standing start, in real time. Race different cars, or one car against its own older BoP.", drag_class: "Class", drag_version: (n) => `BoP version of the ${n}`, drag_now: "current", drag_remove: (n) => `Remove ${n}`, drag_add: "Add a car…", drag_no_more: (n) => `No other BoP version of the ${n} to race.`, drag_go: "Start", drag_skip: "Skip to result", drag_again: "Race again", drag_copy: "Copy link", drag_copied: "Link copied.", drag_win: (a, s, m, b) => `${a} wins by ${s} s, ${m} m ahead of ${b}.`, drag_tie: (a, b) => `Dead heat: ${a} and ${b}.`, drag_car: "Drag race this car", drag_note: "0–400 m and 0–1000 m times come from GT ENG!NE car specs, with the BoP for medium tracks. The positions between those points are calculated. Winning here is not winning a race: corners, tyres and slipstream are left out.",
+    // more pages
+    more_title: "More to explore", nav_meta: "Meta", meta_title: "Meta history", meta_card: "Which cars set the top times, month by month.", series_title: "World Series by brand", series_card: "How each brand's best car does on every Manufacturers Cup track.", compare_title: "Compare cars", compare_card: "Two to four cars side by side, at any BoP version.", drag_card: "1000 m from a standing start, in real time.",
+    // weekly guide
+    // BoP page
+    // meta page
+    // world series
     nav_rankings: "Rankings", nav_tracks: "Tracks", nav_about: "About", nav_help: "Help", nav_bop: "BoP", nav_search: "Search", settings: "Settings", close: "Close", skip: "Skip to content", theme_toggle: "Switch light/dark theme",
     loading: "Loading…", load_error: "We couldn't load the data. Check your connection and try again.", retry: "Try again", bop_explain: "BoP (Balance of Performance) is the power and weight adjustment Polyphony makes to keep race cars even.",
     no_change: "no change", search_car: "Search car or maker…", search_track: "Search track…",
@@ -133,7 +139,7 @@ export const I18N = {
     axis_weight: "Peso (kg)",
     movers: (g) => `Maiores mudanças em ${g}`,
     movers_old: (g, now, v) => `${g} não mudou na ${now}. Últimas mudanças, na ${v}`,
-    all_tracks: "Todas as pistas", drag_open: "Fazer uma corrida", see_n_changes: (n) => (n === 1 ? "Ver a alteração" : `Ver as ${n} alterações`),
+    all_tracks: "Todas as pistas", see_n_changes: (n) => (n === 1 ? "Ver a alteração" : `Ver as ${n} alterações`),
     in_version: (v) => `na ${v}`,
     one_make_note: "Carro igual para todos",
     ranking_h1: (g) => `Ranking ${g}`,
@@ -161,6 +167,12 @@ export const I18N = {
     updates_title: "Todas as atualizações de BoP",
     updates_sub: "Quantos carros ficaram mais lentos ou mais rápidos em cada versão do jogo.",
     nav_drag: "Arranque", drag_title: "Corrida de arranque", drag_lead: "1000 m desde parado, em tempo real. Põe carros diferentes a correr, ou um carro contra a sua BoP antiga.", drag_class: "Classe", drag_version: (n) => `Versão de BoP do ${n}`, drag_now: "atual", drag_remove: (n) => `Retirar ${n}`, drag_add: "Juntar um carro…", drag_no_more: (n) => `Não há outra versão de BoP do ${n} para correr.`, drag_go: "Partida", drag_skip: "Saltar para o resultado", drag_again: "Repetir", drag_copy: "Copiar link", drag_copied: "Link copiado.", drag_win: (a, s, m, b) => `${a} ganha por ${s} s, ${m} m à frente do ${b}.`, drag_tie: (a, b) => `Empate: ${a} e ${b}.`, drag_car: "Corrida de arranque", drag_note: "Os tempos de 0–400 m e 0–1000 m vêm das fichas do GT ENG!NE, com a BoP das pistas médias. As posições entre esses pontos são calculadas. Ganhar aqui não é ganhar uma corrida: faltam as curvas, os pneus e o cone de ar.",
+    // mais páginas
+    more_title: "Mais para explorar", nav_meta: "Meta", meta_title: "História do meta", meta_card: "Que carros fazem os melhores tempos, mês a mês.", series_title: "World Series por marca", series_card: "Como o melhor carro de cada marca se dá em cada pista da Manufacturers Cup.", compare_title: "Comparar carros", compare_card: "Dois a quatro carros lado a lado, em qualquer versão da BoP.", drag_card: "1000 m desde parado, em tempo real.",
+    // guia semanal
+    // página BoP
+    // página do meta
+    // world series
     nav_rankings: "Rankings", nav_tracks: "Pistas", nav_about: "Sobre", nav_help: "Ajuda", nav_bop: "BoP", nav_search: "Pesquisa", settings: "Definições", close: "Fechar", skip: "Saltar para o conteúdo", theme_toggle: "Mudar tema claro/escuro",
     loading: "A carregar…", load_error: "Não foi possível carregar os dados. Verifica a ligação e tenta outra vez.", retry: "Tentar outra vez", bop_explain: "O BoP (Balance of Performance) é o ajuste de potência e peso que a Polyphony faz para equilibrar os carros de corrida.",
     no_change: "sem alterações", search_car: "Procurar carro ou marca…", search_track: "Procurar pista…",

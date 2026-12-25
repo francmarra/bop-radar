@@ -192,12 +192,25 @@ def build_pages(site: Path, site_url: str, image, pics: dict[str, list[int]] | N
                   "body": "<h1>Drag race</h1><p>1000 m from a standing start, in real time. Race different cars, or one car against its own "
                           "older BoP. 0–400 m and 0–1000 m times come from GT ENG!NE car specs; the positions in between are calculated.</p>",
                   "jsonld": [], "lastmod": gen, "image": image("default")})
+    for extra in (meta_page(_load(data / "meta.json"), labels, gen, image), series_page(_load(data / "series.json"), gen, image)):
+        if extra:
+            pages.append(extra)
     pages.append({"path": "help/", "title": f"Help and glossary — {NAME}",
                   "description": "How to use GT7 BoP Radar, what BoP, PP, PS/t and levels mean, and where the data comes from.",
                   "body": "<h1>Help</h1><p>Find your car with the search box, read what changed in its BoP history and compare it with "
                           "its class. Levels: S = top 10 %, A = top 35 %, B = top 70 %, C = the rest, based on real Daily Race pace "
                           "when available.</p>", "jsonld": [], "lastmod": gen, "image": image("default")})
     return pages
+
+
+def meta_page(meta: dict | None, labels: dict, gen: str, image) -> dict | None:
+    """meta/: the monthly leaders per class; None while meta.json is missing."""
+    return None
+
+
+def series_page(series: dict | None, gen: str, image) -> dict | None:
+    """series/: the brand table for the Manufacturers Cup tracks; None while series.json is missing."""
+    return None
 
 
 def track_pages(tracks: list[dict], index: dict, labels: dict, site_url: str, gen: str, image) -> list[dict]:

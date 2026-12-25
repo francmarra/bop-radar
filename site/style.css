@@ -201,7 +201,9 @@ a.row:hover { background: var(--hover); text-decoration: none; }
 .leaders a { display: grid; height: 100%; padding: 14px 18px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .leaders a:hover { text-decoration: none; border-color: var(--control-line); }
 .leaders b { font-size: 1.1rem; font-weight: 600; line-height: 1.25; }
-.promo { display: flex; justify-content: space-between; align-items: center; gap: 14px 32px; flex-wrap: wrap; }
+.more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.more a { display: grid; align-content: start; gap: 4px; height: 100%; padding: 16px 18px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.more a:hover { text-decoration: none; border-color: var(--control-line); } .more b { font-size: 1.1rem; font-weight: 600; line-height: 1.25; }
 
 /* car page */
 .car-head { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: center; }
@@ -277,6 +279,12 @@ svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray:
 .clock { margin-left: auto; font-size: 2.2rem; line-height: 1; font-weight: 700; font-stretch: 80%; }
 #drag-status { min-height: 1.5em; margin: 8px 0 14px; font-weight: 600; }
 
+/* weekly guide: next weeks and alternatives */
+
+/* meta history */
+
+/* world series */
+
 /* help */
 .prose { max-width: 70ch; } .prose h2 { margin-bottom: 14px; } .prose p + p { margin-top: 12px; }
 .steps { padding-left: 1.4em; list-style: decimal; } .steps li { margin-bottom: 10px; padding-left: 4px; }
@@ -293,7 +301,7 @@ svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray:
   .xl { display: none; }
   .bop-hero, .track-grid { grid-template-columns: minmax(0, 1fr); }
   .movers { border-left: 0; border-top: 1px solid var(--line); }
-  .leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leaders, .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .races-list > li, .race { grid-template-columns: 62px minmax(0, 1fr); } .races-list > li > :nth-child(3), .race > :nth-child(3) { grid-column: 1 / -1; }
   .letter { font-size: 2.8rem; }
   .car-head { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; } .car-head h1 { font-size: 3.2rem; }
@@ -301,6 +309,7 @@ svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray:
   .figs { grid-template-columns: repeat(3, 1fr); } .figs > div:nth-child(4) { border-left: 0; } .figs > div:nth-child(n+4) { border-top: 1px solid var(--line); }
   .figs.four > div:nth-child(4) { border-left: 1px solid var(--line); border-top: 0; }
 }
+@media (max-width: 1099px) { nav.tabs a[data-page="meta"] { display: none; } } /* home links here too */
 @media (max-width: 919px) { #changes td { white-space: normal; } #changes th, #changes td { padding-inline: 8px; } nav.tabs a[data-page="drag"] { display: none; } } /* no room for a sixth entry: home and car pages link here */
 @media (max-width: 767px) {
   :root { --gut: 16px; --fs-h1: 2.35rem; --fs-h2: 1.4rem; }
@@ -331,6 +340,7 @@ svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray:
   .letter { font-size: 2.6rem; }
   .picks { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .leaders { gap: 12px; } .leaders a { padding: 10px 12px 12px; }
+  .more { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .car-head { grid-template-columns: minmax(0, 1fr); gap: 12px; } .car-head h1 { font-size: 2.8rem; } .car-head .car-img { max-width: 320px; margin: 0 auto; }
   .figs, .figs.four { grid-template-columns: repeat(2, 1fr); } .figs > div, .figs.four > div { padding: 11px 14px; border-left: 0; border-top: 1px solid var(--line); }
   .figs > div:nth-child(-n+2) { border-top: 0; } .figs > div:nth-child(even), .figs.four > div:nth-child(even) { border-left: 1px solid var(--line); }

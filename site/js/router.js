@@ -27,6 +27,7 @@ export function shouldIntercept(e, a, origin, base = BASE, current = "") {
   const u = new URL(a.href);
   if (u.origin !== origin || !u.pathname.startsWith(base)) return false;
   if (u.hash && u.pathname === current) return false; // in-page anchor (skip link)
+  if (u.pathname.startsWith(base + "compare/")) return false; // the comparator is a separate app (web/)
   return !u.pathname.startsWith(base + "data/") && !/\.[a-z0-9]+$/i.test(u.pathname); // pages, not files
 }
 

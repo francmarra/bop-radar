@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "weeks": [
   {
    "label": "this",
@@ -42,19 +42,48 @@
       {
        "id": "atenza-gr-4",
        "name": "Atenza Gr.4",
-       "tier": "A",
+       "tier": "S",
        "source": "live",
-       "laps": 98,
-       "share": 98,
+       "laps": 99,
+       "share": 99,
+       "gap_s": 0.0,
+       "drivetrain": "4WD",
+       "why": {
+        "strengths": [
+         "acceleration"
+        ],
+        "saves_tyres": false
+       }
+      }
+     ],
+     "board": [
+      {
+       "id": "atenza-gr-4",
+       "name": "Atenza Gr.4",
+       "share": 99
+      },
+      {
+       "id": "gt-r-gr-4",
+       "name": "GT-R Gr.4",
+       "share": 1
+      }
+     ],
+     "balance": 1.0,
+     "lap_ms": 96191,
+     "alternatives": [
+      {
+       "id": "gt-r-gr-4",
+       "name": "GT-R Gr.4",
+       "tier": "B",
+       "source": "live",
+       "laps": 1,
+       "share": 1,
        "drivetrain": "4WD",
        "why": {
         "strengths": [],
         "saves_tyres": false
        }
-      }
-     ],
-     "balance": 1.0,
-     "alternatives": [
+      },
       {
        "id": "elantra-n-tc-24",
        "name": "ELANTRA N TC '24",
@@ -65,7 +94,6 @@
        "drivetrain": "FF",
        "why": {
         "strengths": [
-         "acceleration",
          "high-speed cornering"
         ],
         "saves_tyres": false
@@ -79,7 +107,9 @@
        "laps": null,
        "drivetrain": "FR",
        "why": {
-        "strengths": [],
+        "strengths": [
+         "acceleration"
+        ],
         "saves_tyres": false
        }
       },
@@ -92,21 +122,6 @@
        "drivetrain": "MR",
        "why": {
         "strengths": [
-         "high-speed cornering"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
-       "id": "swift-sport-gr-4",
-       "name": "Swift Sport Gr.4",
-       "tier": "S",
-       "source": "estimate",
-       "laps": null,
-       "drivetrain": "FF",
-       "why": {
-        "strengths": [
-         "acceleration",
          "high-speed cornering"
         ],
         "saves_tyres": false
@@ -136,8 +151,9 @@
        "name": "M6 GT3 Endurance Model '16",
        "tier": null,
        "source": "live",
-       "laps": 10,
-       "share": 10,
+       "laps": 11,
+       "share": 11,
+       "gap_s": 0.05,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -151,8 +167,9 @@
        "name": "Prelude Gr.3",
        "tier": null,
        "source": "live",
-       "laps": 59,
-       "share": 59,
+       "laps": 51,
+       "share": 51,
+       "gap_s": 0.17,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -166,8 +183,9 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": null,
        "source": "live",
-       "laps": 22,
-       "share": 22,
+       "laps": 26,
+       "share": 26,
+       "gap_s": 0.21,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -177,29 +195,77 @@
        }
       }
      ],
-     "balance": 2.4,
+     "board": [
+      {
+       "id": "prelude-gr-3",
+       "name": "Prelude Gr.3",
+       "share": 51
+      },
+      {
+       "id": "m6-gt3-sprint-model-16",
+       "name": "M6 GT3 Sprint Model '16",
+       "share": 26
+      },
+      {
+       "id": "m6-gt3-endurance-model-16",
+       "name": "M6 GT3 Endurance Model '16",
+       "share": 11
+      },
+      {
+       "id": "gt-r-nismo-gt3-18",
+       "name": "GT-R NISMO GT3 '18",
+       "share": 4
+      },
+      {
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
+       "share": 3
+      },
+      {
+       "id": "rc-f-gt3-17",
+       "name": "RC F GT3 '17",
+       "share": 2
+      },
+      {
+       "id": "genesis-x-gr3",
+       "name": "Genesis X GR3",
+       "share": 1
+      },
+      {
+       "id": null,
+       "name": "SUZUKI Vision Gran Turismo (Gr.3 Version)",
+       "share": 1
+      },
+      {
+       "id": "gt-race-car-18",
+       "name": "GT Race Car '18",
+       "share": 1
+      }
+     ],
+     "balance": 2.9,
+     "lap_ms": 140358,
      "alternatives": [
       {
-       "id": "911-gt3-r-992-22",
-       "name": "911 GT3 R (992) '22",
+       "id": "gt-r-nismo-gt3-18",
+       "name": "GT-R NISMO GT3 '18",
        "tier": null,
-       "source": "estimate",
-       "laps": null,
-       "drivetrain": "RR",
+       "source": "live",
+       "laps": 4,
+       "share": 4,
+       "drivetrain": "FR",
        "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
+        "strengths": [],
         "saves_tyres": false
        }
       },
       {
-       "id": "296-gt3-23",
-       "name": "296 GT3 '23",
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
        "tier": null,
-       "source": "estimate",
-       "laps": null,
-       "drivetrain": "MR",
+       "source": "live",
+       "laps": 3,
+       "share": 3,
+       "drivetrain": "FR",
        "why": {
         "strengths": [
          "high-speed cornering"
@@ -292,7 +358,6 @@
         "drivetrain": "FF",
         "why": {
          "strengths": [
-          "straight-line speed",
           "high-speed cornering"
          ],
          "saves_tyres": false
@@ -417,7 +482,6 @@
         "drivetrain": "FF",
         "why": {
          "strengths": [
-          "acceleration",
           "low-speed cornering"
          ],
          "saves_tyres": false
@@ -432,7 +496,6 @@
         "drivetrain": "FF",
         "why": {
          "strengths": [
-          "acceleration",
           "low-speed cornering"
          ],
          "saves_tyres": false
@@ -508,16 +571,32 @@
       ],
       "gr4": [
        {
-        "id": "swift-sport-gr-4",
-        "name": "Swift Sport Gr.4",
+        "id": "mazda3-gr-4",
+        "name": "MAZDA3 Gr.4",
         "tier": "S",
-        "source": "estimate",
-        "laps": null,
+        "source": "real",
+        "laps": 8,
+        "gap_s": 0.75,
         "drivetrain": "FF",
         "why": {
          "strengths": [
           "acceleration",
           "high-speed cornering"
+         ],
+         "saves_tyres": false
+        }
+       },
+       {
+        "id": "atenza-gr-4",
+        "name": "Atenza Gr.4",
+        "tier": "S",
+        "source": "real",
+        "laps": 1812,
+        "gap_s": 0.02,
+        "drivetrain": "4WD",
+        "why": {
+         "strengths": [
+          "acceleration"
          ],
          "saves_tyres": false
         }
@@ -532,25 +611,9 @@
         "drivetrain": "FF",
         "why": {
          "strengths": [
-          "acceleration",
           "high-speed cornering"
          ],
          "saves_tyres": false
-        }
-       },
-       {
-        "id": "tt-cup-16",
-        "name": "TT Cup '16",
-        "tier": "S",
-        "source": "estimate",
-        "laps": null,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "acceleration",
-          "high-speed cornering"
-         ],
-         "saves_tyres": true
         }
        }
       ]
@@ -645,16 +708,16 @@
       ],
       "gr4": [
        {
-        "id": "elantra-n-tc-24",
-        "name": "ELANTRA N TC '24",
+        "id": "atenza-gr-4",
+        "name": "Atenza Gr.4",
         "tier": "S",
-        "source": "estimate",
-        "laps": null,
-        "drivetrain": "FF",
+        "source": "real",
+        "laps": 305,
+        "gap_s": 0.04,
+        "drivetrain": "4WD",
         "why": {
          "strengths": [
-          "acceleration",
-          "high-speed cornering"
+          "acceleration"
          ],
          "saves_tyres": false
         }
@@ -673,8 +736,8 @@
         }
        },
        {
-        "id": "swift-sport-gr-4",
-        "name": "Swift Sport Gr.4",
+        "id": "mazda3-gr-4",
+        "name": "MAZDA3 Gr.4",
         "tier": "S",
         "source": "estimate",
         "laps": null,
@@ -759,37 +822,6 @@
       ],
       "gr4": [
        {
-        "id": "tt-cup-16",
-        "name": "TT Cup '16",
-        "tier": "S",
-        "source": "real",
-        "laps": 61,
-        "gap_s": 0.86,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "acceleration",
-          "high-speed cornering"
-         ],
-         "saves_tyres": true
-        }
-       },
-       {
-        "id": "elantra-n-tc-24",
-        "name": "ELANTRA N TC '24",
-        "tier": "S",
-        "source": "estimate",
-        "laps": null,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "acceleration",
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
         "id": "nsx-gr-4",
         "name": "NSX Gr.4",
         "tier": "S",
@@ -799,6 +831,37 @@
         "drivetrain": "MR",
         "why": {
          "strengths": [
+          "high-speed cornering"
+         ],
+         "saves_tyres": false
+        }
+       },
+       {
+        "id": "tt-cup-16",
+        "name": "TT Cup '16",
+        "tier": "S",
+        "source": "real",
+        "laps": 61,
+        "gap_s": 0.86,
+        "drivetrain": "FF",
+        "why": {
+         "strengths": [
+          "high-speed cornering"
+         ],
+         "saves_tyres": true
+        }
+       },
+       {
+        "id": "mazda3-gr-4",
+        "name": "MAZDA3 Gr.4",
+        "tier": "S",
+        "source": "real",
+        "laps": 27,
+        "gap_s": 1.07,
+        "drivetrain": "FF",
+        "why": {
+         "strengths": [
+          "acceleration",
           "high-speed cornering"
          ],
          "saves_tyres": false

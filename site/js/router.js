@@ -17,8 +17,8 @@ export const inLang = (pathname, lang, root = ROOT) => {
 };
 // the comparator is one app for both languages, so the language travels in the query
 export const compareLink = (lang, ids = [], root = ROOT) => {
-  const q = [ids.length ? `ids=${ids.map(encodeURIComponent).join(",")}` : "", lang === "pt" ? "lang=pt" : ""].filter(Boolean).join("&");
-  return `${root}compare/${q ? "?" + q : ""}`;
+  const q = [ids.length ? `ids=${ids.map(encodeURIComponent).join(",")}` : "", `lang=${lang}`].filter(Boolean).join("&");
+  return `${root}compare/?${q}`;
 };
 
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } }; // a stray % must not break routing

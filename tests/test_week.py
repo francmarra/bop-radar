@@ -339,6 +339,8 @@ def test_alternatives_fill_the_list_to_five():
     assert [c["id"] for c in alts] == ["rare", "rarer", "mr", "fr1"]
     assert [(c["source"], c.get("share"), c["laps"]) for c in alts[:2]] == [("live", 4, 4), ("live", 1, 1)]
     assert "gap_s" not in alts[0]  # four laps are not a pace
+    assert race["board"] == [{"id": "main", "name": "main", "share": 95}, {"id": "rare", "name": "rare", "share": 4},
+                             {"id": "rarer", "name": "rarer", "share": 1}]
     assert (alts[2]["source"], alts[2]["gap_s"], alts[2]["drivetrain"]) == ("real", 0.9, "MR")
 
 

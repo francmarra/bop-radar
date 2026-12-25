@@ -113,6 +113,16 @@ def _live_cars(rows: list[dict], names: dict, cars: list[dict]) -> tuple[list[tu
     return paced, mapped((names.get(f"#CAR{code}", str(code)), n, {}) for code, n in counts.most_common() if n < MIN_LAPS)
 
 
+def _board(rows: list[dict], names: dict, cars: list[dict]) -> list[dict]:
+    """Every car on this week's board with its share, however few its laps; id None when we do not know it (meta.py)."""
+    matcher, laps = CarMatcher(cars), Counter(names.get(f"#CAR{c}", str(c)) for c in (r["ranking_stats"]["car_code"] for r in rows))
+    out = []
+    for name, n in laps.most_common():
+        car = matcher.match(name)
+        out.append({"id": car["id"] if car else None, "name": car["name"] if car else name, "share": round(n / len(rows) * 100)})
+    return out
+
+
 def _pick(info: dict, cid: str, tier: str | None, evidence: dict, race: dict) -> dict:
     brief = info.get("brief") or {}
     drivetrain = {"drivetrain": info["drivetrain"]} if info.get("drivetrain") else {}
@@ -197,6 +207,7 @@ def build_week(schedule: list[dict], tracks: list[dict], index: dict, generated:
             paced, rare = ([_pick(infos.get((group, cid), {}), cid, tiers.get(cid), ev, race) for cid, ev in found]
                            for found in _live_cars(rows, names, group_cars))
             race["cars"] = paced[:TOP_N]
+            race["board"] = _board(rows, names, group_cars)
             race["balance"] = effective_cars(list(Counter(r["ranking_stats"]["car_code"] for r in rows).values()))
             lap_ms = round(reference_ms(rows))
         else:

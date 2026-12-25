@@ -27,8 +27,8 @@ test("pages resolve the same under both bases", () => {
   assert.equal(rootPath("/bop-radar/pt/week/", R), "pt/week/"); // main.js drops the pt/
 });
 test("the comparator lives at the root and gets the language in the query", () => {
-  assert.equal(compareLink("en", [], R), "/bop-radar/compare/");
+  assert.equal(compareLink("en", [], R), "/bop-radar/compare/?lang=en");
   assert.equal(compareLink("pt", [], R), "/bop-radar/compare/?lang=pt");
-  assert.equal(compareLink("en", ["a", "b"], R), "/bop-radar/compare/?ids=a,b");
+  assert.equal(compareLink("en", ["a", "b"], R), "/bop-radar/compare/?ids=a,b&lang=en");
   assert.equal(compareLink("pt", ["a"], R), "/bop-radar/compare/?ids=a&lang=pt");
 });

@@ -32,3 +32,13 @@ def test_nothing_to_say_writes_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(insights.series, "build", lambda *a: None)
     assert insights.update(tmp_path, lambda _: None) == []
     assert not (d / "meta.json").exists()
+
+
+def test_a_strong_car_without_a_match_is_reported(tmp_path, monkeypatch):
+    _root(tmp_path)
+    cars = [{"id": None, "name": "HRC Prelude", "share": 46}, {"id": "a", "name": "A", "share": 40}]
+    monkeypatch.setattr(insights.meta, "build", lambda *a: {"groups": {"gr3": {"months": [{"cars": cars}]}}, "nerf": {}})
+    monkeypatch.setattr(insights.series, "build", lambda *a: None)
+    lines = []
+    insights.update(tmp_path, lines.append)
+    assert lines[0] == 'warning: insights: "HRC Prelude" is on the leaderboards but matches none of our cars yet'

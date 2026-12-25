@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ApiError, type CarSummaryDto } from "./api/client";
 import { useCars, useCompare, useHistories } from "./api/queries";
 import { CarPicker } from "./components/CarPicker";
@@ -36,6 +36,19 @@ export default function App() {
     update({ ids: [...ids, ...more.map((c) => c.id)] });
   };
 
+  // The button that starts a comparison disappears with it: keep the keyboard at the result instead of the top of the page.
+  const result = useRef<HTMLElement>(null);
+  const jump = useRef(false);
+  const start = (more: Car[]) => {
+    jump.current = true;
+    add(more);
+  };
+  useEffect(() => {
+    if (!jump.current || !several) return;
+    jump.current = false;
+    result.current?.focus({ preventScroll: true });
+  }, [several]);
+
   const title = several ? ids.map(label).join(" vs ") : t.title;
   useEffect(() => {
     document.title = `${title} — GT7 BoP Radar`;
@@ -62,14 +75,14 @@ export default function App() {
         />
         <Controls set={set} version={version} withVersion={several} common={common} latest={latest} onChange={update} />
 
-        {ids.length === 0 && <StartTop set={set} onPick={add} />}
+        {ids.length === 0 && <StartTop set={set} onPick={start} />}
         {ids.length === 1 && (
           <Status isLoading={cars[0]?.isLoading ?? false} error={only ? null : cars[0]?.error} onRetry={() => void cars[0]?.refetch()} label={t.loading}>
-            {only && <Rivals car={only} set={set} onAdd={(car) => add([car])} />}
+            {only && <Rivals car={only} set={set} onAdd={(car) => start([car])} />}
           </Status>
         )}
         {several && (
-          <section className="sec">
+          <section className="sec" ref={result} tabIndex={-1} aria-label={title}>
             <Status
               isLoading={compare.isLoading}
               error={compare.error}

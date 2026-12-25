@@ -58,19 +58,19 @@ export function gapNotes(races) {
 
 // "Next week" is enough until the preview shows two weeks; then both go by date ("Week of" is hidden on phones)
 export function weekTabs(weeks, t, lang) {
-  const day = (d) => new Intl.DateTimeFormat(lang === "pt" ? "pt-PT" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(d));
+  const day = (d) => new Intl.DateTimeFormat(lang === "pt" ? "pt-PT" : "en-GB", { ...(lang === "pt" ? { day: "2-digit", month: "2-digit" } : { day: "numeric", month: "short" }), timeZone: "UTC" }).format(new Date(d));
   const after = weeks.find((w) => w.label === "after"), dated = (w) => ({ id: w.label, text: day(w.start), of: t("week_of") });
   const next = weeks.find((w) => w.label === "next");
   return [{ id: "this", text: t("this_week") }, ...(after ? [dated(next), dated(after)] : [{ id: "next", text: t("next_week") }])];
 }
 
-// the Action runs daily; older than 7 days means scraping has been failing
 // the race's track page (best cars there for its class) for Gr.1-4 races on a known track; always escaped
 export const trackLink = (r) => {
   const group = r.group || classOptions(r)[0]?.[0];
   return r.track_id && group ? html`<a href="${BASE}track/${encodeURIComponent(r.track_id)}/${encodeURIComponent(group)}/">${r.track}</a>` : html`${r.track}`;
 };
 
+// the Action runs daily; older than 7 days means scraping has been failing
 export function isStale(generated, now = new Date()) {
   const t0 = Date.parse(generated);
   return !Number.isFinite(t0) || now - t0 > 7 * 24 * 3600 * 1000;

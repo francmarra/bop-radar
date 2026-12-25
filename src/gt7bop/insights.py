@@ -29,6 +29,9 @@ def update(root: Path, log=print) -> list[str]:
         except Exception as e:  # noqa: BLE001 — an extra page must not break the daily job
             log(f"warning: insights: kept previous {name} ({e.__class__.__name__}: {e})")
             continue
+        if name == "meta.json" and doc:
+            for car in meta.unmatched(doc):
+                log(f'warning: insights: "{car}" is on the leaderboards but matches none of our cars yet')
         if doc is not None:
             (data / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             written.append(name)

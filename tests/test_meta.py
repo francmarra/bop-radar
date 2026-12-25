@@ -37,8 +37,8 @@ def test_months_newest_first_with_shares_of_every_recorded_lap():
     march, feb = g["months"]
     assert march == {"month": "2026-03", "races": 1, "partial": True, "bop": [], "cars": [{"id": "car-b", "name": "CAR-B", "share": 100}]}
     assert (feb["month"], feb["races"], feb["partial"], feb["bop"]) == ("2026-02", 2, False, ["1.71", "1.72"])
-    # 110 and 75 of 195 laps: the unknown car stays in the total; a car without a top-100 lap is not listed
-    assert [(c["id"], c["share"]) for c in feb["cars"]] == [("car-a", 56), ("car-b", 38)]
+    # 110 and 75 of 195 laps: the unknown car keeps its leaderboard name; a car without a top-100 lap is not listed
+    assert [(c["id"], c["name"], c["share"]) for c in feb["cars"]] == [("car-a", "CAR-A", 56), ("car-b", "CAR-B", 38), (None, "Unknown Car", 5)]
 
 
 def test_at_most_five_cars_and_nothing_at_zero_percent():
@@ -127,3 +127,32 @@ def test_watch_ignores_races_without_measured_shares():
 def test_no_updates_no_watch():
     n = meta.build(_index(), [_race("2026-03-02", {"a": 100})], None, {}, TODAY)["nerf"]
     assert n["cases"] == 0 and "watch" not in n
+
+
+def test_a_car_we_cannot_match_keeps_its_place_under_its_leaderboard_name():
+    """On 15 Dec 2026 the Prelude led Gr.3 for days before our data knew it: the next car must not be crowned instead."""
+    events = [_race("2026-03-02", {"a": 30, "HRC BRAND NEW": 60, "b": 10})]
+    doc = meta.build(_index(UPDATES), events, None, {v: {"groups": {}} for v, _, _ in UPDATES}, TODAY)
+    g = doc["groups"]["gr3"]
+    assert g["months"][0]["cars"] == [{"id": None, "name": "HRC BRAND NEW", "share": 60}, {"id": "car-a", "name": "CAR-A", "share": 30},
+                                      {"id": "car-b", "name": "CAR-B", "share": 10}]
+    assert g["leaders"] == 1 and meta.unmatched(doc) == ["HRC BRAND NEW"]
+    small = meta.build(_index(), [_race("2026-03-02", {"a": 95, "HRC BRAND NEW": 5})], None, {}, TODAY)
+    assert meta.unmatched(small) == []  # too few laps to matter
+
+
+def test_the_watch_reads_the_whole_board_and_survives_an_old_week():
+    last = UPDATES[0] if UPDATES[0][1] > UPDATES[-1][1] else UPDATES[-1]
+    race = {"race": "C", "start": "2026-12-28", "group": "gr3", "cars": [{"id": "car-a", "name": "CAR-A", "source": "live", "share": 20}]}
+    board = [{"id": "car-a", "name": "CAR-A", "share": 20}, {"id": "car-b", "name": "CAR-B", "share": 45}, {"id": None, "name": "NEW", "share": 35}]
+    events = [_race("2026-12-21", {"a": 100})]
+    details = {v: {"groups": {}} for v, _, _ in UPDATES}
+    def cars(r):
+        week = {"weeks": [{"label": "this", "races": [r]}]}
+        return meta.build(_index(UPDATES), events, week, details, TODAY)["nerf"]["watch"]["groups"]["gr3"]["cars"]
+    assert last[1] < "2026-12-21"
+    # the page lists five cars by pace; a popular slower one still counts
+    assert [(c["id"], c["share"]) for c in cars({**race, "board": board})] == [("car-a", 60), ("car-b", 22), (None, 18)]
+    # week.json from before a car was renamed: no KeyError, it keeps the name it had
+    gone = {**race, "cars": [{"id": "gone", "name": "GONE", "source": "live", "share": 80}]}
+    assert (None, "gone") in [(c["id"], c["name"]) for c in cars(gone)]

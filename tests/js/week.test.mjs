@@ -73,7 +73,7 @@ test("weeks are told apart by date only when the preview has two of them", () =>
   assert.deepEqual(weekTabs([{ label: "this", races: [] }, next, after], t, "en"),
     [{ id: "this", text: "This week" }, { id: "next", text: "28 Dec", of: "Week of" }, { id: "after", text: "4 Jan", of: "Week of" }]);
   setLang("pt");
-  assert.deepEqual(weekTabs([{ label: "this", races: [] }, next, after], t, "pt").map((x) => x.text), ["Esta semana", "28/12", "4/01"]);
+  assert.deepEqual(weekTabs([{ label: "this", races: [] }, next, after], t, "pt").map((x) => x.text), ["Esta semana", "28/12", "04/01"]);
   setLang("en");
   assert.deepEqual(weekTabs([], t, "en").map((x) => x.id), ["this", "next"]); // both are always offered
 });

@@ -15,7 +15,7 @@ test("specSheet shows the position and the five headline values", () => {
 
 test("the compare button opens the comparator with this car, as a normal page load", async () => {
   const { shouldIntercept, compareLink } = await import("../../site/js/router.js");
-  assert.equal(compareLink("en", ["genesis-gr-3"], "/bop-radar/"), "/bop-radar/compare/?ids=genesis-gr-3");
+  assert.equal(compareLink("en", ["genesis-gr-3"], "/bop-radar/"), "/bop-radar/compare/?ids=genesis-gr-3&lang=en");
   const a = { target: "", hasAttribute: () => false, href: "https://example.org/bop-radar/compare/?ids=genesis-gr-3" };
   assert.equal(shouldIntercept({ button: 0 }, a, "https://example.org", "/bop-radar/"), false);
 });

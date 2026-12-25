@@ -46,7 +46,8 @@ describe("compare", () => {
 
   it("uses the last version every car has when none is given", async () => {
     expect((await compare("genesis-gr-3,prelude-gr-3")).version).toBe("1.73");
-    expect((await compare("genesis-gr-3,tt-cup-16")).version).toBe("1.72");
+    expect((await compare("genesis-gr-3,tt-cup-16")).version).toBe("1.73"); // it left Gr.4 alone: the 1.72 values still hold
+    expect((await compare("genesis-gr-3,tt-cup-16", { version: "1.72" })).version).toBe("1.72");
   });
 
   it("orders versions by date, not by their text or their place in the file", async () => {
@@ -83,10 +84,25 @@ describe("compare", () => {
     expect(await pace({ version: "1.72" })).toEqual([undefined, undefined]);
   });
 
-  it("across classes, only the car whose BoP is current gets a pace", async () => {
+  it("across classes, every car is shown as it races now", async () => {
     const [genesis, tt] = (await compare("genesis-gr-3,tt-cup-16")).cars;
-    expect(genesis).toMatchObject({ latest: "1.73", pace: undefined });
-    expect(tt).toMatchObject({ latest: "1.72", pace: { rank: 1 } });
+    expect(genesis).toMatchObject({ latest: "1.73", pace: { rank: 1 } });
+    expect(tt).toMatchObject({ latest: "1.73", pace: { rank: 1 } });
+    const old = await compare("genesis-gr-3,tt-cup-16", { version: "1.72" });
+    expect(tt!.stats).toEqual(old.cars[1]!.stats); // carried forward, not invented
+    expect(old.cars.map((c) => c.pace)).toEqual([undefined, undefined]);
+  });
+
+  it("a car new in the last update compares with a class that update left alone", async () => {
+    const r = await compare("prelude-gr-3,tt-cup-16");
+    expect(r.version).toBe("1.73");
+    expect(r.cars.every((c) => c.pace)).toBe(true);
+  });
+
+  it("a car that left its class is not carried forward", async () => {
+    const history = await apiGet<HistoryPointDto[]>("/api/v1/cars/old-gr-4/history", { set: "m" });
+    expect(history.at(-1)!.version).toBe("1.66");
+    expect((await apiGet<HistoryPointDto[]>("/api/v1/cars/tt-cup-16/history", { set: "m" })).at(-1)).toMatchObject({ version: "1.73", changed: false });
   });
 
   it("works for a car without current ranking", async () => {
@@ -97,7 +113,7 @@ describe("compare", () => {
 
   it.each([
     ["genesis-gr-3,nope,nada", {}, 404, "Car(s) not found: nope, nada", { code: "unknown_cars", cars: ["nope", "nada"] }],
-    ["prelude-gr-3,tt-cup-16", {}, 404, "The cars share no BoP version for this set", { code: "no_common_version" }],
+    ["prelude-gr-3,old-gr-4", {}, 404, "The cars share no BoP version for this set", { code: "no_common_version" }],
     ["genesis-gr-3,prelude-gr-3", { version: "1.72" }, 404, "No BoP entry for version '1.72', set 'm': prelude-gr-3", { code: "no_entry", version: "1.72", cars: ["Prelude Gr.3"] }],
     ["genesis-gr-3", {}, 400, "ids must contain 2 to 4 comma-separated car ids", undefined],
     ["genesis-gr-3,genesis-gr-3", {}, 400, "ids must be distinct", undefined],

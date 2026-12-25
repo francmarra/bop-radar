@@ -12,6 +12,15 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  useEffect(() => {
+    // Back and forward can reach an address with another ?lang
+    const onPop = () => {
+      const l = new URLSearchParams(window.location.search).get("lang");
+      if (l === "en" || l === "pt") setState(l);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const setLang = useCallback((l: Lang) => {
     try {
       localStorage.setItem("lang", l); // the site's key: the choice holds on every page

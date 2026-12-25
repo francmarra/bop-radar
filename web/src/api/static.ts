@@ -95,6 +95,17 @@ const notFound = (cars: string[]) => new ApiError(404, `Car(s) not found: ${cars
 const byDate = (a: { date: string; v: string }, b: { date: string; v: string }) =>
   a.date.localeCompare(b.date) || (a.v < b.v ? -1 : a.v > b.v ? 1 : 0);
 const newest = (car: SiteCar): SiteEntry | undefined => [...car.history].sort(byDate).at(-1);
+
+/** A car's BoP over time, oldest first. Its history ends at the last update that touched its class (1.73 left Gr.4 alone), but a car
+    still in the class races on with that BoP. The API stops there; here the last entry is carried forward, so cars of two classes
+    compare as they are now. */
+function timeline(car: SiteCar, index: SiteIndex): SiteEntry[] {
+  const own = [...car.history].sort(byDate);
+  const last = own.at(-1);
+  if (!last || !index.groups.some((g) => g.cars.some((c) => c.id === car.id))) return own;
+  const later = index.updates.filter((u) => u.date > last.date).map((u) => ({ ...last, v: u.version, date: u.date, changed: false }));
+  return [...own, ...later.sort(byDate)];
+}
 const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 const toStats = (s: SetStats): BopStatsDto => ({
@@ -108,9 +119,9 @@ const toStats = (s: SetStats): BopStatsDto => ({
   balance: s.balance ?? "—",
 });
 
-function toPace(car: SiteCar, entry: SiteEntry, set: string): Pace | undefined {
+function toPace(car: SiteCar, entry: SiteEntry, latest: string, set: string): Pace | undefined {
   const now = car.now?.[set];
-  if (!now || newest(car)?.v !== entry.v) return undefined;
+  if (!now || latest !== entry.v) return undefined;
   return {
     rank: now.rank,
     of: entry.of,
@@ -170,9 +181,9 @@ async function carDetail(id: string): Promise<CarDetailDto> {
 }
 
 async function history(id: string, set: string): Promise<HistoryPointDto[]> {
-  const car = await loadCar(id);
+  const [index, car] = await Promise.all([loadIndex(), loadCar(id)]);
   if (!car) throw notFound([id]);
-  return [...car.history].sort(byDate).flatMap((h) => {
+  return timeline(car, index).flatMap((h) => {
     const s = h.sets[set];
     return s
       ? [{ version: h.v, date: h.date, changed: h.changed, pp: s.pp, powerPs: s.power_ps, weightKg: s.weight_kg, rank: s.rank, tier: s.tier }]
@@ -197,16 +208,15 @@ async function compare({ ids, set = "m", version }: Params): Promise<CompareResu
   if (parsed.length < 2 || parsed.length > 4) throw new ApiError(400, "ids must contain 2 to 4 comma-separated car ids");
   if (new Set(parsed).size !== parsed.length) throw new ApiError(400, "ids must be distinct");
 
-  const files = await Promise.all(parsed.map(loadCar));
+  const [index, ...files] = await Promise.all([loadIndex(), ...parsed.map(loadCar)]);
   const missing = parsed.filter((_, i) => !files[i]);
   if (missing.length) throw notFound(missing);
   const found = files as SiteCar[];
 
-  const at = (car: SiteCar, v: string) => car.history.find((h) => h.v === v && h.sets[s]);
+  const lines = new Map(found.map((c) => [c.id, timeline(c, index)]));
+  const at = (car: SiteCar, v: string) => lines.get(car.id)!.find((h) => h.v === v && h.sets[s]);
   const shown =
-    version !== undefined
-      ? String(version)
-      : [...found[0]!.history].sort(byDate).findLast((h) => found.every((c) => at(c, h.v)))?.v;
+    version !== undefined ? String(version) : lines.get(found[0]!.id)!.findLast((h) => found.every((c) => at(c, h.v)))?.v;
   if (shown === undefined) throw new ApiError(404, "The cars share no BoP version for this set", { code: "no_common_version" });
 
   const none = found.filter((c) => !at(c, shown));
@@ -222,14 +232,15 @@ async function compare({ ids, set = "m", version }: Params): Promise<CompareResu
     set: s,
     cars: found.map((c): CompareCar => {
       const entry = at(c, shown)!;
+      const latest = lines.get(c.id)!.at(-1)!.v;
       return {
         id: c.id,
         name: c.name,
         maker: c.maker,
         group: c.group,
         stats: toStats(entry.sets[s]!),
-        latest: newest(c)!.v,
-        pace: toPace(c, entry, s),
+        latest,
+        pace: toPace(c, entry, latest, s),
         traits: toTraits(entry.context),
       };
     }),

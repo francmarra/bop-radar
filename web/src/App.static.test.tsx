@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -59,13 +59,18 @@ describe("race pace", () => {
     expect(await cells("Strengths")).toEqual(["Acceleration", "Acceleration"]);
   });
 
-  it("across classes: no best position, and it says why a car has no pace", async () => {
+  it("across classes: every car as it races now, and no best position", async () => {
     open("?ids=genesis-gr-3,tt-cup-16");
-    expect(await cells("Class position")).toEqual(["—", "1 of 54"]);
-    expect(await cells("Position on PP")).toEqual(["34", "2"]);
-    expect(screen.getByRole("option", { name: "Latest they share (1.72)" })).toBeInTheDocument();
+    expect(await cells("Class position")).toEqual(["1 of 54", "1 of 54"]);
+    expect(screen.getByRole("option", { name: "Latest (1.73)" })).toBeInTheDocument();
     expect(screen.getByText(/^These cars are from different classes/)).toBeInTheDocument();
-    expect(screen.getByText(/^Genesis Gr\.3 has a newer BoP than 1\.72/)).toBeInTheDocument();
+    expect(screen.queryByText(/has a newer BoP than/)).not.toBeInTheDocument();
+  });
+
+  it("with a car that left the game's list: the last version they share, and why there is no pace", async () => {
+    open("?ids=old-gr-4,tt-cup-16");
+    expect(await screen.findByRole("option", { name: "Latest they share (1.66)" })).toBeInTheDocument();
+    expect(screen.getByText(/^TT Cup '16 has a newer BoP than 1\.66/)).toBeInTheDocument();
   });
 });
 
@@ -76,6 +81,7 @@ describe("start", () => {
     await user.click(await screen.findByRole("button", { name: /^Gr\.3/ }));
     expect(window.location.search).toBe("?ids=genesis-gr-3,huracan-gt3-15,prelude-gr-3&set=m");
     expect(await screen.findByRole("table", { name: "BoP 1.73, medium tracks" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Genesis Gr.3 vs Huracán GT3 '15 vs Prelude Gr.3" })).toHaveFocus(); // the button is gone, the keyboard stays at the result
     expect(screen.queryByRole("button", { name: /^Gr\.4/ })).not.toBeInTheDocument(); // a single car is no comparison
   });
 
@@ -159,5 +165,13 @@ describe("Portuguese", () => {
     expect(localStorage.getItem("lang")).toBe("en");
     expect(document.documentElement.lang).toBe("en");
     expect(window.location.search).toBe("?ids=genesis-gr-3,prelude-gr-3&set=m&lang=en");
+  });
+
+  it("follows the address when Back reaches one in another language", async () => {
+    open("?ids=genesis-gr-3,prelude-gr-3&lang=en");
+    await screen.findByRole("table");
+    window.history.replaceState(null, "", "?ids=genesis-gr-3,prelude-gr-3&set=m&lang=pt");
+    act(() => void window.dispatchEvent(new PopStateEvent("popstate")));
+    expect(await screen.findByRole("heading", { level: 1, name: "Comparar carros" })).toBeInTheDocument();
   });
 });

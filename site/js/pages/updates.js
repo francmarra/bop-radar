@@ -1,6 +1,6 @@
 import { t } from "../i18n.js";
 import { updateTotals, withNewCars } from "../bop.js";
-import { BASE } from "../router.js";
+import { BASE, ROOT } from "../router.js";
 import { html, info, verdictArrow } from "../format.js";
 import { load, store, groupLabel } from "../data.js";
 import { app, dec, deltaText, fmtDate } from "../ui.js";
@@ -13,7 +13,7 @@ export function updatesPage() {
   const all = withNewCars(store.index.updates, store.index.new_cars).map((u) => ({ ...u, tot: updateTotals(u.counts) }));
   const max = Math.max(1, ...all.flatMap((u) => [u.tot.buff, u.tot.nerf]));
   const bar = (n) => html`<i style="width:${((n / max) * 82).toFixed(1)}%" aria-hidden="true"></i>`; // 82 %: room for the number beside the longest bar
-  app.innerHTML = html`<div class="page-head"><div><h1>${t("updates_title")}</h1><p class="lead">${t("updates_sub")}</p></div><div class="foot-links"><a class="link-more" href="${BASE}meta/#nerf">${t("nerf_link")}</a><a class="link-more" href="${BASE}updates.xml">${t("rss")}</a></div></div>
+  app.innerHTML = html`<div class="page-head"><div><h1>${t("updates_title")}</h1><p class="lead">${t("updates_sub")}</p></div><div class="foot-links"><a class="link-more" href="${BASE}meta/#nerf">${t("nerf_link")}</a><a class="link-more" href="${ROOT}updates.xml">${t("rss")}</a></div></div>
     <table class="upd"><thead><tr><th>${t("col_version")}</th><th class="wide">${t("col_date")}</th><th><div class="div-bar names"><span>${t("nerf")}</span><span>${t("buff")}</span></div></th><th class="r">${t("mixed")}</th></tr></thead>
     <tbody>${all.map((u) => (!u.counts ? html`<tr><td class="ver">${u.version}</td><td class="muted wide">${fmtDate(u.date)}</td><td colspan="2">${added(u.added)}</td></tr>` : html`<tr data-go><td><a class="ver" href="${BASE}update/${encodeURIComponent(u.version)}/">${u.version}</a></td><td class="muted wide">${fmtDate(u.date)}</td>
       <td><div class="div-bar"><span class="nerf">${u.tot.nerf ? html`<b class="v nerf"><span class="sr">${t("nerf")}: </span>${u.tot.nerf}</b>${bar(u.tot.nerf)}` : ""}</span><span class="buff">${u.tot.buff ? html`${bar(u.tot.buff)}<b class="v buff"><span class="sr">${t("buff")}: </span>${u.tot.buff}</b>` : ""}</span></div>${added(u.added)}</td>

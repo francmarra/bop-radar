@@ -241,7 +241,7 @@ def coming_weeks(weeks: list[dict], labels: dict, t=EN) -> str:
         if w["label"] == "this" or not w["races"]:
             continue
         items = "".join(f"<li>{t.week_race(e(r['race']), e(r['track']))}" + "".join(
-            f". {t.week_if(e(labels.get(g, g)))}: " + ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' for c in cars)
+            f". {t.week_if(e(labels.get(g, g)))}: " + ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' + (f" ({t.series_estimate})" if c.get("source") == "estimate" else "") for c in cars)
             for g, cars in (r.get("by_class") or {}).items()) + "</li>" for r in w["races"])
         out += (f"<h2>{t.week_of(e(t.date(w['start']))) if w.get('start') else t.week_next}</h2>"
                 f"<p>{t.week_tbd}</p><ul>{items}</ul>")
@@ -257,7 +257,7 @@ def _head_row(names) -> str:
 
 
 def _meta_cars(cars: list[dict]) -> str:
-    return ", ".join(f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a> {e(c["share"])}%' for c in cars)
+    return ", ".join((f'<a href="car/{e(c["id"])}/">{e(c["name"])}</a>' if c["id"] else e(c["name"])) + f' {e(c["share"])}%' for c in cars)
 
 
 def meta_page(meta: dict | None, labels: dict, gen: str, image, t=EN) -> dict | None:

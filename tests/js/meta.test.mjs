@@ -46,7 +46,7 @@ test("nerf copy: measured, small sample, a risk and never a prediction", () => {
 test("the lead counts the leaders, in singular and plural", () => {
   assert.match(I18N.en.meta_lead(9, "Gr.3", "October 2025"), /^9 different cars have led Gr\.3 since October 2025\./);
   assert.match(I18N.en.meta_lead(1, "Gr.3", "October 2025"), /^One car has led Gr\.3 every month since October 2025\./);
-  assert.match(I18N.pt.meta_lead(9, "Gr.3", "outubro de 2025"), /^9 carros diferentes lideraram Gr\.3 desde outubro de 2025\./);
+  assert.match(I18N.pt.meta_lead(9, "Gr.3", "outubro de 2025"), /^9 carros diferentes lideraram a classe Gr\.3 desde outubro de 2025\./);
   assert.equal(I18N.en.meta_races(1, true), "1 race so far");
   assert.equal(I18N.pt.meta_races(2), "2 corridas");
 });

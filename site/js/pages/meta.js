@@ -9,14 +9,16 @@ import { monthName, leaders, steps, shareBar, nerfOdds, watchState } from "../me
 
 const TOP = 6; // half a year; all of it would push the nerf section far down on a phone
 let showAll = false;
+// a car the leaderboards know before we do has no page yet: same look, no link
+const href = (c) => (c.id ? html` href="${carHref(c)}"` : "");
 const carHref = (c) => `${BASE}car/${encodeURIComponent(c.id)}/`;
 const label = (g) => groupLabel(store.index, g);
 
 const month = (m) => {
   const first = leaders(m.cars), rest = steps(m.cars).slice(first.length);
   return html`<li><div class="when"><h3>${cap(monthName(m.month, lang))}</h3><span class="muted small">${t("meta_races", m.races, m.partial)}</span>${(m.bop ?? []).map((v) => html`<span class="tag">BoP ${v}</span>`)}</div>
-    <div class="led">${first.map((c) => html`<a href="${carHref(c)}">${carImg(c.id, "s")}<b>${c.name}</b><span class="pos S">${c.share}%</span></a>`)}</div>
-    <div class="split">${shareBar(m.cars)}${rest.length ? html`<ul>${rest.map((c) => html`<li><a href="${carHref(c)}"><i class="${c.cls}" aria-hidden="true"></i><span class="num">${c.share}%</span><span>${c.name}</span></a></li>`)}</ul>` : ""}</div></li>`;
+    <div class="led">${first.map((c) => html`<a${href(c)}>${carImg(c.id, "s")}<b>${c.name}</b><span class="pos S">${c.share}%</span></a>`)}</div>
+    <div class="split">${shareBar(m.cars)}${rest.length ? html`<ul>${rest.map((c) => html`<li><a${href(c)}><i class="${c.cls}" aria-hidden="true"></i><span class="num">${c.share}%</span><span>${c.name}</span></a></li>`)}</ul>` : ""}</div></li>`;
 };
 
 function history(g, id) {
@@ -25,7 +27,7 @@ function history(g, id) {
   app.querySelector("#months").innerHTML = html`<h2 class="sr">${t("meta_months", label(id))}</h2><ol class="months">${shown.map(month)}</ol>
     ${months.length > shown.length ? html`<button type="button" class="btn ghost mt" id="more">${t("meta_all", months.length)}</button>` : ""}`;
   const more = app.querySelector("#more");
-  if (more) more.onclick = () => { showAll = true; history(g, id); app.querySelectorAll(".months > li")[TOP]?.querySelector("a").focus(); };
+  if (more) more.onclick = () => { showAll = true; history(g, id); app.querySelectorAll(".months > li")[TOP]?.querySelector("a[href]")?.focus(); };
 }
 
 function nerfSection(nerf, groups) {
@@ -35,7 +37,7 @@ function nerfSection(nerf, groups) {
   const now = (g) => {
     const s = watchState(w, g), d = w.groups[g];
     return html`<div><h3>${label(g)}${s === "early" ? "" : html` <span class="muted small">${t("meta_races", d.races)}</span>`}</h3>${s === "cars"
-      ? html`<div class="rows">${d.cars.map((c) => carRow({ href: carHref(c), id: c.id, name: c.name, end: html`<span class="num">${c.share}%</span>` }))}</div>`
+      ? html`<div class="rows">${d.cars.map((c) => carRow({ href: c.id && carHref(c), id: c.id, name: c.name, end: html`<span class="num">${c.share}%</span>` }))}</div>`
       : html`<p class="muted">${t(s === "early" ? "nerf_early" : "nerf_none", label(g), s === "early" ? w.since : nerf.threshold)}</p>`}</div>`;
   };
   return html`<section class="sec" id="nerf" aria-labelledby="nerf-h"><h2 id="nerf-h">${t("nerf_title")}</h2>

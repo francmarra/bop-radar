@@ -31,6 +31,7 @@ Pedido pelo Francisco a 25 dez 2026 ("avança com todas as ideias"). Uma base co
 weeks: [{label:"this", races}, {label:"next", start:"2026-12-28", races}, {label:"after", start:"2027-01-04", races}]   # "after" só quando existe
 race (kind "tbd"): by_class: {"gr3": [pick ×3], "gr4": [pick ×3]}                 # ausente se a pista não for conhecida
 race (kind "bop"): lap_ms?, cars: [pick], alternatives: [pick]                    # alternatives só quando len(cars) < 5
+                   board?: [{id, name, share}]                                    # todos os carros da leaderboard desta semana; id null se desconhecido
 pick: {id, name, tier, source: "live"|"real"|"estimate", laps, share?, drivetrain, gap_s?, why?}
 ```
 `gap_s`: segundos por volta para a referência, ausente quando não há medição (estimativas, dados antigos).
@@ -43,7 +44,7 @@ dele é posterior à primeira versão conhecida da classe. `updates` não muda: 
 {generated, groups: {gr3: {races, since, leaders, months: [{month:"2026-12", races, partial, bop:["1.73"], cars:[{id, name, share}]}]}},
  nerf: {threshold: 10, updates, cases, slower, all_cases, all_slower, watch: {since:"1.73", date, groups: {gr3: {races, cars:[{id, name, share}]}}}}}
 ```
-`share`: % das voltas do top 100. `months` do mais recente para o mais antigo; `cars` até 5, por `share`. `leaders`: líderes mensais diferentes.
+`id` é null quando o carro da leaderboard ainda não está nos nossos dados. `share`: % das voltas do top 100. `months` do mais recente para o mais antigo; `cars` até 5, por `share`. `leaders`: líderes mensais diferentes.
 
 `series.json` (novo, `gt7bop insights`)
 ```

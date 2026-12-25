@@ -118,7 +118,7 @@ EN = SimpleNamespace(
     series_title="GT7 Manufacturers Cup: which brand to sign with",
     series_desc=lambda n, season, top:
         f"Which brand is strong on which track? All {n} brands on the {season} Gran Turismo 7 Manufacturers Cup tracks, under the current BoP. "
-        f"Best on average: {top}.",
+        f"Best on average, by our ratings: {top}.",
     series_h1="World Series by brand",
     series_lead=lambda n, season:
         f"Every brand's best Gr.3 car on the {n} tracks of the {season} Manufacturers Cup, with today's BoP. "
@@ -228,7 +228,7 @@ PT = SimpleNamespace(
     meta_desc=lambda led, since:
         f"{led[0].upper()}{led[1:]} nas Daily Races do Gran Turismo 7 desde {since}. Vê quem fez as voltas mais rápidas em cada mês e que carros "
         "estão em risco de nerf.",
-    meta_led=lambda n, group: f"{n} carros diferentes lideraram {group}" if n != 1 else f"um só carro liderou {group}",
+    meta_led=lambda n, group: f"{n} carros diferentes lideraram a classe {group}" if n != 1 else f"um só carro liderou a classe {group}",
     meta_and=" e ",
     meta_h1="História do meta",
     meta_lead=lambda since, led: f"Desde {since}, {led}. Lidera o mês o carro com mais voltas no top 100 das Daily Races.",
@@ -246,7 +246,7 @@ PT = SimpleNamespace(
     series_title="Manufacturers Cup do GT7: que marca escolher",
     series_desc=lambda n, season, top:
         f"Que marca é forte em que pista? As {n} marcas nas pistas da Manufacturers Cup de {season} do Gran Turismo 7, com a BoP atual. "
-        f"Melhores em média: {top}.",
+        f"Melhores em média, segundo a nossa avaliação: {top}.",
     series_h1="World Series por marca",
     series_lead=lambda n, season:
         f"O melhor carro Gr.3 de cada marca nas {n} pistas da Manufacturers Cup de {season}, com a BoP de hoje. "

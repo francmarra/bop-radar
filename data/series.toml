@@ -1,0 +1,56 @@
+# Gran Turismo World Series, Manufacturers Cup Online Qualifiers: the calendar behind the series/ page (`gt7bop insights`).
+#
+# When the next season is announced on gran-turismo.com:
+#   1. change `season`, the two [sources] links, `best_of` and the `makers` list (spelled as on the overview page);
+#   2. rewrite the [[rounds]] in calendar order; `track` is the layout name used in site/data/tracks.json, `short` is the
+#      name for table headers (optional);
+#   3. delete `checked`, which only says when we last looked for the next season's calendar;
+#   4. run `uv run gt7bop insights`: an unknown track, or a brand without a Gr.3 car, stops with a message that names it.
+# [aliases]: maker name in our data = brand name in `makers`. A maker with Gr.3 cars that is in neither place is left out of
+# the table, and the page says so.
+
+season = 2026
+best_of = 5  # rounds that count, out of all [[rounds]]
+checked = 2026-12-25  # no 2027 calendar on this day
+
+makers = [
+  "Alfa Romeo", "Aston Martin", "Audi", "BMW", "Chevrolet", "Citroën", "Dodge", "Ferrari", "Ford", "Genesis", "Honda",
+  "Hyundai", "Jaguar", "Lamborghini", "Lexus", "Mazda", "McLaren", "Mercedes-AMG", "Mitsubishi", "Nissan", "Peugeot",
+  "Porsche", "Renault", "Subaru", "Suzuki", "Toyota", "Volkswagen",
+]
+
+[sources]
+calendar = "https://www.gran-turismo.com/gb/gt7/news/00_4560058.html"
+makers = "https://www.gran-turismo.com/gb/gt7/championships/2026/overview/"
+
+[aliases]
+AMG = "Mercedes-AMG"
+
+[[rounds]]
+date = 2026-01-14
+track = "Michelin Raceway Road Atlanta"
+short = "Road Atlanta"
+
+[[rounds]]
+date = 2026-01-17
+track = "Dragon Trail - Gardens"
+short = "Dragon Trail"
+
+[[rounds]]
+date = 2026-01-21
+track = "Deep Forest Raceway"
+short = "Deep Forest"
+
+[[rounds]]
+date = 2026-01-24
+track = "Nürburgring 24h"
+
+[[rounds]]
+date = 2026-01-28
+track = "Circuit de Spa-Francorchamps"
+short = "Spa"
+
+[[rounds]]
+date = 2026-01-31
+track = "Watkins Glen Long Course"
+short = "Watkins Glen"

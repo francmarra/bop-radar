@@ -25,7 +25,7 @@ describe("CarPicker", () => {
     const { user } = setup();
     await user.type(screen.getByRole("combobox", { name: "Search cars" }), "al");
     expect(await screen.findByRole("option", { name: /155 2\.5 V6 TI '93/ })).toBeInTheDocument();
-    expect(screen.getByRole("option", { name: "155 2.5 V6 TI '93 · Alfa Romeo · gr4" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "155 2.5 V6 TI '93 · Alfa Romeo · Gr.4" })).toBeInTheDocument();
   });
 
   it("does not search with 1 character", async () => {
@@ -167,4 +167,20 @@ describe("CarPicker behaviour", () => {
     await user.keyboard("{ArrowDown}");
     expect(await screen.findByRole("listbox")).toBeInTheDocument();
   });
+});
+
+it("Enter takes the first result that isn't picked yet, without arrows", async () => {
+  const { user, onAdd } = setup([{ id: cars[0]!.id, label: cars[0]!.name }]);
+  await user.type(screen.getByRole("combobox"), "'"); // one character: no search yet
+  await user.type(screen.getByRole("combobox"), "2");
+  await screen.findByRole("option", { name: /963/ });
+  expect(screen.getByRole("combobox")).toHaveAttribute("aria-activedescendant", screen.getByRole("option", { name: /963/ }).id);
+  await user.keyboard("{Enter}");
+  expect(onAdd).toHaveBeenCalledWith(porsche);
+});
+
+it("says when nothing matches", async () => {
+  const { user } = setup();
+  await user.type(screen.getByRole("combobox"), "zzz");
+  expect(await screen.findByText(/^No car found for «zzz»/)).toBeInTheDocument();
 });

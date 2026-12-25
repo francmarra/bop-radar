@@ -1,6 +1,11 @@
-.pp-chart { max-width: 880px; margin: 16px 0 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-.pp-chart svg { display: block; max-width: 100%; height: auto; }
-.pp-chart .axis { stroke: var(--control-line); stroke-width: 1; }
-.pp-chart .tick { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
-.pp-chart .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 0; padding: 0; list-style: none; font-family: var(--mono); font-size: var(--fs-sm); }
-.pp-chart .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 2px; }
+.pp-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 14px 0 0; }
+.pp-chart > svg { display: block; touch-action: pan-y; }
+.pp-chart text { fill: var(--muted); font: 500 15px var(--font); font-stretch: 88%; }
+.pp-chart .grid { stroke: var(--line); }
+.pp-chart .cursor { stroke: var(--control-line); }
+.pp-chart figcaption { font-size: var(--fs-sm); color: var(--muted); }
+.pp-chart figcaption b { color: var(--text); font-weight: 600; }
+.pp-chart ul { display: flex; flex-wrap: wrap; gap: 2px 26px; }
+.pp-chart li { display: inline-flex; align-items: center; gap: 8px; }
+.pp-chart li .num { color: var(--text); }
+@media (max-width: 767px) { .pp-chart ul { display: grid; } .pp-chart li .num { margin-left: auto; } }

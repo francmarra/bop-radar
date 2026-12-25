@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { SetCode } from "../api/queries";
+import type { Lang } from "../lib/i18n";
 
 export interface CompareParams {
   ids: string[];
   set: SetCode;
   version?: string;
+  /** Language asked for in the link; kept in the URL so sharing or reloading doesn't lose it. */
+  lang?: Lang;
 }
 
 const MAX_IDS = 4;
@@ -15,7 +18,8 @@ export function parseCompareParams(search: string): CompareParams {
   const s = q.get("set");
   const set: SetCode = s === "h" || s === "m" || s === "l" ? s : "m";
   const version = q.get("version") || undefined;
-  return version ? { ids, set, version } : { ids, set };
+  const l = q.get("lang");
+  return { ids, set, ...(version && { version }), ...((l === "pt" || l === "en") && { lang: l }) };
 }
 
 export function toSearch(p: CompareParams): string {
@@ -23,6 +27,7 @@ export function toSearch(p: CompareParams): string {
   if (p.ids.length) q.set("ids", p.ids.join(","));
   q.set("set", p.set);
   if (p.version) q.set("version", p.version);
+  if (p.lang) q.set("lang", p.lang);
   return `?${q.toString().replace(/%2C/gi, ",")}`;
 }
 

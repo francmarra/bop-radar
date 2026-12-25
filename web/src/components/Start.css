@@ -1,0 +1,17 @@
+.start-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 16px; }
+.start-top button { display: grid; align-content: start; gap: 4px; width: 100%; height: 100%; padding: 14px 18px 16px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); cursor: pointer; }
+.start-top button:hover { border-color: var(--control-line); }
+.start-top b { font-size: var(--fs-lg); font-weight: 700; font-stretch: 80%; }
+.start-top .muted { font-size: var(--fs-sm); }
+.rivals { max-width: 640px; margin-top: 14px; border-bottom: 1px solid var(--line); }
+.rivals button { display: grid; grid-template-columns: 36px 96px minmax(0, 1fr) 24px var(--tap); gap: 14px; align-items: center; width: 100%; min-height: 68px; padding: 6px 0; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); cursor: pointer; }
+.rivals button:hover { background: var(--hover); }
+.rivals .pos { text-align: right; }
+.rivals .nm { min-width: 0; line-height: 1.3; } .rivals .nm b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.rivals .plus { position: relative; display: grid; place-items: center; height: 32px; width: 32px; justify-self: center; border: 1px solid var(--control-line); border-radius: var(--radius); font-size: var(--fs-lg); line-height: 1; }
+@media (max-width: 1100px) { .start-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .start-top { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rivals button { grid-template-columns: 26px 56px minmax(0, 1fr) 20px var(--tap); gap: 10px; }
+  .rivals .pos { font-size: 1.25rem; }
+}

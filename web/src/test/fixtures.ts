@@ -1,4 +1,4 @@
-import type { CarSummaryDto, CompareDto, HistoryPointDto, UpdateSummaryDto } from "../api/client";
+import type { CarDetailDto, CarSummaryDto, CompareDto, HistoryPointDto, UpdateSummaryDto } from "../api/client";
 
 export const cars: CarSummaryDto[] = [
   { id: "155-2-5-v6-ti-93", name: "155 2.5 V6 TI '93", maker: "Alfa Romeo", group: "gr4", rank: 12, tier: "B", pp: 612.4 },
@@ -26,6 +26,13 @@ export const compare155vs963: CompareDto = {
     },
   ],
 };
+
+export const carDetails: Record<string, CarDetailDto> = Object.fromEntries(
+  compare155vs963.cars.map((c) => [
+    c.id,
+    { id: c.id, name: c.name, maker: c.maker, drivetrain: "MR", group: c.group, latestVersion: "1.71", sets: { m: c.stats }, note: null },
+  ]),
+);
 
 export const histories: Record<string, HistoryPointDto[]> = {
   "155-2-5-v6-ti-93": [

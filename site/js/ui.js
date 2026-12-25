@@ -4,6 +4,8 @@ import { html, num, signed, verdictHtml, levelName } from "./format.js";
 export const app = document.getElementById("app");
 export const verdict = (v) => verdictHtml(v, t);
 export const dec = (v, d = 0) => (lang === "pt" ? num(v, d).replace(".", ",") : num(v, d)); // decimal comma in Portuguese
+// seconds per lap off the reference pace, always signed; what rounds to zero is "+0.00 s"
+export const gapSec = (s) => (typeof s === "number" ? `${Math.round(s * 100) < 0 ? "−" : "+"}${dec(Math.abs(s), 2)} s` : "");
 const TIERS = ["S", "A", "B", "C"], SETS = ["h", "m", "l"], LEVELS = ["low", "medium", "high"];
 export const tierBadge = (x) => (TIERS.includes(x) ? html`<span class="tier ${x}" title="${levelName(x, t)}" aria-label="${levelName(x, t)}">${x}</span>` : "");
 export const setBadge = (s) => (SETS.includes(s) ? html`<span class="set ${s}" title="${t("set_" + s + "_long")}">${t("set_" + s)}</span>` : "");

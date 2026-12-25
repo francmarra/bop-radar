@@ -280,6 +280,21 @@ svg.chart path.m { stroke-dasharray: 7 4; } svg.chart path.l { stroke-dasharray:
 #drag-status { min-height: 1.5em; margin: 8px 0 14px; font-weight: 600; }
 
 /* weekly guide: next weeks and alternatives */
+.gap-note { margin: -6px 0 18px; }
+.row .end .num { white-space: nowrap; } .gap small { display: block; margin: 0; }
+.ifs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin-top: 16px; }
+.ifs .lv, .alts .lv { display: none; }
+.ifs .row { grid-template-columns: 28px 72px minmax(0, 1fr) auto; gap: 12px; padding-right: 0; }
+.alts { margin-top: 22px; padding: 14px 18px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.alts .rows { margin-top: 8px; } .alts .row { grid-template-columns: 72px minmax(0, 1fr); min-height: 56px; }
+@media (max-width: 767px) {
+  .wk-of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ifs { grid-template-columns: minmax(0, 1fr); } .ifs .row { grid-template-columns: 26px 56px minmax(0, 1fr) auto; gap: 10px; }
+  .alts { padding: 12px 12px 4px; } .alts .row { grid-template-columns: 56px minmax(0, 1fr); }
+}
+@media (max-width: 359px) { /* level and gap leave little room for the name */
+  .rows .row { grid-template-columns: 22px 40px minmax(0, 1fr) auto auto; gap: 8px; } .ifs .row { grid-template-columns: 22px 40px minmax(0, 1fr) auto; }
+}
 
 /* meta history */
 

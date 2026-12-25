@@ -64,3 +64,39 @@ test("track list counts events in singular and plural", () => {
   assert.equal(I18N.en.with_data(1), "1 leaderboard event");
   assert.equal(I18N.pt.with_data(3), "3 eventos com leaderboard");
 });
+
+import { weekTabs, classOptions, carFacts, gapNotes } from "../../site/js/week.js";
+test("weeks are told apart by date only when the preview has two of them", () => {
+  setLang("en");
+  const next = { label: "next", start: "2026-12-28", races: [] }, after = { label: "after", start: "2027-01-04", races: [] };
+  assert.deepEqual(weekTabs([{ label: "this", races: [] }, next], t, "en"), [{ id: "this", text: "This week" }, { id: "next", text: "Next week" }]);
+  assert.deepEqual(weekTabs([{ label: "this", races: [] }, next, after], t, "en"),
+    [{ id: "this", text: "This week" }, { id: "next", text: "28 Dec", of: "Week of" }, { id: "after", text: "4 Jan", of: "Week of" }]);
+  setLang("pt");
+  assert.deepEqual(weekTabs([{ label: "this", races: [] }, next, after], t, "pt").map((x) => x.text), ["Esta semana", "28/12", "4/01"]);
+  setLang("en");
+  assert.deepEqual(weekTabs([], t, "en").map((x) => x.id), ["this", "next"]); // both are always offered
+});
+test("a preview race offers the classes it has cars for, Gr.3 first", () => {
+  const cars = [{ id: "a", name: "A" }];
+  assert.deepEqual(classOptions({ by_class: { gr4: cars, gr3: cars } }).map(([g]) => g), ["gr3", "gr4"]);
+  assert.deepEqual(classOptions({ by_class: { gr3: [], gr4: cars } }).map(([g]) => g), ["gr4"]);
+  assert.deepEqual(classOptions({}), []); // unknown track, or data from before by_class
+});
+test("car facts: drivetrain and where the pick comes from", () => {
+  setLang("en");
+  assert.equal(carFacts({ drivetrain: "FF", source: "live", share: 2 }, t), "FF · 2% of the top 100");
+  assert.equal(carFacts({ drivetrain: "4WD", source: "real", laps: 40 }, t), "4WD · Earlier races (40\u00a0laps)");
+  assert.equal(carFacts({ source: "estimate", laps: null }, t), "Estimate"); // old data has no drivetrain
+});
+test("the gap legend only shows with a measured gap in sight", () => {
+  assert.deepEqual(gapNotes([{ cars: [{ source: "live", gap_s: 0 }] }]), ["wk_gap_note"]);
+  assert.deepEqual(gapNotes([{ cars: [], by_class: { gr3: [{ source: "real", gap_s: 0.4 }] } }]), ["wk_gap_note", "order_note"]); // blended with our estimate
+  assert.deepEqual(gapNotes([{ cars: [{}], alternatives: [{ source: "real", gap_s: 0.4 }] }, {}]), []); // alternatives show no gap
+});
+test("a preview race links its track to the first class with cars", () => {
+  assert.match(String(trackLink({ track: "Spa", track_id: "spa", group: null, by_class: { gr3: [{}] } })), /\/track\/spa\/gr3\//);
+});
+test("the copied summary stays about the main cars", () => {
+  assert.ok(!summaryText({ ...race, alternatives: [{ id: "z", name: "Car Z" }] }, "u", t).includes("Car Z"));
+});

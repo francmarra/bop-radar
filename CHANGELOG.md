@@ -2,6 +2,10 @@
 
 Notable changes, newest first. Daily `data: BoP update` commits are not listed.
 
+## 2026-12-26 — A slow source gets another chance
+- When GT ENG!NE does not answer, or answers with a server error, the update tries each page twice more (after 10 and 30 seconds)
+  before it fails. A missing or forbidden page still fails at once.
+
 ## 2026-12-25 — BoP 1.72 in Gr.4
 - GT ENG!NE's page for 1.72 still has the 1.71 table as Gr.4's Mid-speed BoP. The site copied it, so Gr.4 kept its old values on
   mid-speed tracks until 1.73 came out, and then showed 1.73 as a change to 30 cars that it never touched. A table copied from

@@ -69,7 +69,7 @@
       }
      ],
      "balance": 1.0,
-     "lap_ms": 96191,
+     "lap_ms": 96186,
      "alternatives": [
       {
        "id": "gt-r-gr-4",
@@ -167,8 +167,8 @@
        "name": "Prelude Gr.3",
        "tier": null,
        "source": "live",
-       "laps": 50,
-       "share": 50,
+       "laps": 49,
+       "share": 49,
        "gap_s": 0.19,
        "drivetrain": "FR",
        "why": {
@@ -199,7 +199,7 @@
       {
        "id": "prelude-gr-3",
        "name": "Prelude Gr.3",
-       "share": 50
+       "share": 49
       },
       {
        "id": "m6-gt3-sprint-model-16",
@@ -214,11 +214,16 @@
       {
        "id": "gt-r-nismo-gt3-18",
        "name": "GT-R NISMO GT3 '18",
-       "share": 3
+       "share": 4
       },
       {
        "id": "rc-f-gt3-17",
        "name": "RC F GT3 '17",
+       "share": 2
+      },
+      {
+       "id": null,
+       "name": "SUZUKI Vision Gran Turismo (Gr.3 Version)",
        "share": 2
       },
       {
@@ -227,22 +232,12 @@
        "share": 2
       },
       {
-       "id": "genesis-x-gr3",
-       "name": "Genesis X GR3",
-       "share": 1
-      },
-      {
-       "id": null,
-       "name": "SUZUKI Vision Gran Turismo (Gr.3 Version)",
-       "share": 1
-      },
-      {
        "id": "gt-race-car-18",
        "name": "GT Race Car '18",
        "share": 1
       }
      ],
-     "balance": 2.9,
+     "balance": 3.0,
      "lap_ms": 140340,
      "alternatives": [
       {
@@ -250,8 +245,8 @@
        "name": "GT-R NISMO GT3 '18",
        "tier": null,
        "source": "live",
-       "laps": 3,
-       "share": 3,
+       "laps": 4,
+       "share": 4,
        "drivetrain": "FR",
        "why": {
         "strengths": [],

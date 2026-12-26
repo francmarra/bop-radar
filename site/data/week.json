@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "weeks": [
   {
    "label": "this",
@@ -151,9 +151,9 @@
        "name": "M6 GT3 Endurance Model '16",
        "tier": null,
        "source": "live",
-       "laps": 11,
-       "share": 11,
-       "gap_s": 0.07,
+       "laps": 13,
+       "share": 13,
+       "gap_s": 0.1,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -167,8 +167,8 @@
        "name": "Prelude Gr.3",
        "tier": null,
        "source": "live",
-       "laps": 51,
-       "share": 51,
+       "laps": 50,
+       "share": 50,
        "gap_s": 0.19,
        "drivetrain": "FR",
        "why": {
@@ -183,8 +183,8 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": null,
        "source": "live",
-       "laps": 26,
-       "share": 26,
+       "laps": 27,
+       "share": 27,
        "gap_s": 0.23,
        "drivetrain": "FR",
        "why": {
@@ -199,31 +199,31 @@
       {
        "id": "prelude-gr-3",
        "name": "Prelude Gr.3",
-       "share": 51
+       "share": 50
       },
       {
        "id": "m6-gt3-sprint-model-16",
        "name": "M6 GT3 Sprint Model '16",
-       "share": 26
+       "share": 27
       },
       {
        "id": "m6-gt3-endurance-model-16",
        "name": "M6 GT3 Endurance Model '16",
-       "share": 11
+       "share": 13
       },
       {
        "id": "gt-r-nismo-gt3-18",
        "name": "GT-R NISMO GT3 '18",
-       "share": 4
-      },
-      {
-       "id": "beetle-gr-3",
-       "name": "Beetle Gr.3",
        "share": 3
       },
       {
        "id": "rc-f-gt3-17",
        "name": "RC F GT3 '17",
+       "share": 2
+      },
+      {
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
        "share": 2
       },
       {
@@ -250,8 +250,8 @@
        "name": "GT-R NISMO GT3 '18",
        "tier": null,
        "source": "live",
-       "laps": 4,
-       "share": 4,
+       "laps": 3,
+       "share": 3,
        "drivetrain": "FR",
        "why": {
         "strengths": [],
@@ -259,17 +259,15 @@
        }
       },
       {
-       "id": "beetle-gr-3",
-       "name": "Beetle Gr.3",
+       "id": "rc-f-gt3-17",
+       "name": "RC F GT3 '17",
        "tier": null,
        "source": "live",
-       "laps": 3,
-       "share": 3,
+       "laps": 2,
+       "share": 2,
        "drivetrain": "FR",
        "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
+        "strengths": [],
         "saves_tyres": false
        }
       }

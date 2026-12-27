@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "weeks": [
   {
    "label": "this",
@@ -69,7 +69,7 @@
       }
      ],
      "balance": 1.0,
-     "lap_ms": 96186,
+     "lap_ms": 96166,
      "alternatives": [
       {
        "id": "gt-r-gr-4",
@@ -151,9 +151,9 @@
        "name": "M6 GT3 Endurance Model '16",
        "tier": null,
        "source": "live",
-       "laps": 13,
-       "share": 13,
-       "gap_s": 0.1,
+       "laps": 16,
+       "share": 16,
+       "gap_s": 0.18,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -167,9 +167,9 @@
        "name": "Prelude Gr.3",
        "tier": null,
        "source": "live",
-       "laps": 49,
-       "share": 49,
-       "gap_s": 0.19,
+       "laps": 48,
+       "share": 48,
+       "gap_s": 0.22,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -183,9 +183,9 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": null,
        "source": "live",
-       "laps": 27,
-       "share": 27,
-       "gap_s": 0.23,
+       "laps": 26,
+       "share": 26,
+       "gap_s": 0.31,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -199,17 +199,17 @@
       {
        "id": "prelude-gr-3",
        "name": "Prelude Gr.3",
-       "share": 49
+       "share": 48
       },
       {
        "id": "m6-gt3-sprint-model-16",
        "name": "M6 GT3 Sprint Model '16",
-       "share": 27
+       "share": 26
       },
       {
        "id": "m6-gt3-endurance-model-16",
        "name": "M6 GT3 Endurance Model '16",
-       "share": 13
+       "share": 16
       },
       {
        "id": "gt-r-nismo-gt3-18",
@@ -230,15 +230,10 @@
        "id": "beetle-gr-3",
        "name": "Beetle Gr.3",
        "share": 2
-      },
-      {
-       "id": "gt-race-car-18",
-       "name": "GT Race Car '18",
-       "share": 1
       }
      ],
-     "balance": 3.0,
-     "lap_ms": 140340,
+     "balance": 3.1,
+     "lap_ms": 140265,
      "alternatives": [
       {
        "id": "gt-r-nismo-gt3-18",

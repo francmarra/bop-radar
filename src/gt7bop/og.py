@@ -6,8 +6,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
-BG, PANEL, TEXT, MUTED, ACCENT = (13, 15, 18), (21, 25, 30), (238, 241, 244), (169, 178, 189), (225, 6, 0)
-TIER = {"S": (245, 197, 24), "A": (77, 163, 255), "B": (154, 165, 177), "C": (93, 102, 112)}
+# --bg, --text, --muted and the level colours of site/style.css
+BG, TEXT, MUTED = (65, 67, 69), (255, 255, 255), (205, 208, 211)
+TIER = {"S": (217, 198, 255), "A": TEXT, "B": MUTED, "C": (185, 188, 191)}
 FONTS = {
     True: ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf", "/Library/Fonts/Arial Bold.ttf"],
     False: ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "C:/Windows/Fonts/arial.ttf", "/Library/Fonts/Arial.ttf"],
@@ -37,19 +38,17 @@ def _fit(draw, text: str, max_w: int, size: int, bold: bool = True):
 def _card(title: str, lines: list[tuple[str, tuple]], badge: tuple[str, tuple] | None = None, corner: str = "") -> Image.Image:
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((40, 40, W - 40, H - 40), radius=28, fill=PANEL)
-    d.rectangle((40, 40, 56, H - 40), fill=ACCENT)
-    d.text((96, 78), "GT7 BoP Radar", font=load_font(34, True), fill=ACCENT)
+    d.rectangle((96, 132, W - 96, 137), fill=TEXT)
+    d.text((96, 78), "GT7 BoP Radar", font=load_font(34, True), fill=TEXT)
     if corner:
         d.text((W - 96, 78), corner, font=load_font(34), fill=MUTED, anchor="ra")
     x = 96
     if badge:
         letter, colour = badge
-        d.rounded_rectangle((96, 150, 196, 250), radius=18, fill=colour)
-        d.text((146, 200), letter, font=load_font(72, True), fill=(17, 17, 17), anchor="mm")
-        x = 226
+        d.text((96, 206), letter, font=load_font(104, True), fill=colour, anchor="lm")
+        x = 196
     text, font = _fit(d, title, W - 96 - x, 76)
-    d.text((x, 200), text, font=font, fill=TEXT, anchor="lm")
+    d.text((x, 206), text, font=font, fill=TEXT, anchor="lm")
     y = 290
     for line, colour in lines[:4]:
         text, font = _fit(d, line, W - 192, 38, bold=False)

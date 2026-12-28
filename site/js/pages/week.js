@@ -15,12 +15,12 @@ const carHref = (c) => (carId(c) ? `${BASE}car/${encodeURIComponent(carId(c))}/`
 const isMult = (x) => (parseFloat(String(x ?? "").replace(/[^\d.]/g, "")) || 1) !== 1;
 
 // levels: false for a preview race, where the three cars are always top level
-const carRows = (cars, levels = true) => html`<div class="rows">${cars.map((c, i) => carRow({ href: carHref(c), id: carId(c), name: c.name, sub: carFacts(c, t), pos: i + 1, tier: levels ? c.tier : null, estimate: levels && c.source === "estimate",
+const carRows = (cars, levels = true) => html`<div class="rows">${cars.map((c, i) => carRow({ href: carHref(c), id: carId(c), name: c.name, sub: carFacts(c, t), pos: i + 1, tier: levels ? c.tier : null, estimate: levels && c.source === "estimate", grey: c.source === "estimate",
   end: typeof c.gap_s === "number" ? html`<span class="num">${gapSec(c.gap_s)}</span>` : "" }))}</div>`;
 
 // no position, level or gap here: those come from other races and would read as this week's order
 const altRows = (cars) => html`<div class="alts"><h3>${t("alt_title")}</h3><p class="muted small">${t("alt_note")}</p>
-  <div class="rows">${cars.map((c) => carRow({ href: carHref(c), id: carId(c), name: c.name, sub: carFacts(c, t) }))}</div></div>`;
+  <div class="rows">${cars.map((c) => carRow({ href: carHref(c), id: carId(c), name: c.name, sub: carFacts(c, t), grey: c.source === "estimate" }))}</div></div>`;
 
 function body(r) {
   if (r.kind === "bop") {

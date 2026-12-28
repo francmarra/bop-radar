@@ -45,3 +45,25 @@ test("source says when races were run on an older BoP", () => {
   assert.equal(sourceText({ source: "real", tracks: 3, old_bop: 3 }, t), "Ritmo real, 3 pistas (todas com BoP antiga)");
   setLang("en");
 });
+
+test("laneOf: fastest at 0, slowest at 1, by score or by 0-1000 m time", async () => {
+  const { laneOf } = await import("../../site/js/pages/ranking.js");
+  const cars = [[90, 24], [70, 23], [80, undefined]].map(([score, acc_1000]) => ({ sets: { m: { score, acc_1000 } } }));
+  assert.deepEqual(cars.map(laneOf(cars, "m", false)), [0, 1, 0.5]);
+  assert.deepEqual(cars.map(laneOf(cars, "m", true)), [1, 0, undefined]);
+  assert.deepEqual(cars.slice(0, 1).map(laneOf(cars.slice(0, 1), "m", false)), [0]); // one car: no division by zero
+});
+test("rankRow: grey only for estimates in the pace order", async () => {
+  const { rankRow } = await import("../../site/js/pages/ranking.js");
+  const c = { id: "x", name: "X", maker: "M", bop: { m: [309, 1130] }, sets: { m: { rank: 1, tier: "S", source: "estimate", acc_1000: 23, straight_rank: 4 } } };
+  assert.ok(String(rankRow(c, "m", false, "/x/", 0.25)).includes('class="lane is-est" style="--x:0.250"'));
+  assert.ok(!String(rankRow(c, "m", true, "/x/", 0.25)).includes("is-est"));
+  assert.ok(!String(rankRow(c, "m", false, "/x/")).includes("--x")); // no value: an empty lane, not a car at the front
+});
+test("topBoard: the race one car owns the most; none before a board is full", async () => {
+  const { topBoard } = await import("../../site/js/pages/home.js");
+  const races = [{ race: "A", cars: [] }, { race: "B", board: [{ share: 48 }] }, { race: "C", board: [{ share: 99 }] }];
+  assert.equal(topBoard(races).race, "C");
+  assert.equal(topBoard(races.slice(0, 1)), undefined);
+  assert.equal(topBoard([{ race: "D", board: [] }]), undefined);
+});

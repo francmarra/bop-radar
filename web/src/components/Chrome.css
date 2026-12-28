@@ -1,5 +1,5 @@
-.top { display: flex; align-items: center; gap: 28px; min-height: 64px; position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
-.brand { display: inline-flex; align-items: center; gap: 11px; min-height: var(--tap); font-weight: 700; font-stretch: 80%; font-size: 1.28rem; white-space: nowrap; }
+.top { display: flex; align-items: center; gap: 28px; min-height: 64px; position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 11px; min-height: var(--tap); font-weight: 700; font-stretch: 118%; font-size: 1.1rem; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
 .brand svg { flex: none; }
 nav.tabs { display: flex; flex: 1; min-width: 0; align-items: center; align-self: stretch; }
@@ -9,12 +9,12 @@ nav.tabs .ico { display: none; }
 .icon-btn, .lang button { display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); padding: 0 12px; background: none; border: 0; cursor: pointer; font-weight: 600; color: var(--muted); }
 .icon-btn { padding: 0; border: 1px solid var(--line); border-radius: var(--radius); font-size: var(--fs-lg); line-height: 1; }
 .icon-btn:hover { color: var(--text); border-color: var(--control-line); }
-#settings { position: fixed; inset: 60px max(var(--gut), calc((100% - var(--page)) / 2 + var(--gut))) auto auto; margin: 0; padding: 8px; background: var(--panel); color: var(--text); border: 1px solid var(--control-line); border-radius: var(--radius); }
+#settings { position: fixed; inset: 60px var(--gut) auto auto; margin: 0; padding: 8px; background: var(--panel); color: var(--text); border: 1px solid var(--control-line); border-radius: var(--radius); }
 #settings:popover-open { display: flex; gap: 8px; align-items: center; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .lang button.on { background: var(--text); color: var(--bg); }
 
-footer { padding-block: 26px 40px; color: var(--muted); font-size: var(--fs-sm); border-top: 1px solid var(--line); line-height: 1.9; }
+footer { padding-block: 26px 40px; color: var(--muted); font-size: var(--fs-sm); border-top: 3px solid var(--text); line-height: 1.9; }
 footer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--control-line); }
 footer a:hover { color: var(--text); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 22px; }

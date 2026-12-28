@@ -2,6 +2,15 @@
 
 Notable changes, newest first. Daily `data: BoP update` commits are not listed.
 
+## 2026-12-28 — The cars are the marks
+- The official pictures all face left, so in every chart **left is faster**. A car in colour is placed by real laps, in grey by our
+  estimate. Asphalt-grey ground, no boxes, wide titles; the comparator and the share images follow.
+- **Home** opens with who drives what in this week's top 100, one picture per driver, then a start line where scrolling applies the
+  newest BoP: each car stops where its change in PS per tonne ends. With reduced motion it shows the result at once.
+- **Rankings:** a lane per car, at its real distance from the fastest one.
+- The weight and power map moved from the home page to the page of each class's newest BoP. BoP bars and the drag race now run to the left.
+- Design: `docs/superpowers/specs/2026-12-28-car-marks-design.md`.
+
 ## 2026-12-26 — A slow source gets another chance
 - When GT ENG!NE does not answer, or answers with a server error, the update tries each page twice more (after 10 and 30 seconds)
   before it fails. A missing or forbidden page still fails at once.

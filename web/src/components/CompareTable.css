@@ -1,7 +1,7 @@
 .compare-wrap { position: relative; overflow-x: auto; max-width: 100%; } /* relative: the hidden "best" texts scroll with their cells, not with the page */
 /* the label column stays put while the cars scroll under it; the cars share the rest and never get narrower than --min */
 .compare { --label: 210px; --min: 150px; width: 100%; min-width: calc(var(--label) + var(--cars) * var(--min)); table-layout: fixed; border-collapse: separate; border-spacing: 0; } /* collapsed borders do not follow sticky cells */
-.compare caption { padding-bottom: 14px; text-align: left; font-size: var(--fs-h2); line-height: 1.15; font-weight: 700; font-stretch: 80%; }
+.compare caption { padding-bottom: 14px; text-align: left; font-size: var(--fs-h2); line-height: 1.15; font-weight: 700; font-stretch: var(--display); letter-spacing: -.02em; }
 .compare th, .compare td { padding: 10px 14px; border-top: 1px solid var(--line); text-align: left; vertical-align: baseline; }
 .compare thead td { width: var(--label); }
 .compare thead td, .compare th[scope="row"] { position: sticky; left: 0; z-index: 1; background: var(--bg); padding-left: 0; }

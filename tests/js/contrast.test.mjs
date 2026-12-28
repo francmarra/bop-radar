@@ -24,12 +24,12 @@ for (const [name, theme] of [["dark", dark], ["light", light]]) {
   for (const fg of ["text", "muted", "buff", "nerf", "mixed"]) {
     for (const bg of ["bg", "panel", "panel-2"]) check(fg, bg, 4.5);
   }
-  // tier/set colours are used as text on panels
+  // tier/set colours are used as text, on the page itself since the boxes are gone
   for (const fg of ["s", "a", "b", "c", "h", "m", "l"]) {
-    for (const bg of ["panel", "panel-2"]) check(fg, bg, 4.5);
+    for (const bg of ["bg", "panel", "panel-2"]) check(fg, bg, 4.5);
   }
   for (const bg of ["bg", "panel", "panel-2", "hover"]) check("focus", bg, 3);
-  for (const bg of ["panel", "panel-2"]) check("control-line", bg, 3);
+  for (const bg of ["bg", "panel", "panel-2"]) check("control-line", bg, 3);
 }
 
 test("no font size below 15px / .8333rem", () => {

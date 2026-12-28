@@ -26,7 +26,7 @@ function detail(m, s) {
       <span class="pos ${r.pos === 1 ? "S" : ""}"><span class="sr">${t("position")} </span>${r.pos}<span class="sfx">${estMark(r)}</span></span>
       <div class="ws-track"><h3><a href="${BASE}track/${encodeURIComponent(rd.track_id)}/gr3/">${rd.track}</a></h3>
         <small class="muted">${t("ws_round", rd.n, fmtDate(rd.date))}${out.has(i) ? `, ${t("ws_out")}` : ""}</small></div>
-      <a class="ws-car" href="${BASE}car/${encodeURIComponent(r.id)}/">${carImg(r.id, "s")}<span><b>${r.name}</b><small class="muted">${t("level_x", r.tier)}, ${source(r)}</small></span></a></li>`; })}</ol>`;
+      <a class="ws-car${r.real ? "" : " is-est"}" href="${BASE}car/${encodeURIComponent(r.id)}/">${carImg(r.id, "s")}<span><b>${r.name}</b><small class="muted">${t("level_x", r.tier)}, ${source(r)}</small></span></a></li>`; })}</ol>`;
 }
 
 // phones keep position, brand and average: the six tracks are in the detail above

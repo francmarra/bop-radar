@@ -1,31 +1,13 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-29",
  "weeks": [
   {
    "label": "this",
    "races": [
     {
      "race": "A",
-     "start": "2026-12-21",
-     "track": "SUGO International Racing Course",
-     "course_id": "",
-     "category": "Specified Car",
-     "kind": "one-make",
-     "car": "Toyota Prius Z Plug-in Hybrid '23",
-     "tyres": [
-      "CS"
-     ],
-     "fuel": "x1",
-     "tyre_wear": "x1",
-     "group": null,
-     "track_set": "m",
-     "track_id": "sugo-international-racing-course",
-     "cars": []
-    },
-    {
-     "race": "B",
-     "start": "2026-12-21",
-     "track": "Red Bull Ring",
+     "start": "2026-12-28",
+     "track": "Mount Panorama Motor Racing Circuit",
      "course_id": "",
      "category": "Gr.4",
      "kind": "bop",
@@ -36,22 +18,36 @@
      "fuel": "x1",
      "tyre_wear": "x1",
      "group": "gr4",
-     "track_set": "m",
-     "track_id": "red-bull-ring",
+     "track_set": "h",
+     "track_id": "mount-panorama-motor-racing-circuit",
      "cars": [
       {
        "id": "atenza-gr-4",
        "name": "Atenza Gr.4",
-       "tier": "S",
+       "tier": "A",
        "source": "live",
-       "laps": 99,
-       "share": 99,
-       "gap_s": 0.0,
+       "laps": 84,
+       "share": 84,
+       "gap_s": 0.03,
        "drivetrain": "4WD",
        "why": {
         "strengths": [
-         "acceleration"
+         "straight-line speed"
         ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "gt-r-gr-4",
+       "name": "GT-R Gr.4",
+       "tier": "B",
+       "source": "live",
+       "laps": 12,
+       "share": 12,
+       "gap_s": 0.52,
+       "drivetrain": "4WD",
+       "why": {
+        "strengths": [],
         "saves_tyres": false
        }
       }
@@ -60,25 +56,30 @@
       {
        "id": "atenza-gr-4",
        "name": "Atenza Gr.4",
-       "share": 99
+       "share": 84
       },
       {
        "id": "gt-r-gr-4",
        "name": "GT-R Gr.4",
-       "share": 1
+       "share": 12
+      },
+      {
+       "id": "viper-gr-4",
+       "name": "Viper Gr.4",
+       "share": 4
       }
      ],
-     "balance": 1.0,
-     "lap_ms": 96166,
+     "balance": 1.4,
+     "lap_ms": 133986,
      "alternatives": [
       {
-       "id": "gt-r-gr-4",
-       "name": "GT-R Gr.4",
-       "tier": "B",
+       "id": "viper-gr-4",
+       "name": "Viper Gr.4",
+       "tier": "C",
        "source": "live",
-       "laps": 1,
-       "share": 1,
-       "drivetrain": "4WD",
+       "laps": 4,
+       "share": 4,
+       "drivetrain": "FR",
        "why": {
         "strengths": [],
         "saves_tyres": false
@@ -100,28 +101,15 @@
        }
       },
       {
-       "id": "86-gr-4",
-       "name": "86 Gr.4",
-       "tier": "A",
-       "source": "estimate",
-       "laps": null,
-       "drivetrain": "FR",
-       "why": {
-        "strengths": [
-         "acceleration"
-        ],
-        "saves_tyres": false
-       }
-      },
-      {
        "id": "4c-gr-4",
        "name": "4C Gr.4",
-       "tier": "B",
+       "tier": "A",
        "source": "estimate",
        "laps": null,
        "drivetrain": "MR",
        "why": {
         "strengths": [
+         "straight-line speed",
          "high-speed cornering"
         ],
         "saves_tyres": false
@@ -130,34 +118,34 @@
      ]
     },
     {
-     "race": "C",
-     "start": "2026-12-21",
-     "track": "Autumn Ring - West",
-     "course_id": "1362",
+     "race": "B",
+     "start": "2026-12-28",
+     "track": "WeatherTech Raceway Laguna Seca",
+     "course_id": "",
      "category": "Gr.3",
      "kind": "bop",
      "car": null,
      "tyres": [
-      "RS"
+      "RM"
      ],
-     "fuel": "x2",
-     "tyre_wear": "x4",
+     "fuel": "x1",
+     "tyre_wear": "x1",
      "group": "gr3",
-     "track_set": "m",
-     "track_id": null,
+     "track_set": "l",
+     "track_id": "weathertech-raceway-laguna-seca",
      "cars": [
       {
-       "id": "m6-gt3-endurance-model-16",
-       "name": "M6 GT3 Endurance Model '16",
-       "tier": null,
+       "id": "m6-gt3-sprint-model-16",
+       "name": "M6 GT3 Sprint Model '16",
+       "tier": "S",
        "source": "live",
-       "laps": 16,
-       "share": 16,
-       "gap_s": 0.18,
+       "laps": 61,
+       "share": 61,
+       "gap_s": 0.1,
        "drivetrain": "FR",
        "why": {
         "strengths": [
-         "high-speed cornering"
+         "low-speed cornering"
         ],
         "saves_tyres": false
        }
@@ -165,31 +153,29 @@
       {
        "id": "prelude-gr-3",
        "name": "Prelude Gr.3",
-       "tier": null,
+       "tier": "S",
        "source": "live",
-       "laps": 48,
-       "share": 48,
-       "gap_s": 0.22,
+       "laps": 14,
+       "share": 14,
+       "gap_s": 0.24,
        "drivetrain": "FR",
        "why": {
-        "strengths": [
-         "high-speed cornering"
-        ],
+        "strengths": [],
         "saves_tyres": false
        }
       },
       {
-       "id": "m6-gt3-sprint-model-16",
-       "name": "M6 GT3 Sprint Model '16",
-       "tier": null,
+       "id": "m6-gt3-endurance-model-16",
+       "name": "M6 GT3 Endurance Model '16",
+       "tier": "A",
        "source": "live",
-       "laps": 26,
-       "share": 26,
-       "gap_s": 0.31,
+       "laps": 12,
+       "share": 12,
+       "gap_s": 0.4,
        "drivetrain": "FR",
        "why": {
         "strengths": [
-         "high-speed cornering"
+         "low-speed cornering"
         ],
         "saves_tyres": false
        }
@@ -197,24 +183,34 @@
      ],
      "board": [
       {
-       "id": "prelude-gr-3",
-       "name": "Prelude Gr.3",
-       "share": 48
-      },
-      {
        "id": "m6-gt3-sprint-model-16",
        "name": "M6 GT3 Sprint Model '16",
-       "share": 26
+       "share": 61
+      },
+      {
+       "id": "prelude-gr-3",
+       "name": "Prelude Gr.3",
+       "share": 14
       },
       {
        "id": "m6-gt3-endurance-model-16",
        "name": "M6 GT3 Endurance Model '16",
-       "share": 16
+       "share": 12
       },
       {
-       "id": "gt-r-nismo-gt3-18",
-       "name": "GT-R NISMO GT3 '18",
+       "id": "beetle-gr-3",
+       "name": "Beetle Gr.3",
        "share": 4
+      },
+      {
+       "id": "lancer-evolution-final-edition-gr-3",
+       "name": "Lancer Evolution Final Edition Gr.3",
+       "share": 3
+      },
+      {
+       "id": "911-gt3-r-992-22",
+       "name": "911 GT3 R (992) '22",
+       "share": 2
       },
       {
        "id": "rc-f-gt3-17",
@@ -223,22 +219,22 @@
       },
       {
        "id": null,
-       "name": "SUZUKI Vision Gran Turismo (Gr.3 Version)",
-       "share": 2
+       "name": "Toyota FT-1 Vision Gran Turismo (Gr.3)",
+       "share": 1
       },
+      {
+       "id": "brz-gt300-21",
+       "name": "BRZ GT300 '21",
+       "share": 1
+      }
+     ],
+     "balance": 2.4,
+     "lap_ms": 80596,
+     "alternatives": [
       {
        "id": "beetle-gr-3",
        "name": "Beetle Gr.3",
-       "share": 2
-      }
-     ],
-     "balance": 3.1,
-     "lap_ms": 140265,
-     "alternatives": [
-      {
-       "id": "gt-r-nismo-gt3-18",
-       "name": "GT-R NISMO GT3 '18",
-       "tier": null,
+       "tier": "A",
        "source": "live",
        "laps": 4,
        "share": 4,
@@ -249,13 +245,133 @@
        }
       },
       {
-       "id": "rc-f-gt3-17",
-       "name": "RC F GT3 '17",
+       "id": "lancer-evolution-final-edition-gr-3",
+       "name": "Lancer Evolution Final Edition Gr.3",
+       "tier": "A",
+       "source": "live",
+       "laps": 3,
+       "share": 3,
+       "drivetrain": "FR",
+       "why": {
+        "strengths": [],
+        "saves_tyres": false
+       }
+      }
+     ]
+    },
+    {
+     "race": "C",
+     "start": "2026-12-28",
+     "track": "Dragon Trail - Seaside",
+     "course_id": "",
+     "category": "Gr.2",
+     "kind": "bop",
+     "car": null,
+     "tyres": [
+      "RH",
+      "RM"
+     ],
+     "fuel": "x3",
+     "tyre_wear": "x6",
+     "group": "gr2",
+     "track_set": "m",
+     "track_id": "dragon-trail-seaside",
+     "cars": [
+      {
+       "id": "gt-r-nismo-gt500-16",
+       "name": "GT-R NISMO GT500 '16",
+       "tier": null,
+       "source": "live",
+       "laps": 60,
+       "share": 60,
+       "gap_s": 0.03,
+       "drivetrain": "FR",
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": true
+       }
+      },
+      {
+       "id": "nsx-concept-gt-16",
+       "name": "NSX CONCEPT-GT '16",
+       "tier": null,
+       "source": "live",
+       "laps": 36,
+       "share": 36,
+       "gap_s": 0.23,
+       "drivetrain": "MR",
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": false
+       }
+      }
+     ],
+     "board": [
+      {
+       "id": "gt-r-nismo-gt500-16",
+       "name": "GT-R NISMO GT500 '16",
+       "share": 60
+      },
+      {
+       "id": "nsx-concept-gt-16",
+       "name": "NSX CONCEPT-GT '16",
+       "share": 36
+      },
+      {
+       "id": "rs-5-turbo-dtm-19",
+       "name": "RS 5 Turbo DTM '19",
+       "share": 2
+      },
+      {
+       "id": "rc-f-gt500-16",
+       "name": "RC F GT500 '16",
+       "share": 2
+      }
+     ],
+     "balance": 2.0,
+     "lap_ms": 84972,
+     "alternatives": [
+      {
+       "id": "rs-5-turbo-dtm-19",
+       "name": "RS 5 Turbo DTM '19",
        "tier": null,
        "source": "live",
        "laps": 2,
        "share": 2,
        "drivetrain": "FR",
+       "why": {
+        "strengths": [
+         "acceleration"
+        ],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "rc-f-gt500-16",
+       "name": "RC F GT500 '16",
+       "tier": null,
+       "source": "live",
+       "laps": 2,
+       "share": 2,
+       "drivetrain": "FR",
+       "why": {
+        "strengths": [
+         "high-speed cornering"
+        ],
+        "saves_tyres": true
+       }
+      },
+      {
+       "id": "gt-one-ts020-99",
+       "name": "GT-One (TS020) '99",
+       "tier": null,
+       "source": "estimate",
+       "laps": null,
+       "drivetrain": "MR",
        "why": {
         "strengths": [],
         "saves_tyres": false
@@ -267,350 +383,6 @@
   },
   {
    "label": "next",
-   "start": "2026-12-28",
-   "races": [
-    {
-     "race": "A",
-     "start": "2026-12-28",
-     "track": "Mount Panorama Motor Racing Circuit",
-     "course_id": "",
-     "category": "",
-     "kind": "tbd",
-     "car": null,
-     "tyres": [
-      "RM"
-     ],
-     "fuel": "x1",
-     "tyre_wear": "x1",
-     "group": null,
-     "track_set": "h",
-     "track_id": "mount-panorama-motor-racing-circuit",
-     "cars": [],
-     "by_class": {
-      "gr3": [
-       {
-        "id": "beetle-gr-3",
-        "name": "Beetle Gr.3",
-        "tier": "S",
-        "source": "real",
-        "laps": 451,
-        "gap_s": 0.06,
-        "drivetrain": "FR",
-        "why": {
-         "strengths": [
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "lancer-evolution-final-edition-gr-3",
-        "name": "Lancer Evolution Final Edition Gr.3",
-        "tier": "S",
-        "source": "real",
-        "laps": 6,
-        "gap_s": 0.8,
-        "drivetrain": "FR",
-        "why": {
-         "strengths": [
-          "straight-line speed",
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "911-gt3-r-992-22",
-        "name": "911 GT3 R (992) '22",
-        "tier": "S",
-        "source": "real",
-        "laps": 272,
-        "gap_s": 0.47,
-        "drivetrain": "RR",
-        "why": {
-         "strengths": [
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       }
-      ],
-      "gr4": [
-       {
-        "id": "elantra-n-tc-24",
-        "name": "ELANTRA N TC '24",
-        "tier": "S",
-        "source": "real",
-        "laps": 1000,
-        "gap_s": 0.0,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "g70-gr4",
-        "name": "G70 GR4",
-        "tier": "S",
-        "source": "real",
-        "laps": 1792,
-        "gap_s": 0.06,
-        "drivetrain": "4WD",
-        "why": {
-         "strengths": [],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "tt-cup-16",
-        "name": "TT Cup '16",
-        "tier": "S",
-        "source": "estimate",
-        "laps": null,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "straight-line speed",
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       }
-      ]
-     }
-    },
-    {
-     "race": "B",
-     "start": "2026-12-28",
-     "track": "WeatherTech Raceway Laguna Seca",
-     "course_id": "",
-     "category": "",
-     "kind": "tbd",
-     "car": null,
-     "tyres": [
-      "RM"
-     ],
-     "fuel": "x1",
-     "tyre_wear": "x1",
-     "group": null,
-     "track_set": "l",
-     "track_id": "weathertech-raceway-laguna-seca",
-     "cars": [],
-     "by_class": {
-      "gr3": [
-       {
-        "id": "911-gt3-r-992-22",
-        "name": "911 GT3 R (992) '22",
-        "tier": "S",
-        "source": "real",
-        "laps": 1689,
-        "gap_s": 0.07,
-        "drivetrain": "RR",
-        "why": {
-         "strengths": [],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "brz-gt300-21",
-        "name": "BRZ GT300 '21",
-        "tier": "S",
-        "source": "real",
-        "laps": 182,
-        "gap_s": 0.12,
-        "drivetrain": "FR",
-        "why": {
-         "strengths": [
-          "low-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "m6-gt3-sprint-model-16",
-        "name": "M6 GT3 Sprint Model '16",
-        "tier": "S",
-        "source": "real",
-        "laps": 5,
-        "gap_s": 0.63,
-        "drivetrain": "FR",
-        "why": {
-         "strengths": [
-          "low-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       }
-      ],
-      "gr4": [
-       {
-        "id": "mazda3-gr-4",
-        "name": "MAZDA3 Gr.4",
-        "tier": "S",
-        "source": "estimate",
-        "laps": null,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "acceleration",
-          "low-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "elantra-n-tc-24",
-        "name": "ELANTRA N TC '24",
-        "tier": "S",
-        "source": "estimate",
-        "laps": null,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "low-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "tt-cup-16",
-        "name": "TT Cup '16",
-        "tier": "S",
-        "source": "estimate",
-        "laps": null,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "low-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       }
-      ]
-     }
-    },
-    {
-     "race": "C",
-     "start": "2026-12-28",
-     "track": "Dragon Trail - Seaside",
-     "course_id": "",
-     "category": "",
-     "kind": "tbd",
-     "car": null,
-     "tyres": [
-      "RH",
-      "RM"
-     ],
-     "fuel": "x3",
-     "tyre_wear": "x6",
-     "group": null,
-     "track_set": "m",
-     "track_id": "dragon-trail-seaside",
-     "cars": [],
-     "by_class": {
-      "gr3": [
-       {
-        "id": "genesis-gr-3",
-        "name": "Genesis Gr.3",
-        "tier": "S",
-        "source": "real",
-        "laps": 961,
-        "gap_s": 0.0,
-        "drivetrain": "FR",
-        "why": {
-         "strengths": [
-          "acceleration"
-         ],
-         "saves_tyres": true
-        }
-       },
-       {
-        "id": "m6-gt3-sprint-model-16",
-        "name": "M6 GT3 Sprint Model '16",
-        "tier": "S",
-        "source": "real",
-        "laps": 5,
-        "gap_s": 0.76,
-        "drivetrain": "FR",
-        "why": {
-         "strengths": [
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "lancer-evolution-final-edition-gr-3",
-        "name": "Lancer Evolution Final Edition Gr.3",
-        "tier": "S",
-        "source": "estimate",
-        "laps": null,
-        "drivetrain": "FR",
-        "why": {
-         "strengths": [
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       }
-      ],
-      "gr4": [
-       {
-        "id": "mazda3-gr-4",
-        "name": "MAZDA3 Gr.4",
-        "tier": "S",
-        "source": "real",
-        "laps": 8,
-        "gap_s": 0.75,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "acceleration",
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "atenza-gr-4",
-        "name": "Atenza Gr.4",
-        "tier": "S",
-        "source": "real",
-        "laps": 1812,
-        "gap_s": 0.02,
-        "drivetrain": "4WD",
-        "why": {
-         "strengths": [
-          "acceleration"
-         ],
-         "saves_tyres": false
-        }
-       },
-       {
-        "id": "elantra-n-tc-24",
-        "name": "ELANTRA N TC '24",
-        "tier": "S",
-        "source": "real",
-        "laps": 6,
-        "gap_s": 0.83,
-        "drivetrain": "FF",
-        "why": {
-         "strengths": [
-          "high-speed cornering"
-         ],
-         "saves_tyres": false
-        }
-       }
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "label": "after",
    "start": "2027-01-04",
    "races": [
     {

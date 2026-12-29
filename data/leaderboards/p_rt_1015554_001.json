@@ -1,0 +1,33 @@
+{
+"date": "2026-12-21",
+"board": "p_rt_1015554_001",
+"race": "B",
+"track": "Red Bull Ring",
+"course_id": "",
+"group": "gr4",
+"tyres": [
+"RM"
+],
+"fuel": "x1",
+"tyre_wear": "x1",
+"cars": [
+{
+"code": 3256,
+"name": "Mazda Atenza Gr.4",
+"laps": 474,
+"best_ms": 95852,
+"pace_ms": 96135,
+"gap_pct": 0.0,
+"top100": 99
+},
+{
+"code": 2161,
+"name": "Nissan GT-R Gr.4",
+"laps": 21,
+"best_ms": 96541,
+"pace_ms": 96975,
+"gap_pct": 0.874,
+"top100": 1
+}
+]
+}

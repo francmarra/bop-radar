@@ -2,6 +2,11 @@
 
 Notable changes, newest first. Daily `data: BoP update` commits are not listed.
 
+## 2026-12-30 — A failed update tries another machine
+- On some days GT ENG!NE does not answer the GitHub machine that runs the update (26, 28 and 30 December), and asking again from it does not help.
+  When the download fails, the update now starts again on a new machine after 10 minutes, up to twice. The alert only comes if all
+  three runs fail.
+
 ## 2026-12-28 — The cars are the marks
 - The official pictures all face left, so in every chart **left is faster**. A car in colour is placed by real laps, in grey by our
   estimate. Asphalt-grey ground, no boxes, wide titles; the comparator and the share images follow.

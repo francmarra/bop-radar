@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "weeks": [
   {
    "label": "this",
@@ -26,8 +26,8 @@
        "name": "Atenza Gr.4",
        "tier": "A",
        "source": "live",
-       "laps": 93,
-       "share": 93,
+       "laps": 97,
+       "share": 97,
        "gap_s": 0.01,
        "drivetrain": "4WD",
        "why": {
@@ -36,41 +36,27 @@
         ],
         "saves_tyres": false
        }
-      },
-      {
-       "id": "gt-r-gr-4",
-       "name": "GT-R Gr.4",
-       "tier": "B",
-       "source": "live",
-       "laps": 5,
-       "share": 5,
-       "gap_s": 0.65,
-       "drivetrain": "4WD",
-       "why": {
-        "strengths": [],
-        "saves_tyres": false
-       }
       }
      ],
      "board": [
       {
        "id": "atenza-gr-4",
        "name": "Atenza Gr.4",
-       "share": 93
-      },
-      {
-       "id": "gt-r-gr-4",
-       "name": "GT-R Gr.4",
-       "share": 5
+       "share": 97
       },
       {
        "id": "viper-gr-4",
        "name": "Viper Gr.4",
        "share": 2
+      },
+      {
+       "id": "gt-r-gr-4",
+       "name": "GT-R Gr.4",
+       "share": 1
       }
      ],
-     "balance": 1.2,
-     "lap_ms": 133795,
+     "balance": 1.1,
+     "lap_ms": 133750,
      "alternatives": [
       {
        "id": "viper-gr-4",
@@ -80,6 +66,19 @@
        "laps": 2,
        "share": 2,
        "drivetrain": "FR",
+       "why": {
+        "strengths": [],
+        "saves_tyres": false
+       }
+      },
+      {
+       "id": "gt-r-gr-4",
+       "name": "GT-R Gr.4",
+       "tier": "B",
+       "source": "live",
+       "laps": 1,
+       "share": 1,
+       "drivetrain": "4WD",
        "why": {
         "strengths": [],
         "saves_tyres": false
@@ -139,9 +138,9 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": "S",
        "source": "live",
-       "laps": 59,
-       "share": 59,
-       "gap_s": 0.13,
+       "laps": 55,
+       "share": 55,
+       "gap_s": 0.1,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -155,9 +154,9 @@
        "name": "Prelude Gr.3",
        "tier": "S",
        "source": "live",
-       "laps": 15,
-       "share": 15,
-       "gap_s": 0.25,
+       "laps": 17,
+       "share": 17,
+       "gap_s": 0.21,
        "drivetrain": "FR",
        "why": {
         "strengths": [],
@@ -169,9 +168,9 @@
        "name": "M6 GT3 Endurance Model '16",
        "tier": "A",
        "source": "live",
-       "laps": 13,
-       "share": 13,
-       "gap_s": 0.29,
+       "laps": 12,
+       "share": 12,
+       "gap_s": 0.31,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -185,9 +184,9 @@
        "name": "Beetle Gr.3",
        "tier": "A",
        "source": "live",
-       "laps": 6,
-       "share": 6,
-       "gap_s": 0.37,
+       "laps": 7,
+       "share": 7,
+       "gap_s": 0.38,
        "drivetrain": "FR",
        "why": {
         "strengths": [],
@@ -199,31 +198,41 @@
       {
        "id": "m6-gt3-sprint-model-16",
        "name": "M6 GT3 Sprint Model '16",
-       "share": 59
+       "share": 55
       },
       {
        "id": "prelude-gr-3",
        "name": "Prelude Gr.3",
-       "share": 15
+       "share": 17
       },
       {
        "id": "m6-gt3-endurance-model-16",
        "name": "M6 GT3 Endurance Model '16",
-       "share": 13
+       "share": 12
       },
       {
        "id": "beetle-gr-3",
        "name": "Beetle Gr.3",
-       "share": 6
+       "share": 7
       },
       {
        "id": "lancer-evolution-final-edition-gr-3",
        "name": "Lancer Evolution Final Edition Gr.3",
-       "share": 4
+       "share": 3
+      },
+      {
+       "id": "911-gt3-r-992-22",
+       "name": "911 GT3 R (992) '22",
+       "share": 2
       },
       {
        "id": "genesis-gr-3",
        "name": "Genesis Gr.3",
+       "share": 1
+      },
+      {
+       "id": "brz-gt300-21",
+       "name": "BRZ GT300 '21",
        "share": 1
       },
       {
@@ -232,21 +241,21 @@
        "share": 1
       },
       {
-       "id": "brz-gt300-21",
-       "name": "BRZ GT300 '21",
+       "id": "gt-r-nismo-gt3-18",
+       "name": "GT-R NISMO GT3 '18",
        "share": 1
       }
      ],
-     "balance": 2.5,
-     "lap_ms": 80400,
+     "balance": 2.8,
+     "lap_ms": 80385,
      "alternatives": [
       {
        "id": "lancer-evolution-final-edition-gr-3",
        "name": "Lancer Evolution Final Edition Gr.3",
        "tier": "A",
        "source": "live",
-       "laps": 4,
-       "share": 4,
+       "laps": 3,
+       "share": 3,
        "drivetrain": "FR",
        "why": {
         "strengths": [],
@@ -278,9 +287,9 @@
        "name": "NSX CONCEPT-GT '16",
        "tier": null,
        "source": "live",
-       "laps": 59,
-       "share": 59,
-       "gap_s": 0.04,
+       "laps": 60,
+       "share": 60,
+       "gap_s": 0.02,
        "drivetrain": "MR",
        "why": {
         "strengths": [
@@ -294,9 +303,9 @@
        "name": "GT-R NISMO GT500 '16",
        "tier": null,
        "source": "live",
-       "laps": 39,
-       "share": 39,
-       "gap_s": 0.05,
+       "laps": 38,
+       "share": 38,
+       "gap_s": 0.06,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -310,12 +319,12 @@
       {
        "id": "nsx-concept-gt-16",
        "name": "NSX CONCEPT-GT '16",
-       "share": 59
+       "share": 60
       },
       {
        "id": "gt-r-nismo-gt500-16",
        "name": "GT-R NISMO GT500 '16",
-       "share": 39
+       "share": 38
       },
       {
        "id": "rs-5-turbo-dtm-19",
@@ -324,7 +333,7 @@
       }
      ],
      "balance": 2.0,
-     "lap_ms": 84909,
+     "lap_ms": 84901,
      "alternatives": [
       {
        "id": "rs-5-turbo-dtm-19",
@@ -441,15 +450,17 @@
         }
        },
        {
-        "id": "rc-f-gt3-17",
-        "name": "RC F GT3 '17",
+        "id": "gr-supra-racing-concept-18",
+        "name": "GR Supra Racing Concept '18",
         "tier": "S",
         "source": "real",
-        "laps": 5,
-        "gap_s": 0.44,
+        "laps": 6,
+        "gap_s": 0.56,
         "drivetrain": "FR",
         "why": {
-         "strengths": [],
+         "strengths": [
+          "high-speed cornering"
+         ],
          "saves_tyres": false
         }
        }

@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "weeks": [
   {
    "label": "this",
@@ -26,9 +26,9 @@
        "name": "Atenza Gr.4",
        "tier": "A",
        "source": "live",
-       "laps": 97,
-       "share": 97,
-       "gap_s": 0.01,
+       "laps": 98,
+       "share": 98,
+       "gap_s": 0.0,
        "drivetrain": "4WD",
        "why": {
         "strengths": [
@@ -42,12 +42,12 @@
       {
        "id": "atenza-gr-4",
        "name": "Atenza Gr.4",
-       "share": 97
+       "share": 98
       },
       {
        "id": "viper-gr-4",
        "name": "Viper Gr.4",
-       "share": 2
+       "share": 1
       },
       {
        "id": "gt-r-gr-4",
@@ -55,16 +55,16 @@
        "share": 1
       }
      ],
-     "balance": 1.1,
-     "lap_ms": 133750,
+     "balance": 1.0,
+     "lap_ms": 133700,
      "alternatives": [
       {
        "id": "viper-gr-4",
        "name": "Viper Gr.4",
        "tier": "C",
        "source": "live",
-       "laps": 2,
-       "share": 2,
+       "laps": 1,
+       "share": 1,
        "drivetrain": "FR",
        "why": {
         "strengths": [],
@@ -138,9 +138,9 @@
        "name": "M6 GT3 Sprint Model '16",
        "tier": "S",
        "source": "live",
-       "laps": 55,
-       "share": 55,
-       "gap_s": 0.1,
+       "laps": 46,
+       "share": 46,
+       "gap_s": 0.07,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -154,9 +154,9 @@
        "name": "Prelude Gr.3",
        "tier": "S",
        "source": "live",
-       "laps": 17,
-       "share": 17,
-       "gap_s": 0.21,
+       "laps": 25,
+       "share": 25,
+       "gap_s": 0.24,
        "drivetrain": "FR",
        "why": {
         "strengths": [],
@@ -168,9 +168,9 @@
        "name": "M6 GT3 Endurance Model '16",
        "tier": "A",
        "source": "live",
-       "laps": 12,
-       "share": 12,
-       "gap_s": 0.31,
+       "laps": 8,
+       "share": 8,
+       "gap_s": 0.24,
        "drivetrain": "FR",
        "why": {
         "strengths": [
@@ -186,7 +186,7 @@
        "source": "live",
        "laps": 7,
        "share": 7,
-       "gap_s": 0.38,
+       "gap_s": 0.39,
        "drivetrain": "FR",
        "why": {
         "strengths": [],
@@ -198,22 +198,27 @@
       {
        "id": "m6-gt3-sprint-model-16",
        "name": "M6 GT3 Sprint Model '16",
-       "share": 55
+       "share": 46
       },
       {
        "id": "prelude-gr-3",
        "name": "Prelude Gr.3",
-       "share": 17
+       "share": 25
       },
       {
        "id": "m6-gt3-endurance-model-16",
        "name": "M6 GT3 Endurance Model '16",
-       "share": 12
+       "share": 8
       },
       {
        "id": "beetle-gr-3",
        "name": "Beetle Gr.3",
        "share": 7
+      },
+      {
+       "id": "genesis-gr-3",
+       "name": "Genesis Gr.3",
+       "share": 4
       },
       {
        "id": "lancer-evolution-final-edition-gr-3",
@@ -223,11 +228,11 @@
       {
        "id": "911-gt3-r-992-22",
        "name": "911 GT3 R (992) '22",
-       "share": 2
+       "share": 3
       },
       {
-       "id": "genesis-gr-3",
-       "name": "Genesis Gr.3",
+       "id": "wrx-gr-3",
+       "name": "WRX Gr.3",
        "share": 1
       },
       {
@@ -246,19 +251,21 @@
        "share": 1
       }
      ],
-     "balance": 2.8,
-     "lap_ms": 80385,
+     "balance": 3.5,
+     "lap_ms": 80364,
      "alternatives": [
       {
-       "id": "lancer-evolution-final-edition-gr-3",
-       "name": "Lancer Evolution Final Edition Gr.3",
-       "tier": "A",
+       "id": "genesis-gr-3",
+       "name": "Genesis Gr.3",
+       "tier": "B",
        "source": "live",
-       "laps": 3,
-       "share": 3,
+       "laps": 4,
+       "share": 4,
        "drivetrain": "FR",
        "why": {
-        "strengths": [],
+        "strengths": [
+         "acceleration"
+        ],
         "saves_tyres": false
        }
       }
@@ -287,9 +294,9 @@
        "name": "NSX CONCEPT-GT '16",
        "tier": null,
        "source": "live",
-       "laps": 60,
-       "share": 60,
-       "gap_s": 0.02,
+       "laps": 63,
+       "share": 63,
+       "gap_s": 0.03,
        "drivetrain": "MR",
        "why": {
         "strengths": [
@@ -303,8 +310,8 @@
        "name": "GT-R NISMO GT500 '16",
        "tier": null,
        "source": "live",
-       "laps": 38,
-       "share": 38,
+       "laps": 35,
+       "share": 35,
        "gap_s": 0.06,
        "drivetrain": "FR",
        "why": {
@@ -319,12 +326,12 @@
       {
        "id": "nsx-concept-gt-16",
        "name": "NSX CONCEPT-GT '16",
-       "share": 60
+       "share": 63
       },
       {
        "id": "gt-r-nismo-gt500-16",
        "name": "GT-R NISMO GT500 '16",
-       "share": 38
+       "share": 35
       },
       {
        "id": "rs-5-turbo-dtm-19",
@@ -332,8 +339,8 @@
        "share": 2
       }
      ],
-     "balance": 2.0,
-     "lap_ms": 84901,
+     "balance": 1.9,
+     "lap_ms": 84896,
      "alternatives": [
       {
        "id": "rs-5-turbo-dtm-19",
